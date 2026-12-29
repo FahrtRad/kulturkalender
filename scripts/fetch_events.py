@@ -109,6 +109,10 @@ def contains_word(text, word):
     return re.search(rf"\b{re.escape(word)}\b", text) is not None
 
 
+def has_music_reference(text):
+    return any(word in text for word in ("konzert", "klassik", "jazz", "blasmusik", "musik", "piano", "song", "musiker", "instrument", "orchester", "kammermusik", "gesang", "gitarre", "blues", "electro", "techno", "disco", "garage", "boogie", "indie", "turntable", "beatbox")) or any(contains_word(text, word) for word in ("rock", "pop", "dj", "band", "chor", "punk"))
+
+
 def normalize_category(*values):
     text = " ".join(clean_text(value) for value in values if value).lower()
     if any(word in text for word in ("film", "kino")):
@@ -117,11 +121,21 @@ def normalize_category(*values):
         return "Ausstellung"
     if any(word in text for word in ("theater", "bühne", "musical", "opera", "komödie", "kabarett", "comedy", "lesung", "literatur")):
         return "Theater"
-    if any(word in text for word in ("konzert", "klassik", "jazz", "blasmusik", "musik", "piano", "song")) or contains_word(text, "rock") or contains_word(text, "pop"):
+    if has_music_reference(text):
         return "Konzert"
     if any(word in text for word in ("festival", "fest", "markt", "jahrmarkt")):
         return "Festival"
     return "Sonstiges"
+
+
+def normalize_event_category(category, title, description=""):
+    event_category = normalize_category(category, title)
+    if event_category != "Sonstiges":
+        return event_category
+    description_text = clean_text(description).lower()
+    if re.search(r"\b(theater|bühne|schauspiel|komödie|kabarett|lesung|oper|musical|stück)\b", description_text):
+        return "Sonstiges"
+    return "Konzert" if has_music_reference(description_text) else "Sonstiges"
 
 
 def venue_event_category(source, title, category="", description=""):
@@ -149,7 +163,10 @@ def make_event(source, title, start, url, *, end=None, time_value=None, location
         return None
     url = urljoin(source.url, clean_text(url) or source.url)
     image = clean_text(image)
-    event_category = category if preserve_category and category else normalize_category(category, title)
+    if preserve_category:
+        event_category = category or normalize_category(category, title)
+    else:
+        event_category = normalize_event_category(category, title, description)
     event_id = hashlib.sha1(f"{source.name}|{url}|{start.isoformat()}|{time_value or ''}|{title}".encode()).hexdigest()[:20]
     event = {
         "id": event_id,
@@ -510,6 +527,7 @@ def parse_kqa(html, source):
             location=location.get_text(" ", strip=True) if location else "",
             description=description.get_text(" ", strip=True) if description else "",
             image=image["src"] if image else "",
+            preserve_category=True,
         )
         if event:
             events.append(event)
