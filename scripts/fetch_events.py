@@ -159,6 +159,11 @@ def make_event(source, title, start, url, *, end=None, time_value=None, location
     return None if is_church_event(event) else event
 
 
+def extract_image(container, selector="img[src]"):
+    image = container.select_one(selector) if container else None
+    return image["src"] if image else ""
+
+
 def parse_allgaeu(html, source):
     soup = BeautifulSoup(html, "html.parser")
     events = []
@@ -181,6 +186,7 @@ def parse_allgaeu(html, source):
             location=location.get_text(" ", strip=True) if location else "",
             category=category.get_text(" ", strip=True) if category else "",
             description=description.get_text(" ", strip=True) if description else "",
+            image=extract_image(item),
         )
         if event:
             events.append(event)
@@ -205,6 +211,7 @@ def parse_kempten(html, source):
             link["href"],
             end=end,
             location=location.get_text(" ", strip=True) if location else "",
+            image=extract_image(card),
         )
         if event:
             events.append(event)
@@ -222,6 +229,7 @@ def parse_ulm(html, source):
         start, end = parse_date_range(time_element.get_text(" ", strip=True))
         venue = item.select_one(".leo_eventlist_venue")
         category = "Kultur" if "/Kultur/" in title["href"] else ""
+        image = extract_image(item, ".leo_eventlist_image img[src]")
         event = make_event(
             source,
             title.get_text(" ", strip=True),
@@ -231,6 +239,7 @@ def parse_ulm(html, source):
             time_value=parse_time(time_element.get_text(" ", strip=True)),
             location=venue.get_text(" ", strip=True) if venue else "",
             category=category,
+            image=image.replace("width=135", "width=582") if image else "",
         )
         if event:
             events.append(event)
@@ -316,6 +325,7 @@ def parse_lindau(html, source):
             location=location_icon.parent.get_text(" ", strip=True) if location_icon else "",
             category=category.get_text(" ", strip=True) if category else "",
             description=description.get_text(" ", strip=True) if description else "",
+            image=extract_image(item),
         )
         if event:
             events.append(event)
@@ -377,6 +387,7 @@ def parse_memmingen(html, source):
             location=address.get_text(" ", strip=True) if address else "",
             category=category.get_text(" ", strip=True) if category else "",
             description=summary.get_text(" ", strip=True) if summary else "",
+            image=extract_image(card),
         )
         if event:
             events.append(event)
@@ -407,6 +418,7 @@ def parse_kaufbeuren(html, source):
             location=location.get_text(" ", strip=True) if location else "",
             category=category.get_text(" ", strip=True) if category else "",
             description=description.get_text(" ", strip=True) if description else "",
+            image=extract_image(item),
         )
         if event:
             events.append(event)
@@ -434,6 +446,7 @@ def parse_reservix(html, source):
             time_value=time_value,
             location=location,
             description=subtitle.get_text(" ", strip=True) if subtitle else "",
+            image=extract_image(item),
         )
         if event:
             events.append(event)
@@ -492,6 +505,7 @@ def parse_roxy(html, source):
             location="ROXY Ulm",
             category=category,
             description=subtitle.get_text(" ", strip=True) if subtitle else "",
+            image=extract_image(container),
         )
         if event:
             events.append(event)
@@ -519,6 +533,7 @@ def parse_kino_de_api(html, source):
             location=location,
             category="Film",
             description=movie.get("summary", ""),
+            image=(movie.get("media") or {}).get("poster_url", ""),
         )
         if event:
             events.append(event)
@@ -630,6 +645,7 @@ def parse_kub(html, source):
             time_value=time_element["content"] if time_element else None,
             location=venue.get_text(" ", strip=True) if venue else "Kunsthaus Bregenz",
             description=description.get_text(" ", strip=True) if description else "",
+            image=extract_image(item),
         )
         if event:
             events.append(event)
@@ -659,6 +675,7 @@ def parse_kunsthalle_kempten(html, source):
             location="Kunsthalle Kempten",
             category="Ausstellung",
             description=description.get_text(" ", strip=True) if description else "",
+            image=extract_image(item),
         )
         if event:
             events.append(event)
