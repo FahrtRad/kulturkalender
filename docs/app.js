@@ -7,7 +7,14 @@ const elements = {
   region: document.querySelector('#region'),
   category: document.querySelector('#category'),
   dateMode: document.querySelector('#date-mode'),
+  dayField: document.querySelector('#day-field'),
+  monthField: document.querySelector('#month-field'),
+  quarterYearField: document.querySelector('#quarter-year-field'),
+  quarterField: document.querySelector('#quarter-field'),
   date: document.querySelector('#date'),
+  month: document.querySelector('#month'),
+  quarterYear: document.querySelector('#quarter-year'),
+  quarter: document.querySelector('#quarter'),
   clearDate: document.querySelector('#clear-date'),
   status: document.querySelector('#status'),
   events: document.querySelector('#events'),
@@ -54,34 +61,73 @@ function toISODate(value) {
   return `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, '0')}-${String(value.getDate()).padStart(2, '0')}`;
 }
 
+function toISOMonth(value) {
+  return `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, '0')}`;
+}
+
 function getSelectedPeriod() {
-  const selectedDate = elements.date.value;
-  if (!selectedDate) {
-    return null;
-  }
-  const date = new Date(`${selectedDate}T12:00:00`);
   const mode = elements.dateMode.value;
   if (mode === 'month') {
+    const selectedMonth = elements.month.value;
+    if (!/^\d{4}-\d{2}$/.test(selectedMonth)) {
+      return null;
+    }
+    const [year, month] = selectedMonth.split('-').map(Number);
+    if (month < 1 || month > 12) {
+      return null;
+    }
     return {
-      start: toISODate(new Date(date.getFullYear(), date.getMonth(), 1, 12)),
-      end: toISODate(new Date(date.getFullYear(), date.getMonth() + 1, 0, 12)),
+      start: toISODate(new Date(year, month - 1, 1, 12)),
+      end: toISODate(new Date(year, month, 0, 12)),
     };
   }
   if (mode === 'quarter') {
-    const quarterStartMonth = Math.floor(date.getMonth() / 3) * 3;
+    const year = Number(elements.quarterYear.value);
+    const quarter = Number(elements.quarter.value);
+    if (!Number.isInteger(year) || year < 1 || !Number.isInteger(quarter) || quarter < 1 || quarter > 4) {
+      return null;
+    }
+    const quarterStartMonth = (quarter - 1) * 3;
     return {
-      start: toISODate(new Date(date.getFullYear(), quarterStartMonth, 1, 12)),
-      end: toISODate(new Date(date.getFullYear(), quarterStartMonth + 3, 0, 12)),
+      start: toISODate(new Date(year, quarterStartMonth, 1, 12)),
+      end: toISODate(new Date(year, quarterStartMonth + 3, 0, 12)),
     };
   }
-  return { start: selectedDate, end: selectedDate };
+  const selectedDate = elements.date.value;
+  return selectedDate ? { start: selectedDate, end: selectedDate } : null;
 }
 
-function filteredEvents() {
+function updatePeriodControls() {
+  const mode = elements.dateMode.value;
+  elements.dayField.hidden = mode !== 'day';
+  elements.monthField.hidden = mode !== 'month';
+  elements.quarterYearField.hidden = mode !== 'quarter';
+  elements.quarterField.hidden = mode !== 'quarter';
+}
+
+function setDefaultPeriodValue() {
+  const now = new Date();
+  const mode = elements.dateMode.value;
+  if (mode === 'day' && !elements.date.value) {
+    elements.date.value = toISODate(now);
+  }
+  if (mode === 'month' && !elements.month.value) {
+    elements.month.value = toISOMonth(now);
+  }
+  if (mode === 'quarter') {
+    if (!elements.quarterYear.value) {
+      elements.quarterYear.value = String(now.getFullYear());
+    }
+    if (!elements.quarter.value) {
+      elements.quarter.value = String(Math.floor(now.getMonth() / 3) + 1);
+    }
+  }
+}
+
+function filteredEvents(period = getSelectedPeriod()) {
   const query = elements.search.value.trim().toLocaleLowerCase('de');
   const region = elements.region.value;
   const category = elements.category.value;
-  const period = getSelectedPeriod();
   return state.events.filter((event) => {
     const matchesQuery = !query || `${event.title} ${event.location || ''}`.toLocaleLowerCase('de').includes(query);
     const matchesRegion = !region || event.region === region;
@@ -141,7 +187,8 @@ function createEventCard(event) {
 }
 
 function render() {
-  const events = filteredEvents();
+  const period = getSelectedPeriod();
+  const events = filteredEvents(period);
   elements.events.replaceChildren();
   elements.status.textContent = `${events.length} von ${state.events.length} Terminen · Stand ${formatUpdated(state.generatedAt)}`;
 
@@ -155,10 +202,11 @@ function render() {
 
   const groups = new Map();
   events.forEach((event) => {
-    if (!groups.has(event.start)) {
-      groups.set(event.start, []);
+    const groupStart = period && event.start < period.start ? period.start : event.start;
+    if (!groups.has(groupStart)) {
+      groups.set(groupStart, []);
     }
-    groups.get(event.start).push(event);
+    groups.get(groupStart).push(event);
   });
 
   [...groups.entries()].sort(([dateA], [dateB]) => dateA.localeCompare(dateB)).forEach(([isoDate, dayEvents]) => {
@@ -188,13 +236,22 @@ async function loadEvents() {
   }
 }
 
-[elements.search, elements.region, elements.category, elements.dateMode, elements.date].forEach((element) => {
+[elements.search, elements.region, elements.category, elements.date, elements.month, elements.quarterYear, elements.quarter].forEach((element) => {
   element.addEventListener(element === elements.search ? 'input' : 'change', render);
 });
 
-elements.clearDate.addEventListener('click', () => {
-  elements.date.value = '';
+elements.dateMode.addEventListener('change', () => {
+  updatePeriodControls();
+  setDefaultPeriodValue();
   render();
 });
 
+elements.clearDate.addEventListener('click', () => {
+  [elements.date, elements.month, elements.quarterYear, elements.quarter].forEach((input) => {
+    input.value = '';
+  });
+  render();
+});
+
+updatePeriodControls();
 loadEvents();
