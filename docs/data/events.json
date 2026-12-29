@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T13:24:34.179102Z",
+  "generated_at": "2026-12-29T13:33:57.236484Z",
   "events": [
     {
       "id": "983faf178beadb34c5a1",
@@ -38,6 +38,19 @@
       "region": "Wangen im Allgäu",
       "source": "badstube_wangen",
       "url": "https://www.wangen.de/buerger/leben-in-wangen/kunst-und-kultur/staedtische-galerie-in-der-badstube",
+      "description": null
+    },
+    {
+      "id": "4096ebcdaab221ce6aad",
+      "title": "Fotoausstellung: »Außer Betrieb«",
+      "start": "2026-12-03",
+      "end": "2027-01-30",
+      "time": "18:30",
+      "location": "EinsteinHaus - Ulmer Volkshochschule Kornhausplatz 5, 89073 Ulm",
+      "category": "Ausstellung",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/53503/Fotoausstellung: »Außer Betrieb«/EinsteinHaus - Ulmer Volkshochschule/Kultur/?date=330408",
       "description": null
     },
     {
@@ -262,6 +275,20 @@
       "description": null
     },
     {
+      "id": "31ecd58ea21035b3b386",
+      "title": "GRÜN kann ab und zu auch sehr skurril sein",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "10:00",
+      "location": "MSZU - Müller Schießzentrum Ulm Albstrasse 78, 89081 Ulm-Jungingen",
+      "category": "Ausstellung",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/54072/GRÜN kann ab und zu auch sehr skurril sein/MSZU - Müller Schießzentrum Ulm/Kultur/?date=337835",
+      "description": null,
+      "image": "https://leoevent.ulm.de/leoevent/FileBufferServlet?fileno=1597587161&width=120&height=-1"
+    },
+    {
       "id": "f0152e2973013cc7c598",
       "title": "Georg Bernhard | Zeichnen ist für mich wie Atmen",
       "start": "2026-12-29",
@@ -392,6 +419,20 @@
       "description": null
     },
     {
+      "id": "7151a8239a9c6295daed",
+      "title": "Santa Claus is taking a nap",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "10:00",
+      "location": "Stadthaus Ulm Münsterplatz 50, 89073 Ulm-Mitte",
+      "category": "Ausstellung",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/53782/Santa Claus is taking a nap/Stadthaus Ulm/Kultur/?date=341780",
+      "description": null,
+      "image": "https://leoevent.ulm.de/leoevent/FileBufferServlet?fileno=-1723902614&width=120&height=-1"
+    },
+    {
       "id": "c4815b868ace20858b4e",
       "title": "Stadtmuseum Burghausen im Infopoint Museen & Schlösser in Bayern",
       "start": "2026-12-29",
@@ -455,7 +496,7 @@
       "source": "ulm",
       "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/52996/Zwischen Berlin und Tbilissi. Junge Fotograf*innen schauen auf ihre Welt/Stadthaus Ulm/Kultur/",
       "description": null,
-      "image": "https://leoevent.ulm.de/leoevent//FileBufferServlet?fileno=-2001598522&width=582&height=-1"
+      "image": "https://leoevent.ulm.de/leoevent/FileBufferServlet?fileno=-2001598522&width=120&height=-1"
     },
     {
       "id": "24e51d4e37eea2c60100",
@@ -484,6 +525,47 @@
       "description": null
     },
     {
+      "id": "eeb7a41700d732bde664",
+      "title": "Ausstellung \"Hochschule für Gestaltung Ulm. Von der Stunde Null bis 1968\"",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "11:00",
+      "location": "HfG-Archiv Ulm Am Hochsträß 8, 89081 Ulm",
+      "category": "Ausstellung",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/48141/Ausstellung \"Hochschule für Gestaltung Ulm. Von der Stunde Null bis 1968\"/HfG-Archiv Ulm/Kultur/?date=304111",
+      "description": null,
+      "image": "https://leoevent.ulm.de/leoevent/FileBufferServlet?fileno=-1551979863&width=120&height=-1"
+    },
+    {
+      "id": "e04584f456258be623d7",
+      "title": "Dauerausstellung \"Hochschule für Gestaltung Ulm: Von der Stunde Null bis 1968\"",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "11:00",
+      "location": "HfG-Archiv Ulm Am Hochsträß 8, 89081 Ulm",
+      "category": "Ausstellung",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/45421/Dauerausstellung \"Hochschule für Gestaltung Ulm: Von der Stunde Null bis 1968\"/HfG-Archiv Ulm/Kultur/?date=304108",
+      "description": null
+    },
+    {
+      "id": "f8200193293db374b5e5",
+      "title": "Die Einsteins - Museum einer Ulmer Familie",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "11:00",
+      "location": "Museum „Die Einsteins“ Weinhof 19, 89073 Ulm-Mitte",
+      "category": "Ausstellung",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/51014/Die Einsteins - Museum einer Ulmer Familie/Museum „Die Einsteins“/Kultur/?date=334689",
+      "description": null,
+      "image": "https://leoevent.ulm.de/leoevent/FileBufferServlet?fileno=852855434&width=120&height=-1"
+    },
+    {
       "id": "ed099b5cdb7986f1b028",
       "title": "Heiner Meyer – Transmission",
       "start": "2026-12-29",
@@ -508,6 +590,20 @@
       "source": "muenchen",
       "url": "https://www.muenchen.de/veranstaltungen/freizeit/ausstellung-museen/mater-gonzalo-borondo",
       "description": null
+    },
+    {
+      "id": "223e3d18f8fb9ff78af1",
+      "title": "Neue Ausstellung „Vom Logo zur Identität: Visuelle Erscheinungsbilder der Bundesrepublik“",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "11:00",
+      "location": "HfG-Archiv Ulm Am Hochsträß 8, 89081 Ulm",
+      "category": "Ausstellung",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/53777/Neue Ausstellung „Vom Logo zur Identität: Visuelle Erscheinungsbilder der Bundesrepublik“/HfG-Archiv Ulm/Kultur/?date=333191",
+      "description": null,
+      "image": "https://leoevent.ulm.de/leoevent/FileBufferServlet?fileno=-785375732&width=120&height=-1"
     },
     {
       "id": "20609f771ff12834218a",
@@ -638,6 +734,20 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60034-jahresgaben-2026/",
       "description": null
+    },
+    {
+      "id": "6aa02938b550baa6bc0b",
+      "title": "Louise Stomps. Konturen des Inneren",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "13:00",
+      "location": "Edwin Scharff Museum / Kunstmuseum Petrusplatz 4, 89231 Neu-Ulm",
+      "category": "Ausstellung",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/53652/Louise Stomps. Konturen des Inneren/Edwin Scharff Museum / Kunstmuseum/Kultur/?date=331239",
+      "description": null,
+      "image": "https://leoevent.ulm.de/leoevent/FileBufferServlet?fileno=-338397624&width=120&height=-1"
     },
     {
       "id": "89b075b4c6eb95857ee9",
@@ -1319,7 +1429,7 @@
       "source": "ulm",
       "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/35645/Hanuman Chalisa und Aarti/Sri Neem Karoli Baba Mandir/Kultur/",
       "description": null,
-      "image": "https://leoevent.ulm.de/leoevent//FileBufferServlet?fileno=909793440&width=582&height=-1"
+      "image": "https://leoevent.ulm.de/leoevent/FileBufferServlet?fileno=909793440&width=120&height=-1"
     },
     {
       "id": "786aa6550d56c4a238c0",
@@ -1772,6 +1882,20 @@
       "description": null
     },
     {
+      "id": "f1fb37ef86bef0703835",
+      "title": "VAN HOLZEN",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm / Werkhalle Schillerstraße 1, 89077 Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/53038/VAN HOLZEN/ROXY Ulm / Werkhalle/Kultur/?date=326899",
+      "description": null,
+      "image": "https://leoevent.ulm.de/leoevent/FileBufferServlet?fileno=-1827339242&width=120&height=-1"
+    },
+    {
       "id": "4ba4c04682077a371e7b",
       "title": "Avengers 5: Doomsday",
       "start": "2026-12-29",
@@ -2015,7 +2139,7 @@
       "time": null,
       "location": "ROXY Ulm",
       "category": "Konzert",
-      "region": "Ulm",
+      "region": "Ulm/Neu-Ulm",
       "source": "roxy",
       "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5519",
       "description": "Jahresabschlusskonzert 2026",
@@ -2130,6 +2254,20 @@
       "description": null
     },
     {
+      "id": "5c788805f6b5f0152f56",
+      "title": "GRÜN kann ab und zu auch sehr skurril sein",
+      "start": "2026-12-30",
+      "end": null,
+      "time": "10:00",
+      "location": "MSZU - Müller Schießzentrum Ulm Albstrasse 78, 89081 Ulm-Jungingen",
+      "category": "Ausstellung",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/54072/GRÜN kann ab und zu auch sehr skurril sein/MSZU - Müller Schießzentrum Ulm/Kultur/?date=337836",
+      "description": null,
+      "image": "https://leoevent.ulm.de/leoevent/FileBufferServlet?fileno=1597587161&width=120&height=-1"
+    },
+    {
       "id": "74a0a24cf05010f4f3b8",
       "title": "Georg Bernhard | Zeichnen ist für mich wie Atmen",
       "start": "2026-12-30",
@@ -2169,6 +2307,20 @@
       "description": null
     },
     {
+      "id": "be7aa2fd9bd9f651891b",
+      "title": "Santa Claus is taking a nap",
+      "start": "2026-12-30",
+      "end": null,
+      "time": "10:00",
+      "location": "Stadthaus Ulm Münsterplatz 50, 89073 Ulm-Mitte",
+      "category": "Ausstellung",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/53782/Santa Claus is taking a nap/Stadthaus Ulm/Kultur/?date=341781",
+      "description": null,
+      "image": "https://leoevent.ulm.de/leoevent/FileBufferServlet?fileno=-1723902614&width=120&height=-1"
+    },
+    {
       "id": "6e38bc79fbfd90515dba",
       "title": "The Future Is Stupid",
       "start": "2026-12-30",
@@ -2179,6 +2331,33 @@
       "region": "München",
       "source": "muenchen",
       "url": "https://www.muenchen.de/veranstaltungen/freizeit/ausstellung-museen/the-future-is-stupid",
+      "description": null
+    },
+    {
+      "id": "0d0543a938a8a95b63e5",
+      "title": "Zwischen Berlin und Tbilissi. Junge Fotograf*innen schauen auf ihre Welt",
+      "start": "2026-12-30",
+      "end": null,
+      "time": "10:00",
+      "location": "Stadthaus Ulm Münsterplatz 50, 89073 Ulm-Mitte",
+      "category": "Ausstellung",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/52996/Zwischen Berlin und Tbilissi. Junge Fotograf*innen schauen auf ihre Welt/Stadthaus Ulm/Kultur/?date=326754",
+      "description": null,
+      "image": "https://leoevent.ulm.de/leoevent/FileBufferServlet?fileno=-2001598522&width=120&height=-1"
+    },
+    {
+      "id": "297c825a80c4e91bc290",
+      "title": "Dauerausstellung \"Hochschule für Gestaltung Ulm: Von der Stunde Null bis 1968\"",
+      "start": "2026-12-30",
+      "end": null,
+      "time": "11:00",
+      "location": "HfG-Archiv Ulm Am Hochsträß 8, 89081 Ulm",
+      "category": "Ausstellung",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/45421/Dauerausstellung \"Hochschule für Gestaltung Ulm: Von der Stunde Null bis 1968\"/HfG-Archiv Ulm/Kultur/?date=304309",
       "description": null
     },
     {
@@ -4257,7 +4436,7 @@
       "time": null,
       "location": "ROXY Ulm",
       "category": "Konzert",
-      "region": "Ulm",
+      "region": "Ulm/Neu-Ulm",
       "source": "roxy",
       "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5721",
       "description": "Erste Show mit Ariane Müller und Gästen",
@@ -4271,7 +4450,7 @@
       "time": null,
       "location": "ROXY Ulm",
       "category": "Konzert",
-      "region": "Ulm",
+      "region": "Ulm/Neu-Ulm",
       "source": "roxy",
       "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5722",
       "description": "Zweite Show",
@@ -9422,7 +9601,7 @@
       "time": null,
       "location": "ROXY Ulm",
       "category": "Theater",
-      "region": "Ulm",
+      "region": "Ulm/Neu-Ulm",
       "source": "roxy",
       "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5734",
       "description": "Aus voller Kehle für die Seele",
@@ -10077,7 +10256,7 @@
       "time": null,
       "location": "ROXY Ulm",
       "category": "Theater",
-      "region": "Ulm",
+      "region": "Ulm/Neu-Ulm",
       "source": "roxy",
       "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5446",
       "description": "LEBEFRAU",
