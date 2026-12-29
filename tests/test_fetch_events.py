@@ -79,6 +79,7 @@ class ParserTests(unittest.TestCase):
     def test_allgaeu_parser(self):
         html = """
         <li class="listItem">
+          <img src="/piano.jpg">
           <span class="listItem__category--event">Konzert</span>
           <h3 class="listItem__title__text">Piano Night</h3>
           <span class="listItem__subline">Theater — Kempten</span>
@@ -91,6 +92,7 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(events[0]["title"], "Piano Night")
         self.assertEqual(events[0]["start"], "2026-12-29")
         self.assertEqual(events[0]["url"], "https://example.com/piano")
+        self.assertEqual(events[0]["image"], "https://example.com/piano.jpg")
         self.assertEqual(events[0]["category"], "Konzert")
 
     def test_kempten_parser(self):
@@ -110,6 +112,7 @@ class ParserTests(unittest.TestCase):
     def test_ulm_parser(self):
         html = """
         <div class="leo_eventlist_event">
+          <div class="leo_eventlist_image"><img src="https://leoevent.ulm.de/leoevent//FileBufferServlet?fileno=1&amp;width=135&amp;height=-1"></div>
           <div class="leo_eventlist_description">
             <h2><a href="https://veranstaltungen.ulm.de/event/Kultur/">VAN HOLZEN Konzert</a></h2>
           </div>
@@ -122,6 +125,7 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(events[0]["time"], "20:00")
         self.assertEqual(events[0]["location"], "ROXY Ulm")
         self.assertEqual(events[0]["category"], "Konzert")
+        self.assertEqual(events[0]["image"], "https://leoevent.ulm.de/leoevent//FileBufferServlet?fileno=1&width=582&height=-1")
 
     def test_augsburg_parser(self):
         data = json.dumps([{
@@ -267,6 +271,7 @@ class ParserTests(unittest.TestCase):
         html = """
         <li>
           <a href="/programm/programm.php?vid=5721">
+            <img src="/roxy.jpg">
             <div class="slidertext">
               <div class="slidertext_datum">Do, 31.12.2026 | Konzert</div>
               <div class="slidertext_titel">ROXY Silvester Show</div>
@@ -279,11 +284,12 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(events[0]["title"], "ROXY Silvester Show")
         self.assertEqual(events[0]["start"], "2026-12-31")
         self.assertEqual(events[0]["category"], "Konzert")
+        self.assertEqual(events[0]["image"], "https://example.com/roxy.jpg")
 
     def test_kino_de_api_parser(self):
         payload = json.dumps({
             "address": {"street_address": "Königstraße 3", "postal_code": "87435", "city": {"name": "Kempten"}},
-            "movies": [{"id": "1", "title": "Film", "summary": "Summary"}],
+            "movies": [{"id": "1", "title": "Film", "summary": "Summary", "media": {"poster_url": "https://smba.kino.de/poster.jpg"}}],
             "showtimes": [{"movie": {"id": "1"}, "showtime": "2026-12-29T12:15:00Z"}],
         })
         events = fe.parse_kino_de_api(payload, SOURCE)
@@ -291,6 +297,7 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(events[0]["start"], "2026-12-29")
         self.assertEqual(events[0]["time"], "13:15")
         self.assertEqual(events[0]["category"], "Film")
+        self.assertEqual(events[0]["image"], "https://smba.kino.de/poster.jpg")
 
     def test_cinema_de_parser(self):
         html = """
