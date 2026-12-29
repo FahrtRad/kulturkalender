@@ -6,6 +6,7 @@ import sys
 import time
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta, timezone
+from html import unescape
 from pathlib import Path
 from urllib import robotparser
 from urllib.parse import unquote, urljoin
@@ -53,6 +54,18 @@ SOURCES = (
     Source("muenchen", "München", "https://www.muenchen.de/veranstaltungen/event/termine-der-woche", "muenchen"),
     Source("lindau", "Lindau", "https://www.lindau.de/veranstaltungen/", "lindau"),
     Source("lindau_kultur", "Lindau", "https://kultur.lindau.de/", "lindau_kultur"),
+    Source("goin", "Obergünzburg", "https://clubgoin.de/programm-events/", "jsonld"),
+    Source("kaminwerk", "Memmingen", "https://www.kaminwerk.de/programm/", "kaminwerk"),
+    Source("cocomo", "Ulm/Neu-Ulm", "https://cocomo.one/ulm/events/", "cocomo"),
+    Source("podium", "Kaufbeuren", "https://podium-kaufbeuren.de/", "podium"),
+    Source("esh", "Ulm/Neu-Ulm", "https://edwin-scharff-haus.de/events/", "esh"),
+    Source("putte", "Ulm/Neu-Ulm", "https://die-putte.de/programm/", "putte"),
+    Source("ulmer_zelt", "Ulm/Neu-Ulm", "https://ulmerzelt.de/?page_id=4565", "ulmer_zelt"),
+    Source("douala", "Ravensburg", "https://clubdouala.de/", "douala"),
+    Source("muffatwerk", "München", "https://www.muffatwerk.de/de/events", "muffatwerk"),
+    Source("feierwerk", "München", "https://www.feierwerk.de/konzert-kulturprogramm/kalender/", "feierwerk"),
+    Source("festspielhaus", "Bregenz", "https://www.festspielhausbregenz.com/eventkalender/", "festspielhaus"),
+    Source("kammgarn", "Hard", "https://www.kammgarn.at/", "kammgarn"),
 )
 
 
@@ -88,10 +101,11 @@ def parse_date_range(text):
     return None, None
 
 
-def parse_time(text):
-    match = re.search(r"(?<!\d)([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?", clean_text(text))
-    if not match:
+def parse_time(text, last=False):
+    matches = list(re.finditer(r"(?<!\d)([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?", clean_text(text)))
+    if not matches:
         return None
+    match = matches[-1] if last else matches[0]
     return f"{int(match.group(1)):02d}:{match.group(2)}"
 
 
@@ -103,6 +117,97 @@ def parse_iso_date(value):
         return date.fromisoformat(value[:10]), parse_time(value)
     start, end = parse_date_range(value)
     return start, end
+
+
+MONTH_NAMES = {
+    "januar": 1, "jan": 1, "jänner": 1, "jaenner": 1,
+    "februar": 2, "feb": 2,
+    "märz": 3, "maerz": 3, "mrz": 3,
+    "april": 4, "apr": 4,
+    "mai": 5,
+    "juni": 6, "jun": 6,
+    "juli": 7, "jul": 7,
+    "august": 8, "aug": 8,
+    "september": 9, "sep": 9, "sept": 9,
+    "oktober": 10, "oct": 10,
+    "november": 11, "nov": 11,
+    "dezember": 12, "dec": 12,
+}
+MONTH_PATTERN = "|".join(sorted(MONTH_NAMES, key=len, reverse=True))
+
+
+def parse_flexible_date(value, url="", date_from_url=None, today=None):
+    value = clean_text(value)
+    if not value and not url:
+        return None, None, None
+    if re.match(r"^\d{4}-\d{2}-\d{2}", value):
+        return date.fromisoformat(value[:10]), None, parse_time(value)
+    start, end = parse_date_range(value)
+    if start:
+        return start, end, parse_time(value)
+    month_first = re.search(rf"\b(\d{{1,2}})\.?\s+({MONTH_PATTERN})\s+(\d{{4}})\b", value, re.IGNORECASE)
+    month_last = re.search(rf"\b({MONTH_PATTERN})\s+(\d{{1,2}})(?:,)?\s+(\d{{4}})\b", value, re.IGNORECASE)
+    if month_first or month_last:
+        match = month_first or month_last
+        if month_first:
+            day, month_name, year = match.groups()
+        else:
+            month_name, day, year = match.groups()
+        return date(int(year), MONTH_NAMES[month_name.lower()], int(day)), None, parse_time(value)
+    numeric_with_year = re.search(r"(?<!\d)(\d{1,2})\.(\d{1,2})\.(\d{2,4})(?!\d)", value)
+    if numeric_with_year:
+        day, month, year = map(int, numeric_with_year.groups())
+        if year < 100:
+            year += 2000
+        try:
+            return date(year, month, day), None, parse_time(value)
+        except ValueError:
+            return None, None, None
+    numeric = re.search(r"(?<!\d)(\d{1,2})\.(\d{1,2})\.?(?:\s+(\d{2,4}))?", value)
+    if not numeric:
+        if url and date_from_url == "iso":
+            url_date = re.search(r"(20\d{2})-(\d{1,2})-(\d{1,2})", url)
+            if url_date:
+                year, month, day = map(int, url_date.groups())
+                return date(year, month, day), None, parse_time(value)
+        elif url and date_from_url == "dmy":
+            url_date = re.search(r"(\d{1,2})[-/](\d{1,2})[-/](20\d{2})", url)
+            if url_date:
+                day, month, year = map(int, url_date.groups())
+                return date(year, month, day), None, parse_time(value)
+        return None, None, None
+    day, month = map(int, numeric.group(1, 2))
+    year_text = numeric.group(3)
+    year = int(year_text) if year_text else None
+    if year is not None and year < 100:
+        year += 2000
+    if year is None and url and date_from_url in {"iso", "dmy"}:
+        if date_from_url == "iso":
+            url_date = re.search(r"(20\d{2})-(\d{1,2})-(\d{1,2})", url)
+            if url_date:
+                year, month, day = map(int, url_date.groups())
+        else:
+            url_date = re.search(r"(\d{1,2})[-/](\d{1,2})[-/](20\d{2})", url)
+            if url_date:
+                day, month, year = map(int, url_date.groups())
+    if year is None and date_from_url == "year_month" and url:
+        url_date = re.search(r"(20\d{2})[/\-](\d{1,2})(?:[/\-]|$)", url)
+        if url_date:
+            year = int(url_date.group(1))
+            month = int(url_date.group(2))
+    if year is None:
+        today = today or datetime.now(ZoneInfo("Europe/Berlin")).date()
+        year = today.year
+        try:
+            candidate = date(year, month, day)
+        except ValueError:
+            return None, None, None
+        if candidate < today - timedelta(days=30):
+            year += 1
+    try:
+        return date(year, month, day), None, parse_time(value)
+    except ValueError:
+        return None, None, None
 
 
 def contains_word(text, word):
@@ -119,7 +224,7 @@ def normalize_category(*values):
         return "Film"
     if any(word in text for word in ("ausstellung", "museum", "galerie", "kunst", "foto")):
         return "Ausstellung"
-    if any(word in text for word in ("theater", "bühne", "musical", "opera", "komödie", "kabarett", "comedy", "lesung", "literatur")):
+    if any(word in text for word in ("theater", "bühne", "musical", "komödie", "kabarett", "comedy", "lesung", "literatur")) or ((contains_word(text, "oper") or contains_word(text, "opera")) and not contains_word(text, "black opera")):
         return "Theater"
     if has_music_reference(text):
         return "Konzert"
@@ -150,6 +255,7 @@ def venue_event_category(source, title, category="", description=""):
 
 
 CHURCH_PATTERN = re.compile(r"kirche|kirchlich|gottesdienst|predigt|taizé|taize|andacht|gebet|religion|glauben", re.IGNORECASE)
+CANCELLED_PATTERN = re.compile(r"\b(abgesagt|cancelled|canceled)\b", re.IGNORECASE)
 
 
 def is_church_event(event):
@@ -159,7 +265,7 @@ def is_church_event(event):
 
 def make_event(source, title, start, url, *, end=None, time_value=None, location="", category="", description="", image="", preserve_category=False):
     title = clean_text(title)
-    if not title or start is None:
+    if not title or start is None or CANCELLED_PATTERN.search(title):
         return None
     url = urljoin(source.url, clean_text(url) or source.url)
     image = clean_text(image)
@@ -189,6 +295,270 @@ def make_event(source, title, start, url, *, end=None, time_value=None, location
 def extract_image(container, selector="img[src]"):
     image = container.select_one(selector) if container else None
     return image["src"] if image else ""
+
+
+EVENT_CARD_CONFIGS = {
+    "kaminwerk": {
+        "container": ".event-teaser",
+        "date": "time[datetime]",
+        "date_attr": "datetime",
+        "title": ".event__title",
+        "url": "a.event__link[href^='/event/']",
+        "category": ".badge__category",
+        "description": ".event__teaser",
+        "image": "img[src]",
+        "location": ".event__location",
+        "time": ".event-times",
+        "time_last": True,
+        "default_location": "Kaminwerk Memmingen",
+    },
+    "cocomo": {
+        "container": "li.site-festival",
+        "date": "time[datetime]",
+        "date_attr": "datetime",
+        "title": ".site-festival-title a",
+        "url": ".site-festival-title a[href]",
+        "category": ".site-event-label",
+        "description": ".site-festival-meta",
+        "image": ".site-festival-media img[src]",
+        "default_location": "Cocomo Ulm",
+    },
+    "podium": {
+        "container": ".mod_eventlist .event",
+        "date": "time.date",
+        "date_attr": "datetime",
+        "title": "a[href]",
+        "url": "a[href]",
+        "category": ".genre",
+        "description": ".subtitle",
+        "default_location": "Podium Kaufbeuren",
+    },
+    "esh": {
+        "container": ".esh-event-query",
+        "date": ".esh-beitrag-datum-ziel",
+        "title": ".wp-block-post-title a",
+        "url": ".wp-block-post-title a[href]",
+        "category": ".esh-event-query-kategorie",
+        "description": ".esh-beitrag-einleitung-ziel",
+        "image": ".wp-post-image[src]",
+        "default_location": "Edwin-Scharff-Haus Neu-Ulm",
+    },
+    "putte": {
+        "container": ".kalender-card",
+        "date": ".date-wrapper .title-4",
+        "title": ".title-3.programm",
+        "url": "a.link-block[href]",
+        "category": ".kategorie",
+        "default_location": "PUTTE Neu-Ulm",
+    },
+    "ulmer_zelt": {
+        "container": ".mec-event-article",
+        "date": ".mec-start-date-label",
+        "title": ".mec-event-title a",
+        "url": ".mec-event-title a[href]",
+        "time": ".mec-start-time",
+        "image": ".mec-event-image img[src]",
+        "location": ".mec-event-loc-place",
+        "default_location": "Ulmer Zelt",
+    },
+    "douala": {
+        "container": ".fusion-events-post",
+        "date": ".event-date",
+        "title": "h4",
+        "url": ".fusion-events-right a[href]",
+        "category": ".event-category",
+        "date_from_url": "year_month",
+        "default_location": "Club Douala Ravensburg",
+    },
+    "muffatwerk": {
+        "container": ".entry.event",
+        "date": ".date",
+        "date_alternative": ".supertitle",
+        "date_alternative_pattern": "Verlegt auf",
+        "title": "a.tile-link .visually-hidden, .hover-out .entry-data.center",
+        "url": "a.tile-link[href]",
+        "category": ".entry-data.right .circle span",
+        "location": ".hover-in .entry-data.center",
+        "location_pattern": r"Ort:\s*(.*?)(?:\s+—|$)",
+        "time": "time[datetime]",
+        "time_attr": "datetime",
+        "date_from_url": "iso",
+        "image": "img[src]",
+        "default_location": "Muffatwerk München",
+    },
+    "feierwerk": {
+        "container": ".event-fullwidth-card",
+        "date": ".event-date-location",
+        "title": ".event-name h3, .event-collection-name h3, .event-artist-name",
+        "url": ".event-content-overlay-link[href]",
+        "date_from_url": "dmy",
+        "skip_url": "/dv/",
+        "image": ".fullwidth-event-image[src]",
+        "default_location": "Feierwerk München",
+    },
+    "festspielhaus": {
+        "container": ".eventItem",
+        "skip_class": "geschlosseneVeranstaltung",
+        "date": "a.button[title]",
+        "date_attr": "title",
+        "title": ".galleryHeadline",
+        "url": "a.positioned[href]",
+        "category": ".galleryText",
+        "image": "img[data-src]",
+        "default_location": "Festspielhaus Bregenz",
+    },
+    "kammgarn": {
+        "container": ".eventItem",
+        "date": ".factsContainer span",
+        "title": ".eventItemTitleContainer h2",
+        "url": "a.positioned[href]",
+        "category": ".factsContainer .color",
+        "time": ".factsContainer .font-XS",
+        "time_dot": True,
+        "date_from_url": "year_month",
+        "image": "img[src]",
+        "default_location": "Kammgarn Hard",
+    },
+}
+
+
+def card_text(card, selector):
+    element = card.select_one(selector) if selector else None
+    return clean_text(element.get_text(" ", strip=True)) if element else ""
+
+
+def card_image(card, selector):
+    image = card.select_one(selector) if selector else None
+    if not image:
+        return ""
+    return image.get("data-src") or image.get("src") or ""
+
+
+def parse_configured_events(html, source):
+    config = EVENT_CARD_CONFIGS.get(source.parser, {})
+    if not config:
+        return []
+    soup = BeautifulSoup(html, "html.parser")
+    seen = {}
+    for card in soup.select(config["container"]):
+        rescheduled = False
+        if config.get("skip_class") and config["skip_class"] in (card.get("class") or []):
+            continue
+        link = card.select_one(config["url"]) if config.get("url") else None
+        url = link.get("href", "") if link else ""
+        if config.get("skip_url") and config["skip_url"] in url:
+            continue
+        date_element = card.select_one(config["date"]) if config.get("date") else None
+        date_attr = config.get("date_attr")
+        date_value = date_element.get(date_attr, "") if date_element and date_attr else card_text(card, config.get("date"))
+        if config.get("date_alternative"):
+            alternative_date = card_text(card, config["date_alternative"])
+            if alternative_date and re.search(config["date_alternative_pattern"], alternative_date):
+                date_value = alternative_date
+                rescheduled = True
+        start, end, date_time = parse_flexible_date(date_value, url, config.get("date_from_url"))
+        if not start:
+            continue
+        title_element = card.select_one(config["title"]) if config.get("title") else None
+        if not title_element:
+            continue
+        title_attr = config.get("title_attr")
+        title = title_element.get(title_attr, "") if title_attr else title_element.get_text(" ", strip=True)
+        time_value = date_time
+        if config.get("time"):
+            time_element = card.select_one(config["time"])
+            if time_element:
+                time_attr = config.get("time_attr")
+                time_value_text = time_element.get(time_attr, "") if time_attr else time_element.get_text(" ", strip=True)
+                if config.get("time_dot"):
+                    time_value_text = time_value_text.replace(".", ":")
+                time_value = parse_time(time_value_text, last=config.get("time_last", False)) or time_value
+        location = card_text(card, config.get("location"))
+        if config.get("location_pattern"):
+            location_match = re.search(config["location_pattern"], location)
+            location = location_match.group(1).strip() if location_match else ""
+        image = card_image(card, config.get("image"))
+        event = make_event(
+            source,
+            title,
+            start,
+            url or source.url,
+            end=end,
+            time_value=time_value,
+            location=location or config.get("default_location", ""),
+            category=card_text(card, config.get("category")) or config.get("default_category", ""),
+            description=card_text(card, config.get("description")),
+            image=image,
+        )
+        if not event:
+            continue
+        key = (event["title"], event["start"], event.get("time"))
+        previous = seen.get(key)
+        if previous is None or (previous[1] and not rescheduled):
+            seen[key] = (event, rescheduled)
+    return [event for event, _ in seen.values()]
+
+
+def iter_jsonld_events(value):
+    if isinstance(value, dict):
+        types = value.get("@type", [])
+        if isinstance(types, str):
+            types = [types]
+        if "Event" in types:
+            yield value
+        for child in value.values():
+            yield from iter_jsonld_events(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from iter_jsonld_events(child)
+
+
+def parse_jsonld_events(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    seen = set()
+    for script in soup.find_all("script", type="application/ld+json"):
+        try:
+            data = json.loads(script.string or script.get_text())
+        except (TypeError, ValueError):
+            continue
+        for item in iter_jsonld_events(data):
+            if "cancel" in str(item.get("eventStatus", "")).lower():
+                continue
+            start, end, time_value = parse_flexible_date(item.get("startDate", ""))
+            if not start:
+                continue
+            if item.get("endDate"):
+                end, _, _ = parse_flexible_date(item["endDate"])
+            title = unescape(str(item.get("name", "")))
+            description = BeautifulSoup(unescape(str(item.get("description") or "")), "html.parser").get_text(" ", strip=True)
+            image = item.get("image", "")
+            if isinstance(image, dict):
+                image = image.get("url", "")
+            if isinstance(image, list):
+                image = image[0] if image else ""
+            location = item.get("location", "")
+            if isinstance(location, dict):
+                location = location.get("name", "")
+            event = make_event(
+                source,
+                title,
+                start,
+                unescape(str(item.get("url") or source.url)),
+                end=end,
+                time_value=time_value,
+                location=unescape(str(location)),
+                category=unescape(str(item.get("eventCategory") or item.get("category") or "")),
+                description=description,
+                image=unescape(image) if isinstance(image, str) else "",
+            )
+            if not event:
+                continue
+            key = (event["url"], event["start"], event.get("time"), event["title"])
+            if key not in seen:
+                seen.add(key)
+                events.append(event)
+    return events
 
 
 def parse_allgaeu(html, source):
@@ -778,6 +1148,18 @@ PARSERS = {
     "muenchen": parse_muenchen,
     "lindau": parse_lindau,
     "lindau_kultur": parse_lindau_kultur,
+    "jsonld": parse_jsonld_events,
+    "kaminwerk": parse_configured_events,
+    "cocomo": parse_configured_events,
+    "podium": parse_configured_events,
+    "esh": parse_configured_events,
+    "putte": parse_configured_events,
+    "ulmer_zelt": parse_configured_events,
+    "douala": parse_configured_events,
+    "muffatwerk": parse_configured_events,
+    "feierwerk": parse_configured_events,
+    "festspielhaus": parse_configured_events,
+    "kammgarn": parse_configured_events,
 }
 
 
@@ -801,6 +1183,8 @@ def fetch_html(session, source):
         time.sleep(source.delay)
     response = session.get(request_url, headers=headers, timeout=60)
     response.raise_for_status()
+    if response.encoding and response.encoding.lower() == "iso-8859-1":
+        response.encoding = response.apparent_encoding
     return response.text
 
 
