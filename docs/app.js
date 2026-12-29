@@ -6,6 +6,7 @@ const elements = {
   search: document.querySelector('#search'),
   region: document.querySelector('#region'),
   category: document.querySelector('#category'),
+  dateMode: document.querySelector('#date-mode'),
   date: document.querySelector('#date'),
   clearDate: document.querySelector('#clear-date'),
   status: document.querySelector('#status'),
@@ -49,16 +50,44 @@ function populateFilters() {
   categories.forEach((category) => addOption(elements.category, category));
 }
 
+function toISODate(value) {
+  return `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, '0')}-${String(value.getDate()).padStart(2, '0')}`;
+}
+
+function getSelectedPeriod() {
+  const selectedDate = elements.date.value;
+  if (!selectedDate) {
+    return null;
+  }
+  const date = new Date(`${selectedDate}T12:00:00`);
+  const mode = elements.dateMode.value;
+  if (mode === 'month') {
+    return {
+      start: toISODate(new Date(date.getFullYear(), date.getMonth(), 1, 12)),
+      end: toISODate(new Date(date.getFullYear(), date.getMonth() + 1, 0, 12)),
+    };
+  }
+  if (mode === 'quarter') {
+    const quarterStartMonth = Math.floor(date.getMonth() / 3) * 3;
+    return {
+      start: toISODate(new Date(date.getFullYear(), quarterStartMonth, 1, 12)),
+      end: toISODate(new Date(date.getFullYear(), quarterStartMonth + 3, 0, 12)),
+    };
+  }
+  return { start: selectedDate, end: selectedDate };
+}
+
 function filteredEvents() {
   const query = elements.search.value.trim().toLocaleLowerCase('de');
   const region = elements.region.value;
   const category = elements.category.value;
-  const selectedDate = elements.date.value;
+  const period = getSelectedPeriod();
   return state.events.filter((event) => {
     const matchesQuery = !query || `${event.title} ${event.location || ''}`.toLocaleLowerCase('de').includes(query);
     const matchesRegion = !region || event.region === region;
     const matchesCategory = !category || event.category === category;
-    const matchesDate = !selectedDate || (event.end ? selectedDate >= event.start && selectedDate <= event.end : selectedDate === event.start);
+    const eventEnd = event.end || event.start;
+    const matchesDate = !period || (event.start <= period.end && eventEnd >= period.start);
     return matchesQuery && matchesRegion && matchesCategory && matchesDate;
   });
 }
@@ -159,7 +188,7 @@ async function loadEvents() {
   }
 }
 
-[elements.search, elements.region, elements.category, elements.date].forEach((element) => {
+[elements.search, elements.region, elements.category, elements.dateMode, elements.date].forEach((element) => {
   element.addEventListener(element === elements.search ? 'input' : 'change', render);
 });
 

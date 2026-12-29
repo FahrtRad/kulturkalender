@@ -1,6 +1,6 @@
 # Kulturkalender
 
-Mobile Web-App für Konzerte, Ausstellungen und Veranstaltungen im Allgäu, in Bregenz, Ulm/Neu-Ulm, Augsburg, München und Lindau. Die App ist statisch, ohne KI-Funktionalität ausgelegt und bietet einen Datumsfilter für beliebige Tage.
+Mobile Web-App für Konzerte, Ausstellungen und Veranstaltungen im Allgäu, in Bregenz, Ulm/Neu-Ulm, Augsburg, München und Lindau. Die App ist statisch, ohne KI-Funktionalität ausgelegt und bietet einen Zeitraumfilter für Tage, Monate und Quartale.
 
 ## Lokal entwickeln
 
