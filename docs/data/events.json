@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T13:33:57.236484Z",
+  "generated_at": "2026-12-29T13:48:30.426957Z",
   "events": [
     {
       "id": "983faf178beadb34c5a1",
@@ -5889,7 +5889,7 @@
       "end": null,
       "time": "20:00",
       "location": "Spectrum, Ulmer Straße 234 a",
-      "category": "Sonstiges",
+      "category": "Konzert",
       "region": "Augsburg",
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59779-club-80ies-mit-dj-heiner/",
@@ -5983,7 +5983,7 @@
       "end": null,
       "time": "22:00",
       "location": "Rockfabrik, Piccardstraße 6 a",
-      "category": "Sonstiges",
+      "category": "Konzert",
       "region": "Augsburg",
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59959-rockfabrik-revival-night-mit-dj-eddy/",
@@ -8688,7 +8688,7 @@
       "end": null,
       "time": "21:00",
       "location": "Spectrum, Ulmer Straße 234 a",
-      "category": "Sonstiges",
+      "category": "Konzert",
       "region": "Augsburg",
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59791-augsburg-city-nights-mit-dj-mike/",
@@ -16271,7 +16271,7 @@
       "end": null,
       "time": null,
       "location": null,
-      "category": "Sonstiges",
+      "category": "Konzert",
       "region": "Lindau",
       "source": "lindau_kultur",
       "url": "https://kultur.lindau.de/events/berta-epple/1802115000",

@@ -80,6 +80,37 @@ class CategoryTests(unittest.TestCase):
     def test_rockys_is_not_concert(self):
         self.assertEqual(fe.normalize_category("", "I Play Rocky"), "Sonstiges")
 
+    def test_music_description_fallback(self):
+        self.assertEqual(
+            fe.normalize_event_category("", "BERTA EPPLE", "Die drei Musiker spielen an ihren Instrumenten."),
+            "Konzert",
+        )
+        self.assertEqual(fe.normalize_event_category("", "Club 80ies mit DJ Heiner"), "Konzert")
+
+    def test_description_does_not_override_other_categories(self):
+        self.assertEqual(
+            fe.normalize_event_category("", "Feiertagsführung", "Einblicke ins Ausstellungskonzept"),
+            "Sonstiges",
+        )
+        self.assertEqual(
+            fe.normalize_event_category("", "Typen", "Das neue Masken-Beatbox-Stück aus Berlin."),
+            "Sonstiges",
+        )
+
+    def test_music_keywords_require_word_boundaries(self):
+        self.assertEqual(
+            fe.normalize_event_category("Mensch & Gesellschaft", "Kinderwagen- und Tragetuch-Lauftreff", "Familienstützpunkt"),
+            "Sonstiges",
+        )
+        self.assertEqual(
+            fe.normalize_event_category("Vortrag", "punkt7 – 30 Minuten innehalten für die Nöte der Welt"),
+            "Sonstiges",
+        )
+        self.assertEqual(
+            fe.normalize_event_category("Gesundheit & Erholung", "Lauftreff Lindau", "Eichwaldstraße / Bahlsenbrücke"),
+            "Sonstiges",
+        )
+
     def test_kqa_concert_category(self):
         self.assertEqual(fe.kqa_concert_category("Urban Junior", "Gitarre, Punk und Blues"), "Konzert")
         self.assertEqual(fe.kqa_concert_category("WIR tanzen im Viereck", "Electro-Clash, Indie, NewWave, Turntables"), "Konzert")
