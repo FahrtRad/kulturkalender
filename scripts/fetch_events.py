@@ -36,7 +36,11 @@ SOURCES = (
     Source("allgaeu", "Allgäu", "https://www.allgaeu.de/kultur/veranstaltungen", "allgaeu"),
     Source("kempten", "Kempten", "https://www.kempten-erleben.de/events", "kempten"),
     Source("memmingen", "Memmingen", "https://www.memmingen.de/veranstaltungen.html", "memmingen"),
+    Source("mewo", "Memmingen", "https://www.mewo-kunsthalle.de/kalender.html", "mewo"),
     Source("kaufbeuren", "Kaufbeuren", "https://www.kaufbeuren-tourismus.de/veranstaltungskalender", "kaufbeuren"),
+    Source("kub", "Bregenz", "https://www.kunsthaus-bregenz.at/kalender", "kub"),
+    Source("kunsthalle_kempten", "Kempten", "https://www.kunsthalle-kempten.de/", "kunsthalle_kempten"),
+    Source("badstube_wangen", "Wangen im Allgäu", "https://www.wangen.de/buerger/leben-in-wangen/kunst-und-kultur/staedtische-galerie-in-der-badstube", "badstube_wangen"),
     Source("vaudeville", "Lindau", "https://www.adticket.de/Club-Vaudeville.html", "reservix", browser=True),
     Source("kqa", "Kempten", "https://kulturquartier-allgaeu.de/programm/aktuell", "kqa"),
     Source("backstage", "München", "https://www.muenchen.de/veranstaltungen/veranstaltungsorte/backstage", "muenchen"),
@@ -530,11 +534,152 @@ def parse_cinema_de(html, source):
     return events
 
 
+def parse_mewo_time(text):
+    text = re.sub(r"\d{1,2}\.\d{1,2}\.\d{4}", "", clean_text(text))
+    range_match = re.search(r"(\d{1,2})(?:[.:](\d{2}))?\s*[–-]\s*\d{1,2}(?:[.:]\d{2})?", text)
+    if range_match:
+        hour = int(range_match.group(1))
+        minute = int(range_match.group(2) or 0)
+        return f"{hour:02d}:{minute:02d}"
+    matches = []
+    for match in re.finditer(r"(\d{1,2})(?:[.:](\d{2}))?\s*Uhr", text):
+        matches.append((match.start(), match.group(1), match.group(2)))
+    for match in re.finditer(r"(\d{1,2})[.:](\d{2})", text):
+        matches.append((match.start(), match.group(1), match.group(2)))
+    if not matches:
+        return None
+    _, hour, minute = min(matches)
+    return f"{int(hour):02d}:{int(minute or 0):02d}"
+
+
+def parse_mewo(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    for row in soup.select("table.table tr"):
+        cells = row.find_all("td")
+        if len(cells) < 2:
+            continue
+        date_element = cells[0].select_one(".h5")
+        content = cells[1]
+        headings = content.select(".h4")
+        if not date_element or not headings:
+            continue
+        start, end = parse_date_range(date_element.get_text(" ", strip=True))
+        if len(headings) > 1:
+            category = headings[0].get_text(" ", strip=True)
+            title = headings[-1].get_text(" ", strip=True)
+        else:
+            category = headings[0].get_text(" ", strip=True)
+            bold = content.find("b")
+            title = bold.get_text(" ", strip=True) if bold else category
+        link = content.find("a", href=True)
+        event = make_event(
+            source,
+            title,
+            start,
+            link["href"] if link else source.url,
+            end=end,
+            time_value=parse_mewo_time(date_element.get_text(" ", strip=True)),
+            category=category,
+            description=content.get_text(" ", strip=True),
+        )
+        if event:
+            events.append(event)
+    return events
+
+
+def parse_kub(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    for item in soup.select(".event-wrapper"):
+        title = item.select_one(".event-title")
+        date_element = item.select_one(".event-date[data-start]")
+        link = item.find("a", href=True)
+        if not title or not date_element:
+            continue
+        start = date.fromisoformat(date_element["data-start"][:10])
+        end = date.fromisoformat(date_element["data-end"][:10]) if date_element.get("data-end") else None
+        time_element = item.select_one(".event-time .startTime[content]")
+        venue = item.select_one(".event-venue [property=name]")
+        description = item.select_one(".event-description")
+        event = make_event(
+            source,
+            title.get_text(" ", strip=True),
+            start,
+            link["href"] if link else source.url,
+            end=end,
+            time_value=time_element["content"] if time_element else None,
+            location=venue.get_text(" ", strip=True) if venue else "Kunsthaus Bregenz",
+            description=description.get_text(" ", strip=True) if description else "",
+        )
+        if event:
+            events.append(event)
+    return events
+
+
+def parse_kunsthalle_kempten(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    for item in soup.select(".kachel-teaser-item"):
+        heading = item.select_one(".kachel-teaser-text h4")
+        if not heading:
+            continue
+        text = clean_text(heading.get_text(" ", strip=True))
+        start, end = parse_date_range(text)
+        if not start:
+            continue
+        title = text.split("▪", 1)[1].strip() if "▪" in text else text
+        link = item.find("a", href=True)
+        description = item.select_one(".kachel-teaser-text p")
+        event = make_event(
+            source,
+            title,
+            start,
+            link["href"] if link else source.url,
+            end=end,
+            location="Kunsthalle Kempten",
+            category="Ausstellung",
+            description=description.get_text(" ", strip=True) if description else "",
+        )
+        if event:
+            events.append(event)
+    return events
+
+
+def parse_badstube_wangen(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    for row in soup.select("table.ce-table tr"):
+        cells = row.find_all("td")
+        if len(cells) < 2:
+            continue
+        start, end = parse_date_range(cells[0].get_text(" ", strip=True))
+        title = clean_text(cells[1].get_text(" ", strip=True))
+        if not start or not title:
+            continue
+        event = make_event(
+            source,
+            title,
+            start,
+            source.url,
+            end=end,
+            location="Städtische Galerie in der Badstube",
+            category="Ausstellung",
+        )
+        if event:
+            events.append(event)
+    return events
+
+
 PARSERS = {
     "allgaeu": parse_allgaeu,
     "kempten": parse_kempten,
     "memmingen": parse_memmingen,
+    "mewo": parse_mewo,
     "kaufbeuren": parse_kaufbeuren,
+    "kub": parse_kub,
+    "kunsthalle_kempten": parse_kunsthalle_kempten,
+    "badstube_wangen": parse_badstube_wangen,
     "reservix": parse_reservix,
     "kqa": parse_kqa,
     "roxy": parse_roxy,

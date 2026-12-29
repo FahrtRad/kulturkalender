@@ -6,6 +6,8 @@ const elements = {
   search: document.querySelector('#search'),
   region: document.querySelector('#region'),
   category: document.querySelector('#category'),
+  date: document.querySelector('#date'),
+  clearDate: document.querySelector('#clear-date'),
   status: document.querySelector('#status'),
   events: document.querySelector('#events'),
 };
@@ -51,11 +53,13 @@ function filteredEvents() {
   const query = elements.search.value.trim().toLocaleLowerCase('de');
   const region = elements.region.value;
   const category = elements.category.value;
+  const selectedDate = elements.date.value;
   return state.events.filter((event) => {
     const matchesQuery = !query || `${event.title} ${event.location || ''}`.toLocaleLowerCase('de').includes(query);
     const matchesRegion = !region || event.region === region;
     const matchesCategory = !category || event.category === category;
-    return matchesQuery && matchesRegion && matchesCategory;
+    const matchesDate = !selectedDate || (event.end ? selectedDate >= event.start && selectedDate <= event.end : selectedDate === event.start);
+    return matchesQuery && matchesRegion && matchesCategory && matchesDate;
   });
 }
 
@@ -155,8 +159,13 @@ async function loadEvents() {
   }
 }
 
-[elements.search, elements.region, elements.category].forEach((element) => {
+[elements.search, elements.region, elements.category, elements.date].forEach((element) => {
   element.addEventListener(element === elements.search ? 'input' : 'change', render);
+});
+
+elements.clearDate.addEventListener('click', () => {
+  elements.date.value = '';
+  render();
 });
 
 loadEvents();

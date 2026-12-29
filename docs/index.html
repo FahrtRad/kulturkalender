@@ -12,7 +12,7 @@
 </head>
 <body>
   <header class="app-header">
-    <p class="eyebrow">Allgäu · Ulm/Neu-Ulm · Augsburg · München · Lindau</p>
+    <p class="eyebrow">Allgäu · Bregenz · Ulm/Neu-Ulm · Augsburg · München · Lindau</p>
     <h1>Kulturkalender</h1>
     <p>Konzerte, Ausstellungen und Veranstaltungen an einem Ort.</p>
   </header>
@@ -34,6 +34,11 @@
           <option value="">Alle Kategorien</option>
         </select>
       </label>
+      <label>
+        <span>Datum</span>
+        <input id="date" type="date">
+      </label>
+      <button id="clear-date" class="clear-date" type="button">Alle Daten</button>
     </section>
     <p id="status" class="status" role="status">Termine werden geladen …</p>
     <div id="events" class="event-list"></div>

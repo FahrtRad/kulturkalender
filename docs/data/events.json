@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T10:25:57.158460Z",
+  "generated_at": "2026-12-29T10:35:02.203797Z",
   "events": [
     {
       "id": "983faf178beadb34c5a1",
@@ -25,6 +25,19 @@
       "region": "München",
       "source": "muenchen",
       "url": "https://www.muenchen.de/veranstaltungen/freizeit/ausstellung-museen/stonehenge-uralte-geheimnisse-neue-entdeckungen",
+      "description": null
+    },
+    {
+      "id": "923d048baaae48314982",
+      "title": "Der Drogenhändler",
+      "start": "2026-11-07",
+      "end": "2027-02-14",
+      "time": null,
+      "location": "Städtische Galerie in der Badstube",
+      "category": "Ausstellung",
+      "region": "Wangen im Allgäu",
+      "source": "badstube_wangen",
+      "url": "https://www.wangen.de/buerger/leben-in-wangen/kunst-und-kultur/staedtische-galerie-in-der-badstube",
       "description": null
     },
     {
@@ -431,6 +444,19 @@
       "description": null
     },
     {
+      "id": "40d890311816af813a26",
+      "title": "Zwischen Berlin und Tbilissi. Junge Fotograf*innen schauen auf ihre Welt",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "10:00",
+      "location": "Stadthaus Ulm Münsterplatz 50, 89073 Ulm-Mitte",
+      "category": "Ausstellung",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/52996/Zwischen Berlin und Tbilissi. Junge Fotograf*innen schauen auf ihre Welt/Stadthaus Ulm/Kultur/",
+      "description": null
+    },
+    {
       "id": "24e51d4e37eea2c60100",
       "title": "Ägypten: Geschichte und Modernität. Fotografien von Alfred Seiland",
       "start": "2026-12-29",
@@ -457,19 +483,6 @@
       "description": null
     },
     {
-      "id": "d6fd3d9cc8d3649faa98",
-      "title": "Dauerausstellung \"Hochschule für Gestaltung Ulm: Von der Stunde Null bis 1968\"",
-      "start": "2026-12-29",
-      "end": null,
-      "time": "11:00",
-      "location": "HfG-Archiv Ulm Am Hochsträß 8, 89081 Ulm",
-      "category": "Ausstellung",
-      "region": "Ulm/Neu-Ulm",
-      "source": "ulm",
-      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/45421/Dauerausstellung \"Hochschule für Gestaltung Ulm: Von der Stunde Null bis 1968\"/HfG-Archiv Ulm/Kultur/",
-      "description": null
-    },
-    {
       "id": "ed099b5cdb7986f1b028",
       "title": "Heiner Meyer – Transmission",
       "start": "2026-12-29",
@@ -493,19 +506,6 @@
       "region": "München",
       "source": "muenchen",
       "url": "https://www.muenchen.de/veranstaltungen/freizeit/ausstellung-museen/mater-gonzalo-borondo",
-      "description": null
-    },
-    {
-      "id": "586b3369ac2b1a3c24c4",
-      "title": "Neue Ausstellung „Vom Logo zur Identität: Visuelle Erscheinungsbilder der Bundesrepublik“",
-      "start": "2026-12-29",
-      "end": null,
-      "time": "11:00",
-      "location": "HfG-Archiv Ulm Am Hochsträß 8, 89081 Ulm",
-      "category": "Ausstellung",
-      "region": "Ulm/Neu-Ulm",
-      "source": "ulm",
-      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/53777/Neue Ausstellung „Vom Logo zur Identität: Visuelle Erscheinungsbilder der Bundesrepublik“/HfG-Archiv Ulm/Kultur/",
       "description": null
     },
     {
@@ -897,6 +897,19 @@
       "source": "cineplex",
       "url": "https://www.kino.de/kinoprogramm/stadt/memmingen/kino/cineplex-memmingen/",
       "description": "„Dune: Part Three“ spielt fast zwei Jahrzehnte, nachdem Paul Atreides die Macht über das Universum übernommen hat. Als skrupelloser Imperator sieht er sich nun mit den Folgen seiner Herrschaft konfrontiert: Alte Verbündete kehren zurück, schreckliche neue Bedrohungen erheben sich – und in jedem Schatten lauert Verrat. Geplagt von Visionen vom Untergang des Imperiums und von der Rückkehr seiner längst verlorenen Liebe gerät Paul immer tiefer in eine weitreichende Verschwörung, in der Chani eine e"
+    },
+    {
+      "id": "c179ede6fe2ff98e9472",
+      "title": "Stadtführung mit Besichtigung des Münsters",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "14:30",
+      "location": "Tourist-Information, Stadthaus Münsterplatz 50, 89073 Ulm",
+      "category": "Sonstiges",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/38736/Stadtführung mit Besichtigung des Münsters/Tourist-Information, Stadthaus/Freizeit/",
+      "description": null
     },
     {
       "id": "c71221d7039182ff59d9",
@@ -1313,19 +1326,6 @@
       "source": "kinokempten",
       "url": "https://www.kino.de/kinoprogramm/stadt/kempten/kino/colosseum-center-kempten/",
       "description": "Der Film ist inspiriert von einer wahren Freundschaft: Amir ist 31, schwul und gerade aus dem Iran geflüchtet. Agnes ist 101, ein Berliner Original und immer noch zu jung fürs Altersheim (findet sie). Die beiden ziehen zusammen, werden Freunde - und retten einander das Leben."
-    },
-    {
-      "id": "e09cd1ddb42a7087f4e1",
-      "title": "Spanisch Spaziergang – jeden Dienstag",
-      "start": "2026-12-29",
-      "end": null,
-      "time": "18:30",
-      "location": "Treffpunkt: vor der Stadtbibliothek Ulm Vestgasse, 89073 Ulm",
-      "category": "Sonstiges",
-      "region": "Ulm/Neu-Ulm",
-      "source": "ulm",
-      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/47142/Spanisch Spaziergang – jeden Dienstag/Treffpunkt: vor der Stadtbibliothek Ulm/Freizeit/",
-      "description": null
     },
     {
       "id": "f298b9b5f255d1128646",
@@ -4500,6 +4500,19 @@
       "description": "In AVENGERS: DOOMSDAY geraten die Helden dreier Universen auf einen tödlichen Kollisionskurs und sehen sich einer existenziellen Bedrohung gegenüber, wie sie sie noch nie zuvor erlebt haben."
     },
     {
+      "id": "62f0f0fff25d886dbb7b",
+      "title": "Feiertagsführung | Neujahr",
+      "start": "2027-01-01",
+      "end": "2027-01-01",
+      "time": "16:00",
+      "location": "Kunsthaus Bregenz",
+      "category": "Sonstiges",
+      "region": "Bregenz",
+      "source": "kub",
+      "url": "https://www.kunsthaus-bregenz.at/kalender",
+      "description": "Spannende Hintergründe und Einblicke ins Ausstellungskonzept – auch am Feiertag! Beitrag: € 7 zzgl. Eintritt"
+    },
+    {
       "id": "479c7d6289603ba4c7c8",
       "title": "Avengers 5: Doomsday",
       "start": "2027-01-01",
@@ -5254,6 +5267,19 @@
       "description": "In der Coming-of-Age-Geschichte lernen wir die impulsive und mit sich und ihrem Leben überforderte Teenagerin Billie kennen. Ihre Mutter Alice ist kontrolliert, zugeknöpft und offensichtlich nicht ganz ehrlich, wenn es um ihre Vergangenheit geht. Als Billie versehentlich verborgene Kräfte freisetzt, wird sie aus ihrem beschaulichen Vorstadtleben direkt in das magische Reich Hex katapultiert. Auf ihrer spektakulären Reise voller Magie, Wunder und unerwarteter Entdeckungen stößt Billie auf lang ve"
     },
     {
+      "id": "a77c3faea36583b936ff",
+      "title": "Alex MÃ¼ller: Alexandraplatz (auf Reisen)",
+      "start": "2027-01-02",
+      "end": null,
+      "time": "15:00",
+      "location": null,
+      "category": "Sonstiges",
+      "region": "Memmingen",
+      "source": "mewo",
+      "url": "https://www.mewo-kunsthalle.de/kalender.html",
+      "description": "FÃ¼hrung Alex MÃ¼ller: Alexandraplatz (auf Reisen) mit Andrea Himmelsbach 2 Euro | ohne Anmeldung"
+    },
+    {
       "id": "ae92d33038d61e297a0f",
       "title": "Avengers 5: Doomsday",
       "start": "2027-01-02",
@@ -5943,6 +5969,19 @@
       "description": "Obwohl im Herzwald alle ganz lilalieb zu ihm sind und es ununterbrochen mit gezuckertem Glücksklee füttern, benimmt sich das kleine Einhorn so gar nicht einhornmäßig. Es sagt einfach immer nur zu allem „Nein!“, sodass seine Familie es bald nur noch NEINhorn nennt. Eines Tages wird dem NEINhorn die gli-gla-glückliche, schniggelig-schnuggelige Zuckerwattewelt einfach zu viel. Also trabt es kurzerhand los – auf nach Nirgends, stets unter der Devise: um Himmels willen bloß kein Abenteuer erleben! Au"
     },
     {
+      "id": "cf234619ceba4c9463df",
+      "title": "Architekturführung",
+      "start": "2027-01-03",
+      "end": "2027-01-03",
+      "time": "11:00",
+      "location": "Kunsthaus Bregenz",
+      "category": "Sonstiges",
+      "region": "Bregenz",
+      "source": "kub",
+      "url": "https://www.kunsthaus-bregenz.at/kalender",
+      "description": "Einmal pro Ausstellung widmet sich eine Führung speziell dem preisgekrönten Bau des Schweizer Architekten Peter Zumthor. Teilnehmer*innen blicken hinter die Kulissen des KUB ..."
+    },
+    {
       "id": "ee10d19f52eca16acd7a",
       "title": "Asterix und das Königreich Nubien",
       "start": "2027-01-03",
@@ -6006,6 +6045,19 @@
       "source": "cineplex",
       "url": "https://www.kino.de/kinoprogramm/stadt/memmingen/kino/cineplex-memmingen/",
       "description": "An Weihnachten kehren Dwayne Johnson, Kevin Hart, Jack Black und Karen Gillan zurück in JUMANJI: OPEN WORLD, dem urkomischen letzten Teil der weltweit extrem erfolgreichen Action-Abenteuer-Trilogie. Unsere Helden sind den gefährlichen Dschungelwelten von Jumanji bereits zuvor entkommen, doch diesmal bricht Jumanji aus seiner Konsole aus und entfesselt sein Chaos in unserer Welt."
+    },
+    {
+      "id": "274b7e9e6c9163b95cbf",
+      "title": "Simon Faithfull: Acts of Entanglement",
+      "start": "2027-01-03",
+      "end": null,
+      "time": "11:00",
+      "location": null,
+      "category": "Sonstiges",
+      "region": "Memmingen",
+      "source": "mewo",
+      "url": "https://www.mewo-kunsthalle.de/kalender.html",
+      "description": "FÃ¼hrung Simon Faithfull: Acts of Entanglement mit Andrea Himmelsbach 2 Euro | ohne Anmeldung"
     },
     {
       "id": "eb4fb9082dc8dd19c77d",
@@ -6292,6 +6344,19 @@
       "source": "cineplex",
       "url": "https://www.kino.de/kinoprogramm/stadt/memmingen/kino/cineplex-memmingen/",
       "description": "In AVENGERS: DOOMSDAY geraten die Helden dreier Universen auf einen tödlichen Kollisionskurs und sehen sich einer existenziellen Bedrohung gegenüber, wie sie sie noch nie zuvor erlebt haben."
+    },
+    {
+      "id": "c5b03f72b21ec1209001",
+      "title": "Führung durch die Ausstellung",
+      "start": "2027-01-03",
+      "end": "2027-01-03",
+      "time": "16:00",
+      "location": "Kunsthaus Bregenz",
+      "category": "Ausstellung",
+      "region": "Bregenz",
+      "source": "kub",
+      "url": "https://www.kunsthaus-bregenz.at/kalender",
+      "description": "Beim gemeinsamen Rundgang gibt's spannende Hintergründe und Einblicke ins Ausstellungskonzept. Die Führungen finden jeden Donnerstag um 18 Uhr und Sonntag um 16 Uhr ..."
     },
     {
       "id": "4d781ce3664d555418a2",
@@ -7555,6 +7620,19 @@
       "description": null
     },
     {
+      "id": "d2518d823a17339dc57f",
+      "title": "Feiertagsführung | Heilige drei Könige",
+      "start": "2027-01-06",
+      "end": "2027-01-06",
+      "time": "16:00",
+      "location": "Kunsthaus Bregenz",
+      "category": "Sonstiges",
+      "region": "Bregenz",
+      "source": "kub",
+      "url": "https://www.kunsthaus-bregenz.at/kalender",
+      "description": "Spannende Hintergründe und Einblicke ins Ausstellungskonzept – auch am Feiertag! Beitrag: € 7 zzgl. Eintritt"
+    },
+    {
       "id": "6b0ac6cff390140fcf38",
       "title": "Hexe, Wanja, Bär und mehr mit Ingrid Strohmayr",
       "start": "2027-01-06",
@@ -7592,6 +7670,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59314-christmas-garden-augsburg/",
       "description": null
+    },
+    {
+      "id": "ad5f43cd7b7500f6181a",
+      "title": "der Pfarreiengemeinschaft Memmingen",
+      "start": "2027-01-06",
+      "end": null,
+      "time": "17:00",
+      "location": null,
+      "category": "Sonstiges",
+      "region": "Memmingen",
+      "source": "mewo",
+      "url": "https://www.mewo-kunsthalle.de/kalender.html",
+      "description": "Innenhof des Antonierhauses ✶ Sternsinger der Pfarreiengemeinschaft Memmingen Martin-Luther-Platz 1 | Eintritt frei"
     },
     {
       "id": "1e50390d803bcc385e7a",
@@ -7789,6 +7880,19 @@
       "description": null
     },
     {
+      "id": "2905a605e0e67fab291d",
+      "title": "Alex MÃ¼ller: Alexandraplatz (auf Reisen)",
+      "start": "2027-01-07",
+      "end": null,
+      "time": "15:00",
+      "location": null,
+      "category": "Sonstiges",
+      "region": "Memmingen",
+      "source": "mewo",
+      "url": "https://www.mewo-kunsthalle.de/kalender.html",
+      "description": "FÃ¼hrung Alex MÃ¼ller: Alexandraplatz (auf Reisen) mit Andrea Himmelsbach 2 Euro | ohne Anmeldung"
+    },
+    {
       "id": "1a00bf76e656186c0b54",
       "title": "Dornröschen",
       "start": "2027-01-07",
@@ -7828,6 +7932,19 @@
       "description": null
     },
     {
+      "id": "94c83f4e667ee928efed",
+      "title": "KUB Night | Freier KUB Eintritt",
+      "start": "2027-01-07",
+      "end": "2027-01-07",
+      "time": "17:00",
+      "location": "Kunsthaus Bregenz",
+      "category": "Sonstiges",
+      "region": "Bregenz",
+      "source": "kub",
+      "url": "https://www.kunsthaus-bregenz.at/kalender",
+      "description": "Afterwork im KUB? Besonders einfach geht das am ersten Donnerstag im Monat: Von 17 bis 20 Uhr ist der Eintritt kostenfrei. Happy KUB Night! Wer mehr über die aktuelle ..."
+    },
+    {
       "id": "f4d2d887f068babf76fa",
       "title": "Schmuckworkshop",
       "start": "2027-01-07",
@@ -7852,6 +7969,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60281-studenten-nacht/",
       "description": null
+    },
+    {
+      "id": "093db960624ca585921d",
+      "title": "Führung durch die Ausstellung",
+      "start": "2027-01-07",
+      "end": "2027-01-07",
+      "time": "18:00",
+      "location": "Kunsthaus Bregenz",
+      "category": "Ausstellung",
+      "region": "Bregenz",
+      "source": "kub",
+      "url": "https://www.kunsthaus-bregenz.at/kalender",
+      "description": "Beim gemeinsamen Rundgang gibt's spannende Hintergründe und Einblicke ins Ausstellungskonzept. Die Führungen finden jeden Donnerstag um 18 Uhr und Sonntag um 16 Uhr ..."
     },
     {
       "id": "86046817b6e536b1768c",
@@ -8361,6 +8491,19 @@
       "description": null
     },
     {
+      "id": "c6700a05db4cdb8e5186",
+      "title": "Kinderkunst",
+      "start": "2027-01-09",
+      "end": "2027-01-09",
+      "time": "10:00",
+      "location": "Kunsthaus Bregenz",
+      "category": "Ausstellung",
+      "region": "Bregenz",
+      "source": "kub",
+      "url": "https://www.kunsthaus-bregenz.at/kalender",
+      "description": "Führung und Workshop für Kinder von 6 bis 10 Jahren Beitrag: € 6,50"
+    },
+    {
       "id": "d892ee845298f30b94b7",
       "title": "Philipp Röth (1841–1921)",
       "start": "2027-01-09",
@@ -8385,6 +8528,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60025-betrendy-fashion-flohmarkt/",
       "description": null
+    },
+    {
+      "id": "85e7794de270ae337531",
+      "title": "Farbspuren â kleksen, malen, entdecken",
+      "start": "2027-01-09",
+      "end": null,
+      "time": "11:00",
+      "location": null,
+      "category": "Sonstiges",
+      "region": "Memmingen",
+      "source": "mewo",
+      "url": "https://www.mewo-kunsthalle.de/kalender.html#multiCollapseExample5",
+      "description": "Mini-Atelier fÃ¼r 4– bis 6-JÃ¤hrige Farbspuren â kleksen, malen, entdecken 5 Euro | Anmeldung erforderlich | begrenzte Personenzahl | bitte mit Begleitperson! mehr Info Es geht in die Ausstellung von Simon Faithfull. Im Lichthof hÃ¤ngen Fotos, die den Weg einer Ameise Ã¼ber den Unterarm des KÃ¼nstlers zeigen. Diese Spuren schauen wir uns genauer an. Im Atelier bist du eingeladen mit Pinseln, Fingern und SchwÃ¤mmchen eigene Farbspuren auf Papier zu hinterlassen. Lass Farben flieÃen, sich misch"
     },
     {
       "id": "b9a6abe81836887f4c78",
@@ -8959,6 +9115,19 @@
       "description": null
     },
     {
+      "id": "c14b8d42e91612682ecb",
+      "title": "Führung durch die Ausstellung",
+      "start": "2027-01-10",
+      "end": "2027-01-10",
+      "time": "16:00",
+      "location": "Kunsthaus Bregenz",
+      "category": "Ausstellung",
+      "region": "Bregenz",
+      "source": "kub",
+      "url": "https://www.kunsthaus-bregenz.at/kalender",
+      "description": "Beim gemeinsamen Rundgang gibt's spannende Hintergründe und Einblicke ins Ausstellungskonzept. Die Führungen finden jeden Donnerstag um 18 Uhr und Sonntag um 16 Uhr ..."
+    },
+    {
       "id": "c35ba7f69ff4803ee819",
       "title": "Augsburger Panther vs. Straubing Tigers",
       "start": "2027-01-10",
@@ -9388,6 +9557,19 @@
       "description": null
     },
     {
+      "id": "1541eea071f9537b702d",
+      "title": "Programm fÃ¼r Ã¤ltere Menschen Simon Faithfull: Acts of Entanglement",
+      "start": "2027-01-13",
+      "end": null,
+      "time": "14:30",
+      "location": null,
+      "category": "Ausstellung",
+      "region": "Memmingen",
+      "source": "mewo",
+      "url": "https://www.mewo-kunsthalle.de/kalender.html",
+      "description": "Kunst, Kaffee & Kuchen Programm fÃ¼r Ã¤ltere Menschen Simon Faithfull: Acts of Entanglement 5 Euro | Anmeldung erforderlich | begrenzte Personenzahl"
+    },
+    {
       "id": "89a3c9ad8fbfac1455b2",
       "title": "Geheimnis der Papierrakete",
       "start": "2027-01-13",
@@ -9635,6 +9817,19 @@
       "description": null
     },
     {
+      "id": "65d1df7526b758c2a8b6",
+      "title": "Literarische Führung mit Sarah Kuratle",
+      "start": "2027-01-14",
+      "end": "2027-01-14",
+      "time": "18:00",
+      "location": "Kunsthaus Bregenz",
+      "category": "Sonstiges",
+      "region": "Bregenz",
+      "source": "kub",
+      "url": "https://www.kunsthaus-bregenz.at/kalender",
+      "description": "Die in Vorarlberg lebende Autorin Sarah Kuratle hat mit ihrem 2025 erschienenen Buch Chimäre den poetischen Entwurf einer Zukunft geschaffen. Der Roman stellt Fragen nach ..."
+    },
+    {
       "id": "f4a4a01897da69d12be6",
       "title": "Comedy-Dinner mit Alexandra Stiglmeier",
       "start": "2027-01-14",
@@ -9765,6 +9960,19 @@
       "description": "LEBEFRAU"
     },
     {
+      "id": "024ff02163442e8deb51",
+      "title": "Mitmachausstellung \"Zeit für Wunder\"",
+      "start": "2027-01-14",
+      "end": "2027-03-11",
+      "time": null,
+      "location": "Kunsthalle Kempten",
+      "category": "Ausstellung",
+      "region": "Kempten",
+      "source": "kunsthalle_kempten",
+      "url": "https://www.kunsthalle-kempten.de/de/ausstellungen/2027/mitmachausstellung-zeit-fuer-wunder",
+      "description": "Eine Ausstellung von Wiebke Groß sowie Anna und Flora Fassnacht Mittwoch–Freitag: 15–18 Uhr Samstag: 14–18 Uhr Sonntag: 11–17 Uhr"
+    },
+    {
       "id": "071c885c6dc17f75c6dd",
       "title": "Flohmarkt bei der Rockfabrik",
       "start": "2027-01-15",
@@ -9880,6 +10088,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60034-jahresgaben-2026/",
       "description": null
+    },
+    {
+      "id": "98016f39daf576b7006b",
+      "title": "Kunst Kinderleicht | Ausgebucht",
+      "start": "2027-01-15",
+      "end": "2027-01-15",
+      "time": "14:30",
+      "location": "Kunsthaus Bregenz",
+      "category": "Ausstellung",
+      "region": "Bregenz",
+      "source": "kub",
+      "url": "https://www.kunsthaus-bregenz.at/kalender",
+      "description": "Erlebe die Ausstellung mit allen Sinnen! Für Kinder von 3 bis 5 JahrenBeitrag: € 6,50 Anmeldung: hallo@kunsthaus-bregenz.at | T +43-5574-485 94-417 Dieser Workshop ist ..."
     },
     {
       "id": "3dd58368b87b16d7759e",
@@ -10298,6 +10519,19 @@
       "description": null
     },
     {
+      "id": "f66b05fa2acc05722eb2",
+      "title": "Fotos ohne Kamera?",
+      "start": "2027-01-16",
+      "end": null,
+      "time": "13:30",
+      "location": null,
+      "category": "Ausstellung",
+      "region": "Memmingen",
+      "source": "mewo",
+      "url": "https://www.mewo-kunsthalle.de/kalender.html#multiCollapseExample7",
+      "description": "Midi-Atelier fÃ¼r 7– bis 11-JÃ¤hrige Fotos ohne Kamera? 5 Euro | Anmeldung erforderlich | begrenzte Personenzahl mehr Info Gemeinsam besuchen wir die Ausstellung zum Fotowettbewerb 2026. Die jungen Teilnehmer*innen zeigen hier ihre persÃ¶nliche Sicht auf das Thema âZuhauseâ. Im Atelier geht es weiter um Fotografie. Wir entdecken die Cyanotypie (Blaudruck) â eine magische Fototechnik. Ideal im Sommer, wenn die Sonne scheint, geht aber auch im Winter mit kleinen Tricks. Bringt gern kleine un"
+    },
+    {
       "id": "c9fa53e5f24df4cb9491",
       "title": "Römerlager im Zeughaus",
       "start": "2027-01-16",
@@ -10688,6 +10922,19 @@
       "description": null
     },
     {
+      "id": "89c0642f024d53bfabb8",
+      "title": "Art's Birthday und Direktorführung",
+      "start": "2027-01-17",
+      "end": "2027-01-17",
+      "time": "11:00",
+      "location": "Kunsthaus Bregenz",
+      "category": "Sonstiges",
+      "region": "Bregenz",
+      "source": "kub",
+      "url": "https://www.kunsthaus-bregenz.at/kalender",
+      "description": "10 bis 18 Uhr | Freier KUB Eintritt11 Uhr | Direktorführung Am internationalen Art's Birthday, dem Geburtstag der Kunst, ist der Eintritt ins Kunsthaus Bregenz ganztags ..."
+    },
+    {
       "id": "f18a2af8aaeb4e610e86",
       "title": "Jahresgaben 2026",
       "start": "2027-01-17",
@@ -10779,6 +11026,19 @@
       "description": null
     },
     {
+      "id": "1c3be198447aeda2c1c4",
+      "title": "Glocke, Schwein & Tau - die Antoniter in Memmingen",
+      "start": "2027-01-17",
+      "end": null,
+      "time": "15:00",
+      "location": null,
+      "category": "Sonstiges",
+      "region": "Memmingen",
+      "source": "mewo",
+      "url": "https://www.mewo-kunsthalle.de/kalender.html",
+      "description": "Museen im Antonierhaus FÃ¼hrung Glocke, Schwein & Tau - die Antoniter in Memmingen mit Axel Lapp Martin-Luther-Platz 1 | 2 Euro | ohne Anmeldung"
+    },
+    {
       "id": "792dc8d213594de722f7",
       "title": "Glucks und der Klangsammler",
       "start": "2027-01-17",
@@ -10790,6 +11050,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60137-glucks-und-der-klangsammler/",
       "description": null
+    },
+    {
+      "id": "fadef18fe5a8631e0833",
+      "title": "Führung durch die Ausstellung",
+      "start": "2027-01-17",
+      "end": "2027-01-17",
+      "time": "16:00",
+      "location": "Kunsthaus Bregenz",
+      "category": "Ausstellung",
+      "region": "Bregenz",
+      "source": "kub",
+      "url": "https://www.kunsthaus-bregenz.at/kalender",
+      "description": "Beim gemeinsamen Rundgang gibt's spannende Hintergründe und Einblicke ins Ausstellungskonzept. Die Führungen finden jeden Donnerstag um 18 Uhr und Sonntag um 16 Uhr ..."
     },
     {
       "id": "ffd6e2ddee4ff054d4ab",
@@ -11416,6 +11689,19 @@
       "description": null
     },
     {
+      "id": "0c8fa332b0bea543dbbd",
+      "title": "Simon Faithfull: Acts of Entanglement",
+      "start": "2027-01-21",
+      "end": null,
+      "time": "15:00",
+      "location": null,
+      "category": "Sonstiges",
+      "region": "Memmingen",
+      "source": "mewo",
+      "url": "https://www.mewo-kunsthalle.de/kalender.html",
+      "description": "FÃ¼hrung Simon Faithfull: Acts of Entanglement mit Andrea Himmelsbach 2 Euro | ohne Anmeldung"
+    },
+    {
       "id": "8d4039f7b047e2c66a65",
       "title": "Studenten Nacht",
       "start": "2027-01-21",
@@ -11427,6 +11713,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60281-studenten-nacht/",
       "description": null
+    },
+    {
+      "id": "68f60477a7f50898f3b9",
+      "title": "Führung durch die Ausstellung",
+      "start": "2027-01-21",
+      "end": "2027-01-21",
+      "time": "18:00",
+      "location": "Kunsthaus Bregenz",
+      "category": "Ausstellung",
+      "region": "Bregenz",
+      "source": "kub",
+      "url": "https://www.kunsthaus-bregenz.at/kalender",
+      "description": "Beim gemeinsamen Rundgang gibt's spannende Hintergründe und Einblicke ins Ausstellungskonzept. Die Führungen finden jeden Donnerstag um 18 Uhr und Sonntag um 16 Uhr ..."
     },
     {
       "id": "d3f283808dd7e74480d2",
@@ -11635,6 +11934,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60034-jahresgaben-2026/",
       "description": null
+    },
+    {
+      "id": "22fe520063771beaf04f",
+      "title": "KUB ArtClass",
+      "start": "2027-01-22",
+      "end": "2027-01-22",
+      "time": "14:30",
+      "location": "Kunsthaus Bregenz",
+      "category": "Sonstiges",
+      "region": "Bregenz",
+      "source": "kub",
+      "url": "https://www.kunsthaus-bregenz.at/kalender",
+      "description": "Treffpunkt für kreative Jugendliche im KUB Atelier, für Jugendliche ab 12 Jahren Kontakt: Isabel Raible, hallo@kunsthaus-bregenz.at | +43-5574-485 94-417 ..."
     },
     {
       "id": "3e163f820b879aa5fdcf",
@@ -11936,6 +12248,19 @@
       "description": null
     },
     {
+      "id": "9bf8237d24b69d5e9207",
+      "title": "Kinderkunst",
+      "start": "2027-01-23",
+      "end": "2027-01-23",
+      "time": "10:00",
+      "location": "Kunsthaus Bregenz",
+      "category": "Ausstellung",
+      "region": "Bregenz",
+      "source": "kub",
+      "url": "https://www.kunsthaus-bregenz.at/kalender",
+      "description": "Führung und Workshop für Kinder von 6 bis 10 Jahren Beitrag: € 6,50"
+    },
+    {
       "id": "81e2c0c3353bfd732d34",
       "title": "Philipp Röth (1841–1921)",
       "start": "2027-01-23",
@@ -12051,6 +12376,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60306-die-kleine-hexe/",
       "description": null
+    },
+    {
+      "id": "179704d967256fc71dd8",
+      "title": "Eine KÃ¼nstlerfamilie in Memmingen",
+      "start": "2027-01-23",
+      "end": null,
+      "time": "15:00",
+      "location": null,
+      "category": "Sonstiges",
+      "region": "Memmingen",
+      "source": "mewo",
+      "url": "https://www.mewo-kunsthalle.de/kalender.html",
+      "description": "Museen im Antonierhaus FÃ¼hrung Eine KÃ¼nstlerfamilie in Memmingen mit Axel Lapp Martin-Luther-Platz 1 | 2 Euro | ohne Anmeldung"
     },
     {
       "id": "bd0ffe6e37bb7e7aec48",
@@ -12339,6 +12677,19 @@
       "description": null
     },
     {
+      "id": "8676bbe1010228ff9aed",
+      "title": "Emotions in Motion mit Filip AniÄ",
+      "start": "2027-01-24",
+      "end": null,
+      "time": "10:30",
+      "location": null,
+      "category": "Sonstiges",
+      "region": "Memmingen",
+      "source": "mewo",
+      "url": "https://www.mewo-kunsthalle.de/kalender.html#multiCollapseExample9",
+      "description": "Workshop Emotions in Motion mit Filip AniÄ 5 Euro je Einzelperson | 10 Euro je Gruppe (max. 4) | Anmeldung erforderlich | begrenzte Personenzahl mehr Info In diesem Workshop geht es um Malerei. Mit Bewegung, verschiedenen Farben und Malwerkzeugen bringen wir Farbe auf eine groÃe Leinwand. Einzeln oder als Gruppe werden wir experimentieren, zusammenarbeiten und KreativitÃ¤t ausleben. Freut euch auf Action Painting und darauf, eure GefÃ¼hle in Farbe und Form auszudrÃ¼cken."
+    },
+    {
       "id": "09c382cf3e08d0e8db22",
       "title": "True Crime: Kriminaltour durch Augsburg",
       "start": "2027-01-24",
@@ -12469,6 +12820,19 @@
       "description": null
     },
     {
+      "id": "5c47eb92178bcbec64a9",
+      "title": "Simon Faithfull: Acts of Entanglement",
+      "start": "2027-01-24",
+      "end": null,
+      "time": "15:00",
+      "location": null,
+      "category": "Sonstiges",
+      "region": "Memmingen",
+      "source": "mewo",
+      "url": "https://www.mewo-kunsthalle.de/kalender.html",
+      "description": "FÃ¼hrung Simon Faithfull: Acts of Entanglement mit Axel Lapp 2 Euro | ohne Anmeldung"
+    },
+    {
       "id": "3ee05e203f1d2e9f7cdb",
       "title": "Vom Fischer und seiner Frau",
       "start": "2027-01-24",
@@ -12571,6 +12935,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/57912-beethoven-quartettzyklus-streichquartett-6-konzerte/",
       "description": null
+    },
+    {
+      "id": "18f3103a0d8d1b18dc25",
+      "title": "Konversation #2 mit BlockflÃ¶tistin Elisabeth Haselberger in der Ausstellung âSimon Faithfull: Acts of Entanglementâ",
+      "start": "2027-01-24",
+      "end": null,
+      "time": "19:00",
+      "location": null,
+      "category": "Ausstellung",
+      "region": "Memmingen",
+      "source": "mewo",
+      "url": "https://www.mewo-kunsthalle.de/kalender.html",
+      "description": "Performance Konversation #2 mit BlockflÃ¶tistin Elisabeth Haselberger in der Ausstellung âSimon Faithfull: Acts of Entanglementâ Eintritt frei"
     },
     {
       "id": "b46bac13384046c084fd",
@@ -13470,6 +13847,19 @@
       "description": null
     },
     {
+      "id": "f673ee0ff8439b634140",
+      "title": "Ausstellungs­begleitung",
+      "start": "2027-01-29",
+      "end": null,
+      "time": "11:00",
+      "location": null,
+      "category": "Ausstellung",
+      "region": "Memmingen",
+      "source": "mewo",
+      "url": "https://www.mewo-kunsthalle.de/kalender.html",
+      "description": "Ausstellungs­begleitung Fachkundige Mitarbeiter*innen der MEWO Kunsthalle stehen wÃ¤hrend der Ãffnungszeiten bereit, um Besucher*innen in EinzelgesprÃ¤chen Wissenswertes zu den Ausstellungen zu Eintritt frei"
+    },
+    {
       "id": "0ba304ad0f101f29f86d",
       "title": "BeThrifty Vintage Kilo Sale AUGSBURG",
       "start": "2027-01-29",
@@ -13494,6 +13884,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60034-jahresgaben-2026/",
       "description": null
+    },
+    {
+      "id": "71ceb1d7845048c4a0e2",
+      "title": "Partizipation, Kunst & Labor – Kreativraum fÃ¼r alle",
+      "start": "2027-01-29",
+      "end": null,
+      "time": "13:00",
+      "location": null,
+      "category": "Ausstellung",
+      "region": "Memmingen",
+      "source": "mewo",
+      "url": "https://www.mewo-kunsthalle.de/partilab.html",
+      "description": "pARTiLAB Partizipation, Kunst & Labor – Kreativraum fÃ¼r alle Eintritt frei mehr Info →"
     },
     {
       "id": "cca9aa0f857100ea162e",
@@ -13858,6 +14261,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60351-bethrifty-vintage-kilo-sale-augsburg/",
       "description": null
+    },
+    {
+      "id": "ba1c6f6b54f62700cc65",
+      "title": "Ausstellungs­begleitung",
+      "start": "2027-01-30",
+      "end": null,
+      "time": "11:00",
+      "location": null,
+      "category": "Ausstellung",
+      "region": "Memmingen",
+      "source": "mewo",
+      "url": "https://www.mewo-kunsthalle.de/kalender.html",
+      "description": "Ausstellungs­begleitung Fachkundige Mitarbeiter*innen der MEWO Kunsthalle stehen wÃ¤hrend der Ãffnungszeiten bereit, um Besucher*innen in EinzelgesprÃ¤chen Wissenswertes zu den Ausstellungen zu Eintritt frei"
     },
     {
       "id": "0c706dc6cbf8fe26e179",
@@ -18800,6 +19216,19 @@
       "description": null
     },
     {
+      "id": "41a27e0a830d88391a9e",
+      "title": "Einzelausstellung Sebastian Mayrhofer",
+      "start": "2027-03-22",
+      "end": "2027-05-09",
+      "time": null,
+      "location": "Kunsthalle Kempten",
+      "category": "Ausstellung",
+      "region": "Kempten",
+      "source": "kunsthalle_kempten",
+      "url": "https://www.kunsthalle-kempten.de/",
+      "description": "Ausstellung des Preisträgers des Ausstellungsstipendiums der Sparkasse Allgäu 2024 Eintritt frei."
+    },
+    {
       "id": "4f8f4ed0c7244c15f825",
       "title": "EISWELT Augsburg",
       "start": "2027-03-23",
@@ -20893,6 +21322,19 @@
       "description": null
     },
     {
+      "id": "cef95d23c8fbd5c85f47",
+      "title": "Werkblock: Die Neuen",
+      "start": "2027-06-05",
+      "end": "2027-06-27",
+      "time": null,
+      "location": "Kunsthalle Kempten",
+      "category": "Ausstellung",
+      "region": "Kempten",
+      "source": "kunsthalle_kempten",
+      "url": "https://www.kunsthalle-kempten.de/",
+      "description": "Ausstellung des BBK Allgäu/Schwaben-Süd e.V. Der Verband stellt seine jüngsten Mitglieder vor."
+    },
+    {
       "id": "8b7e5b654eb66af727ca",
       "title": "METRO Flohmarkt",
       "start": "2027-06-06",
@@ -21242,6 +21684,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60033-flohmarkt-bei-der-rockfabrik/",
       "description": null
+    },
+    {
+      "id": "6bafda881c4eddaabd26",
+      "title": "Einzelausstellung Florence Bühr",
+      "start": "2027-07-10",
+      "end": "2027-08-29",
+      "time": null,
+      "location": "Kunsthalle Kempten",
+      "category": "Ausstellung",
+      "region": "Kempten",
+      "source": "kunsthalle_kempten",
+      "url": "https://www.kunsthalle-kempten.de/",
+      "description": "Ausstellung der Preisträgerin des Ausstellungsstipendiums der Sparkasse Allgäu 2025 Eintritt frei."
     },
     {
       "id": "d49877bca0a4168ce5aa",
@@ -21723,6 +22178,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60033-flohmarkt-bei-der-rockfabrik/",
       "description": null
+    },
+    {
+      "id": "5a9219e1de9c7f9ca723",
+      "title": "Werkblock Ausstellung des BBK",
+      "start": "2027-09-11",
+      "end": "2027-10-03",
+      "time": null,
+      "location": "Kunsthalle Kempten",
+      "category": "Ausstellung",
+      "region": "Kempten",
+      "source": "kunsthalle_kempten",
+      "url": "https://www.kunsthalle-kempten.de/",
+      "description": "Ausstellung des BBK Allgäu/Schwaben-Süd e.V. Mitglieder zeigen ausgewählte Arbeiten zu einem gemeinsamen Thema"
     },
     {
       "id": "c012812712cb18fb89b6",
@@ -22269,6 +22737,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60033-flohmarkt-bei-der-rockfabrik/",
       "description": null
+    },
+    {
+      "id": "39d2b064848c353f2815",
+      "title": "Einzelausstellung Ekaterina Dronova",
+      "start": "2027-11-20",
+      "end": "2028-01-09",
+      "time": null,
+      "location": "Kunsthalle Kempten",
+      "category": "Ausstellung",
+      "region": "Kempten",
+      "source": "kunsthalle_kempten",
+      "url": "https://www.kunsthalle-kempten.de/",
+      "description": "Ausstellung der Kunstpreisträgerin der Stadt Kempten 2026 Eintritt frei."
     },
     {
       "id": "9c0e37ef6f752ab6f6b2",
