@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T13:02:56.286236Z",
+  "generated_at": "2026-12-29T13:10:42.902053Z",
   "events": [
     {
       "id": "983faf178beadb34c5a1",
@@ -10036,7 +10036,7 @@
       "end": null,
       "time": "20:00",
       "location": "um 20:00 Uhr in Kempten (KulturWIRtschaft in der Allgäuhalle)",
-      "category": "Sonstiges",
+      "category": "Konzert",
       "region": "Kempten",
       "source": "kqa",
       "url": "https://kulturquartier-allgaeu.de/nicole-johaenntgen-peter-finc-2027-01-14",
@@ -10913,7 +10913,7 @@
       "end": null,
       "time": "20:00",
       "location": "um 20:00 Uhr in Kempten (KulturWIRtschaft in der Allgäuhalle)",
-      "category": "Sonstiges",
+      "category": "Konzert",
       "region": "Kempten",
       "source": "kqa",
       "url": "https://kulturquartier-allgaeu.de/wir-tanzen-im-viereck-2027-01-16",
@@ -12717,7 +12717,7 @@
       "end": null,
       "time": "21:00",
       "location": "um 21:00 in Kempten (KulturWIRtschaft in der Allgäuhalle)",
-      "category": "Sonstiges",
+      "category": "Konzert",
       "region": "Kempten",
       "source": "kqa",
       "url": "https://kulturquartier-allgaeu.de/superpluckers-the-sink-garage-blues-punkrock-2027-01-23",
@@ -16678,7 +16678,7 @@
       "end": null,
       "time": "20:30",
       "location": "um 20:30 Uhr in Kempten (KulturWIRtschaft in der Allgäuhalle)",
-      "category": "Sonstiges",
+      "category": "Konzert",
       "region": "Kempten",
       "source": "kqa",
       "url": "https://kulturquartier-allgaeu.de/urban-junior-next-level-electro-clash-garage-boogie-disco-blues-trash-2027-02-13",

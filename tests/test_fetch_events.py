@@ -74,6 +74,13 @@ class CategoryTests(unittest.TestCase):
     def test_rockys_is_not_concert(self):
         self.assertEqual(fe.normalize_category("", "I Play Rocky"), "Sonstiges")
 
+    def test_kqa_concert_category(self):
+        self.assertEqual(fe.kqa_concert_category("Urban Junior", "Gitarre, Punk und Blues"), "Konzert")
+        self.assertEqual(fe.kqa_concert_category("WIR tanzen im Viereck", "Electro-Clash, Indie, NewWave, Turntables"), "Konzert")
+        self.assertEqual(fe.kqa_concert_category("Nicole Johänntgen & Peter Finc", "Konzerten, Blues und Gitarre"), "Konzert")
+        self.assertIsNone(fe.kqa_concert_category("KQA Quizabend", "Konzert und Musik"))
+        self.assertIsNone(fe.kqa_concert_category("Spieleabend", "Holzspiele und Gesellschaftsspiele"))
+
 
 class ParserTests(unittest.TestCase):
     def test_allgaeu_parser(self):
