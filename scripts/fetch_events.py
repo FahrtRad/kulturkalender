@@ -44,7 +44,7 @@ SOURCES = (
     Source("vaudeville", "Lindau", "https://www.adticket.de/Club-Vaudeville.html", "reservix", browser=True),
     Source("kqa", "Kempten", "https://kulturquartier-allgaeu.de/programm/aktuell", "kqa"),
     Source("backstage", "München", "https://www.muenchen.de/veranstaltungen/veranstaltungsorte/backstage", "muenchen"),
-    Source("roxy", "Ulm/Neu-Ulm", "https://www.roxy.ulm.de/", "roxy"),
+    Source("roxy", "Ulm/Neu-Ulm", "https://www.roxy.ulm.de/programm/programm.php", "roxy"),
     Source("kinokempten", "Kempten", "https://www.kino.de/kinoprogramm/stadt/kempten/kino/colosseum-center-kempten/", "kino_de_api", fetch_url="https://kntkapi.apps.stroeermb.de/api/cinema/1904/"),
     Source("cineplex", "Memmingen", "https://www.kino.de/kinoprogramm/stadt/memmingen/kino/cineplex-memmingen/", "kino_de_api", fetch_url="https://kntkapi.apps.stroeermb.de/api/cinema/1320/"),
     Source("parktheater", "Lindau", "https://www.cinema.de/kino/kinoprogramm/lindau/parktheater-und-studio", "cinema_de"),
@@ -534,9 +534,56 @@ def parse_kqa(html, source):
     return events
 
 
+def roxy_event_url(source, href):
+    match = re.search(r"[?&]vid=(\d+)", href)
+    return urljoin(source.url, f"?vid={match.group(1)}" if match else href)
+
+
+def roxy_months(today):
+    current = date(today.year, today.month, 1)
+    months = []
+    for offset in range(-1, 13):
+        index = current.year * 12 + current.month - 1 + offset
+        months.append(date(index // 12, index % 12 + 1, 1))
+    return months
+
+
 def parse_roxy(html, source):
     soup = BeautifulSoup(html, "html.parser")
     events = []
+    for container in soup.select(".kalausgabe"):
+        date_element = container.select_one("[data-event-date]")
+        if not date_element:
+            continue
+        try:
+            start = datetime.strptime(date_element["data-event-date"], "%d.%m.%Y").date()
+        except (KeyError, TypeError, ValueError):
+            continue
+        for item in container.find_all("div", class_="veranstaltung", recursive=False):
+            link = item.select_one(".text a[href]")
+            title_element = item.select_one(".titel")
+            if not link or not title_element:
+                continue
+            support = title_element.select_one(".supportband")
+            if support:
+                support.extract()
+            category = item.select_one(".reihe")
+            description = item.select_one(".beschreibung")
+            details = item.select_one(".zusatz")
+            event = make_event(
+                source,
+                title_element.get_text(" ", strip=True),
+                start,
+                roxy_event_url(source, link["href"]),
+                time_value=parse_time(details.get_text(" ", strip=True)) if details else None,
+                location="ROXY Ulm",
+                category=category.get_text(" ", strip=True) if category else "",
+                description=description.get_text(" ", strip=True) if description else "",
+            )
+            if event:
+                events.append(event)
+    if events:
+        return events
     for item in soup.select(".slidertext"):
         container = item.find_parent("li")
         link = container.find("a", href=True) if container else None
@@ -824,14 +871,28 @@ def enrich_kqa_events(session, events, source):
     return events
 
 
-def collect_events(session, sources=SOURCES):
+def collect_roxy_events(session, source, today):
+    events = []
+    for month in roxy_months(today):
+        url = urljoin(source.url, f"?m={month.month}&j={month.year}")
+        month_source = replace(source, url=url, fetch_url=url)
+        html = fetch_html(session, month_source)
+        events.extend(parse_roxy(html, month_source))
+    return events
+
+
+def collect_events(session, sources=SOURCES, today=None):
+    today = today or datetime.now(ZoneInfo("Europe/Berlin")).date()
     fresh = []
     failed = []
     succeeded = []
     for source in sources:
         try:
-            html = fetch_html(session, source)
-            events = PARSERS[source.parser](html, source)
+            if source.parser == "roxy":
+                events = collect_roxy_events(session, source, today)
+            else:
+                html = fetch_html(session, source)
+                events = PARSERS[source.parser](html, source)
             if source.parser == "kqa":
                 events = enrich_kqa_events(session, events, source)
             fresh.extend(events)
@@ -853,6 +914,19 @@ def event_is_current(event, today):
 
 
 def merge_events(existing, fresh, failed_sources, today):
+    roxy_existing = {
+        (event.get("source"), event.get("url")): event
+        for event in existing
+        if event.get("source") == "roxy"
+    }
+    for event in fresh:
+        if event.get("source") != "roxy":
+            continue
+        previous = roxy_existing.get((event.get("source"), event.get("url")))
+        if previous:
+            for key in ("description", "image"):
+                if not event.get(key) and previous.get(key):
+                    event[key] = previous[key]
     by_id = {event["id"]: event for event in fresh}
     for event in existing:
         if event.get("source") in failed_sources and event_is_current(event, today):
@@ -869,7 +943,7 @@ def main():
     if output.exists():
         existing = json.loads(output.read_text(encoding="utf-8"))
     with requests.Session() as session:
-        fresh, failed, succeeded = collect_events(session)
+        fresh, failed, succeeded = collect_events(session, today=today)
     if not succeeded:
         print("No source could be fetched; existing data was not changed.", file=sys.stderr)
         return 1

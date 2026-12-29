@@ -28,7 +28,7 @@ Die App ist anschließend unter `http://127.0.0.1:8000` erreichbar. `scripts/fet
 - [Club Vaudeville – ADticket](https://www.adticket.de/Club-Vaudeville.html)
 - [KQA – Programm](https://kulturquartier-allgaeu.de/programm/aktuell)
 - [Backstage München – muenchen.de](https://www.muenchen.de/veranstaltungen/veranstaltungsorte/backstage)
-- [ROXY Ulm – Startseite](https://www.roxy.ulm.de/)
+- [ROXY Ulm – Programm](https://www.roxy.ulm.de/programm/programm.php)
 - [Kino Kempten – kino.de](https://www.kino.de/kinoprogramm/stadt/kempten/kino/colosseum-center-kempten/)
 - [Cineplex Memmingen – kino.de](https://www.kino.de/kinoprogramm/stadt/memmingen/kino/cineplex-memmingen/)
 - [Parktheater Lindau – cinema.de](https://www.cinema.de/kino/kinoprogramm/lindau/parktheater-und-studio)
