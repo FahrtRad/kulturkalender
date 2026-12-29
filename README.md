@@ -1,6 +1,6 @@
 # Kulturkalender
 
-Mobile Web-App für Konzerte, Ausstellungen und Veranstaltungen im Allgäu, in Ulm/Neu-Ulm, Augsburg, München und Lindau. Die App ist statisch und ohne KI-Funktionalität ausgelegt.
+Mobile Web-App für Konzerte, Ausstellungen und Veranstaltungen im Allgäu, in Bregenz, Ulm/Neu-Ulm, Augsburg, München und Lindau. Die App ist statisch, ohne KI-Funktionalität ausgelegt und bietet einen Datumsfilter für beliebige Tage.
 
 ## Lokal entwickeln
 
@@ -20,7 +20,11 @@ Die App ist anschließend unter `http://127.0.0.1:8000` erreichbar. `scripts/fet
 - [Allgäu – Veranstaltungen](https://www.allgaeu.de/kultur/veranstaltungen)
 - [Kempten – Veranstaltungen](https://www.kempten-erleben.de/events)
 - [Memmingen – Veranstaltungen](https://www.memmingen.de/veranstaltungen.html)
+- [MEWO Kunsthalle – Kalender](https://www.mewo-kunsthalle.de/kalender.html)
 - [Kaufbeuren – Veranstaltungskalender](https://www.kaufbeuren-tourismus.de/veranstaltungskalender)
+- [KUB Kunsthaus Bregenz – Kalender](https://www.kunsthaus-bregenz.at/kalender)
+- [Kunsthalle Kempten – Ausstellungen](https://www.kunsthalle-kempten.de/)
+- [Städtische Galerie in der Badstube Wangen](https://www.wangen.de/buerger/leben-in-wangen/kunst-und-kultur/staedtische-galerie-in-der-badstube)
 - [Club Vaudeville – ADticket](https://www.adticket.de/Club-Vaudeville.html)
 - [KQA – Programm](https://kulturquartier-allgaeu.de/programm/aktuell)
 - [Backstage München – muenchen.de](https://www.muenchen.de/veranstaltungen/veranstaltungsorte/backstage)

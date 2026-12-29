@@ -300,6 +300,77 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(events[0]["location"], "Parktheater und Studio")
 
 
+    def test_mewo_parser(self):
+        html = """
+        <table class="table"><tbody><tr>
+          <td><p class="h5">2.1.2027<br>15 Uhr</p></td>
+          <td><p class="h4">Führung</p><b>Alex Müller: Alexandraplatz</b><br>2 Euro</td>
+        </tr></tbody></table>
+        """
+        events = fe.parse_mewo(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], "Alex Müller: Alexandraplatz")
+        self.assertEqual(events[0]["start"], "2027-01-02")
+        self.assertEqual(events[0]["time"], "15:00")
+        self.assertEqual(events[0]["category"], "Sonstiges")
+
+    def test_mewo_time_ranges(self):
+        self.assertEqual(fe.parse_mewo_time("13–17 Uhr"), "13:00")
+        self.assertEqual(fe.parse_mewo_time("10.30–12.30 und 14–16 Uhr"), "10:30")
+        self.assertEqual(fe.parse_mewo_time("11 Uhr & 13.30 Uhr"), "11:00")
+
+    def test_kub_parser(self):
+        html = """
+        <div class="event-wrapper">
+          <div class="event-date" data-start="2027-01-01T00:00" data-end="2027-01-03"></div>
+          <h2 class="event-title">Feiertagsführung | Neujahr</h2>
+          <div class="event-venue"><span property="name">Kunsthaus Bregenz</span></div>
+          <div class="event-time"><span class="startTime" content="16:00">16</span></div>
+          <a href="/kalender/details/1">Details</a>
+        </div>
+        """
+        events = fe.parse_kub(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], "Feiertagsführung | Neujahr")
+        self.assertEqual(events[0]["start"], "2027-01-01")
+        self.assertEqual(events[0]["end"], "2027-01-03")
+        self.assertEqual(events[0]["time"], "16:00")
+        self.assertEqual(events[0]["location"], "Kunsthaus Bregenz")
+
+
+    def test_kunsthalle_kempten_parser(self):
+        html = """
+        <li class="kachel-teaser-item">
+          <a href="/de/ausstellungen/2027/zeit-fuer-wunder">
+            <div class="kachel-teaser-text">
+              <h4>14.01. – 11.03.2027 ▪ Mitmachausstellung "Zeit für Wunder"</h4>
+              <p>Eine Ausstellung von Wiebke Groß.</p>
+            </div>
+          </a>
+        </li>
+        """
+        events = fe.parse_kunsthalle_kempten(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], "Mitmachausstellung \"Zeit für Wunder\"")
+        self.assertEqual(events[0]["start"], "2027-01-14")
+        self.assertEqual(events[0]["end"], "2027-03-11")
+        self.assertEqual(events[0]["category"], "Ausstellung")
+
+    def test_badstube_wangen_parser(self):
+        html = """
+        <table class="ce-table"><tbody><tr>
+          <td>07.11.2026 - 14.02.2027</td>
+          <td>Der Drogenhändler</td>
+        </tr></tbody></table>
+        """
+        events = fe.parse_badstube_wangen(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], "Der Drogenhändler")
+        self.assertEqual(events[0]["start"], "2026-11-07")
+        self.assertEqual(events[0]["end"], "2027-02-14")
+        self.assertEqual(events[0]["location"], "Städtische Galerie in der Badstube")
+
+
 class MergeTests(unittest.TestCase):
     def test_merge_deduplicates(self):
         event = test_event()
