@@ -134,11 +134,12 @@ def is_church_event(event):
     return bool(CHURCH_PATTERN.search(text))
 
 
-def make_event(source, title, start, url, *, end=None, time_value=None, location="", category="", description=""):
+def make_event(source, title, start, url, *, end=None, time_value=None, location="", category="", description="", image=""):
     title = clean_text(title)
     if not title or start is None:
         return None
     url = urljoin(source.url, clean_text(url) or source.url)
+    image = clean_text(image)
     event_id = hashlib.sha1(f"{source.name}|{url}|{start.isoformat()}|{time_value or ''}|{title}".encode()).hexdigest()[:20]
     event = {
         "id": event_id,
@@ -153,6 +154,8 @@ def make_event(source, title, start, url, *, end=None, time_value=None, location
         "url": url,
         "description": clean_text(description)[:500] or None,
     }
+    if image:
+        event["image"] = urljoin(source.url, image)
     return None if is_church_event(event) else event
 
 
@@ -448,6 +451,8 @@ def parse_kqa(html, source):
         start, end = parse_date_range(date_element.get_text(" ", strip=True))
         location = item.select_one(".events-info-location")
         description = item.select_one(".events-info-text")
+        container = item.find_parent("li")
+        image = container.select_one(".events-pic img[src]") if container else None
         event = make_event(
             source,
             title.get_text(" ", strip=True),
@@ -457,6 +462,7 @@ def parse_kqa(html, source):
             time_value=parse_time(location.get_text(" ", strip=True)) if location else None,
             location=location.get_text(" ", strip=True) if location else "",
             description=description.get_text(" ", strip=True) if description else "",
+            image=image["src"] if image else "",
         )
         if event:
             events.append(event)

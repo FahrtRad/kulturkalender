@@ -247,17 +247,21 @@ class ParserTests(unittest.TestCase):
 
     def test_kqa_parser(self):
         html = """
-        <div class="events-info">
-          <div class="events-info-date">Di, 12.01.2027</div>
-          <h3><a href="/spieleabend-2027-01-12">Spieleabend</a></h3>
-          <div class="events-info-location">um 18:30 Uhr in Kempten</div>
-        </div>
+        <li>
+          <div class="events-pic"><img src="/images/spieleabend.jpg"></div>
+          <div class="events-info">
+            <div class="events-info-date">Di, 12.01.2027</div>
+            <h3><a href="/spieleabend-2027-01-12">Spieleabend</a></h3>
+            <div class="events-info-location">um 18:30 Uhr in Kempten</div>
+          </div>
+        </li>
         """
         events = fe.parse_kqa(html, SOURCE)
         self.assertEqual(len(events), 1)
         self.assertEqual(events[0]["title"], "Spieleabend")
         self.assertEqual(events[0]["start"], "2027-01-12")
         self.assertEqual(events[0]["time"], "18:30")
+        self.assertEqual(events[0]["image"], "https://example.com/images/spieleabend.jpg")
 
     def test_roxy_parser(self):
         html = """

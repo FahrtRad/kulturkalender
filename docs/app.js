@@ -150,6 +150,17 @@ function createEventCard(event) {
   const body = document.createElement('div');
   body.className = 'event-body';
 
+  if (event.image) {
+    const image = document.createElement('img');
+    image.className = 'event-image';
+    image.src = event.image;
+    image.alt = `Plakat: ${event.title}`;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.addEventListener('error', () => image.remove());
+    body.append(image);
+  }
+
   const title = document.createElement('h3');
   title.textContent = event.title;
   body.append(title);
