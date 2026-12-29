@@ -4,7 +4,7 @@ import json
 import re
 import sys
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib import robotparser
@@ -453,6 +453,19 @@ def parse_reservix(html, source):
     return events
 
 
+KQA_CONCERT_PATTERN = re.compile(
+    r"\b(konzert\w*|musik\w*|musikalisch\w*|band|sax|gitarre|gesang|songwriter|songs?|blues|jazz|rock|punk|electro|techno|disco|garage|boogie|indie|new\s*wave|turntables?|dj)\b",
+    re.IGNORECASE,
+)
+KQA_NON_CONCERT_PATTERN = re.compile(r"comedy|open stage|poetry|quiz|spieleabend|djembe", re.IGNORECASE)
+
+
+def kqa_concert_category(title, text):
+    if KQA_NON_CONCERT_PATTERN.search(title) or normalize_category(title) != "Sonstiges":
+        return None
+    return "Konzert" if KQA_CONCERT_PATTERN.search(f"{title} {text}") else None
+
+
 def parse_kqa(html, source):
     soup = BeautifulSoup(html, "html.parser")
     events = []
@@ -752,6 +765,26 @@ def fetch_html(session, source):
     return response.text
 
 
+def enrich_kqa_events(session, events, source):
+    for event in events:
+        if event.get("category") != "Sonstiges":
+            continue
+        detail_source = replace(source, url=event["url"], fetch_url=event["url"])
+        try:
+            html = fetch_html(session, detail_source)
+        except Exception as error:
+            print(f"kqa detail {event['url']}: ERROR {error}", file=sys.stderr)
+            continue
+        soup = BeautifulSoup(html, "html.parser")
+        info = soup.select_one("main.content .event-info") or soup.select_one(".event-info")
+        if not info:
+            continue
+        category = kqa_concert_category(event["title"], info.get_text(" ", strip=True))
+        if category:
+            event["category"] = category
+    return events
+
+
 def collect_events(session, sources=SOURCES):
     fresh = []
     failed = []
@@ -760,6 +793,8 @@ def collect_events(session, sources=SOURCES):
         try:
             html = fetch_html(session, source)
             events = PARSERS[source.parser](html, source)
+            if source.parser == "kqa":
+                events = enrich_kqa_events(session, events, source)
             fresh.extend(events)
             succeeded.append(source.name)
             print(f"{source.name}: {len(events)} events")
