@@ -68,6 +68,12 @@ class CategoryTests(unittest.TestCase):
     def test_fallback_category(self):
         self.assertEqual(fe.normalize_category("Sport"), "Sonstiges")
 
+    def test_film_category_precedes_concert(self):
+        self.assertEqual(fe.normalize_category("Film", "I Play Rocky"), "Film")
+
+    def test_rockys_is_not_concert(self):
+        self.assertEqual(fe.normalize_category("", "I Play Rocky"), "Sonstiges")
+
 
 class ParserTests(unittest.TestCase):
     def test_allgaeu_parser(self):
@@ -190,7 +196,7 @@ class ParserTests(unittest.TestCase):
           <h3 class="event-card-title"><a href="/veranstaltungen/detail/1.html">Silvesterkonzert</a></h3>
           <a href="data:text/calendar,DTSTART;TZID=Europe/Berlin:20261231T220000Z%0D%0ADTEND;TZID=Europe/Berlin:20270101T020000Z">Kalender</a>
           <div class="event-category"><span class="event-card-fact-label-categorie">Konzerte</span></div>
-          <address class="event-card-address">Kirche St. Josef, Memmingen</address>
+          <address class="event-card-address">Stadthalle, Memmingen</address>
         </article>
         <article class="event-card">
           <h3 class="event-card-title"><a href="/veranstaltungen/detail/2.html">Regelmäßiger Treff</a></h3>
@@ -404,6 +410,14 @@ class MergeTests(unittest.TestCase):
         events = fe.merge_events([], [event], [], date(2026, 12, 29))
         self.assertEqual(events, [])
 
+    def test_merge_removes_church_events(self):
+        church = test_event(title="Konzert")
+        church["title"] = "Taizégebet"
+        church["location"] = "St. Peter und Paul"
+        normal = test_event(title="Konzert")
+        events = fe.merge_events([church], [normal], [], date(2026, 12, 29))
+        self.assertEqual([event["title"] for event in events], ["Konzert"])
+
 
 class ValidationTests(unittest.TestCase):
     def test_missing_title_is_rejected(self):
@@ -417,6 +431,18 @@ class ValidationTests(unittest.TestCase):
         first = fe.make_event(SOURCE, "Film", date(2027, 1, 1), "/event", time_value="18:00")
         second = fe.make_event(SOURCE, "Film", date(2027, 1, 1), "/event", time_value="20:00")
         self.assertNotEqual(first["id"], second["id"])
+
+    def test_church_service_is_rejected(self):
+        event = fe.make_event(SOURCE, "Taizégebet", date(2027, 1, 1), "/event", location="St. Peter und Paul", description="Gottesdienst")
+        self.assertIsNone(event)
+
+    def test_church_concert_is_rejected(self):
+        event = fe.make_event(SOURCE, "Ensemble Barockin'", date(2027, 1, 1), "/event", location="Himmelfahrtskirche Sendling")
+        self.assertIsNone(event)
+
+    def test_church_street_is_not_rejected(self):
+        event = fe.make_event(SOURCE, "Tapas Abend", date(2027, 1, 1), "/event", location="Emmi's Kitchen, Kirchgasse 1")
+        self.assertIsNotNone(event)
 
 
 if __name__ == "__main__":

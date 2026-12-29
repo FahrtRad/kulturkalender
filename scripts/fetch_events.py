@@ -107,19 +107,31 @@ def parse_iso_date(value):
     return start, end
 
 
+def contains_word(text, word):
+    return re.search(rf"\b{re.escape(word)}\b", text) is not None
+
+
 def normalize_category(*values):
     text = " ".join(clean_text(value) for value in values if value).lower()
+    if any(word in text for word in ("film", "kino")):
+        return "Film"
     if any(word in text for word in ("ausstellung", "museum", "galerie", "kunst", "foto")):
         return "Ausstellung"
     if any(word in text for word in ("theater", "bühne", "musical", "opera", "komödie", "kabarett", "comedy", "lesung", "literatur")):
         return "Theater"
-    if any(word in text for word in ("konzert", "klassik", "jazz", "rock", "pop", "blasmusik", "musik", "piano", "song")):
+    if any(word in text for word in ("konzert", "klassik", "jazz", "blasmusik", "musik", "piano", "song")) or contains_word(text, "rock") or contains_word(text, "pop"):
         return "Konzert"
-    if any(word in text for word in ("film", "kino")):
-        return "Film"
     if any(word in text for word in ("festival", "fest", "markt", "jahrmarkt")):
         return "Festival"
     return "Sonstiges"
+
+
+CHURCH_PATTERN = re.compile(r"kirche|kirchlich|gottesdienst|predigt|taizé|taize|andacht|gebet|religion|glauben", re.IGNORECASE)
+
+
+def is_church_event(event):
+    text = " ".join(str(event.get(key) or "") for key in ("title", "category", "location", "description"))
+    return bool(CHURCH_PATTERN.search(text))
 
 
 def make_event(source, title, start, url, *, end=None, time_value=None, location="", category="", description=""):
@@ -128,7 +140,7 @@ def make_event(source, title, start, url, *, end=None, time_value=None, location
         return None
     url = urljoin(source.url, clean_text(url) or source.url)
     event_id = hashlib.sha1(f"{source.name}|{url}|{start.isoformat()}|{time_value or ''}|{title}".encode()).hexdigest()[:20]
-    return {
+    event = {
         "id": event_id,
         "title": title,
         "start": start.isoformat(),
@@ -141,6 +153,7 @@ def make_event(source, title, start, url, *, end=None, time_value=None, location
         "url": url,
         "description": clean_text(description)[:500] or None,
     }
+    return None if is_church_event(event) else event
 
 
 def parse_allgaeu(html, source):
@@ -747,7 +760,7 @@ def merge_events(existing, fresh, failed_sources, today):
     for event in existing:
         if event.get("source") in failed_sources and event_is_current(event, today):
             by_id.setdefault(event["id"], event)
-    events = [event for event in by_id.values() if event_is_current(event, today)]
+    events = [event for event in by_id.values() if event_is_current(event, today) and not is_church_event(event)]
     events.sort(key=lambda event: (event["start"], event.get("time") or "23:59", event["title"]))
     return events
 
