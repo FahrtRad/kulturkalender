@@ -44,11 +44,11 @@ SOURCES = (
     Source("vaudeville", "Lindau", "https://www.adticket.de/Club-Vaudeville.html", "reservix", browser=True),
     Source("kqa", "Kempten", "https://kulturquartier-allgaeu.de/programm/aktuell", "kqa"),
     Source("backstage", "München", "https://www.muenchen.de/veranstaltungen/veranstaltungsorte/backstage", "muenchen"),
-    Source("roxy", "Ulm", "https://www.roxy.ulm.de/", "roxy"),
+    Source("roxy", "Ulm/Neu-Ulm", "https://www.roxy.ulm.de/", "roxy"),
     Source("kinokempten", "Kempten", "https://www.kino.de/kinoprogramm/stadt/kempten/kino/colosseum-center-kempten/", "kino_de_api", fetch_url="https://kntkapi.apps.stroeermb.de/api/cinema/1904/"),
     Source("cineplex", "Memmingen", "https://www.kino.de/kinoprogramm/stadt/memmingen/kino/cineplex-memmingen/", "kino_de_api", fetch_url="https://kntkapi.apps.stroeermb.de/api/cinema/1320/"),
     Source("parktheater", "Lindau", "https://www.cinema.de/kino/kinoprogramm/lindau/parktheater-und-studio", "cinema_de"),
-    Source("ulm", "Ulm/Neu-Ulm", "https://veranstaltungen.ulm.de/", "ulm", 5.0),
+    Source("ulm", "Ulm/Neu-Ulm", "https://veranstaltungen.ulm.de/", "ulm", 5.0, fetch_url="https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/suche/rubrik/Kultur"),
     Source("augsburg", "Augsburg", "https://www.augsburg-city.de/events-kultur/veranstaltungskalender/", "augsburg"),
     Source("muenchen", "München", "https://www.muenchen.de/veranstaltungen/event/termine-der-woche", "muenchen"),
     Source("lindau", "Lindau", "https://www.lindau.de/veranstaltungen/", "lindau"),
@@ -62,12 +62,10 @@ def clean_text(value):
 
 def parse_date_range(text):
     text = clean_text(text)
-    full_range = re.search(
-        r"(\d{1,2})\.(\d{1,2})\.(\d{4})\s*[–-]\s*(\d{1,2})\.(\d{1,2})\.(\d{4})",
-        text,
-    )
-    if full_range:
-        day1, month1, year1, day2, month2, year2 = map(int, full_range.groups())
+    full_dates = list(re.finditer(r"\d{1,2}\.\d{1,2}\.\d{4}", text))
+    if len(full_dates) >= 2 and re.search(r"[–-]", text[full_dates[0].end():full_dates[1].start()]):
+        day1, month1, year1 = map(int, full_dates[0].group().split("."))
+        day2, month2, year2 = map(int, full_dates[1].group().split("."))
         return date(year1, month1, day1), date(year2, month2, day2)
     short_range = re.search(
         r"(\d{1,2})\.(\d{1,2})\.\s*[–-]\s*(\d{1,2})\.(\d{1,2})\.(\d{4})",
@@ -240,17 +238,22 @@ def parse_ulm(html, source):
             continue
         start, end = parse_date_range(time_element.get_text(" ", strip=True))
         venue = item.select_one(".leo_eventlist_venue")
+        description = item.select_one(".leo_eventlist_description")
+        title_text = title.get_text(" ", strip=True)
+        description_text = description.get_text(" ", strip=True) if description else ""
         category = "Kultur" if "/Kultur/" in title["href"] else ""
+        event_category = normalize_category(category, title_text, description_text)
         image = extract_image(item, ".leo_eventlist_image img[src]")
         event = make_event(
             source,
-            title.get_text(" ", strip=True),
+            title_text,
             start,
             title["href"],
             end=end,
             time_value=parse_time(time_element.get_text(" ", strip=True)),
             location=venue.get_text(" ", strip=True) if venue else "",
-            category=category,
+            category=event_category,
+            preserve_category=True,
             image=image.replace("width=135", "width=582") if image else "",
         )
         if event:

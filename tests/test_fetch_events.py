@@ -33,6 +33,12 @@ class DateTests(unittest.TestCase):
             (date(2026, 12, 29), date(2027, 1, 3)),
         )
 
+    def test_date_range_with_times_and_weekday(self):
+        self.assertEqual(
+            fe.parse_date_range("Do. 03.12.2026, 18:30 Uhr - Sa. 30.01.2027, 14:00 Uhr"),
+            (date(2026, 12, 3), date(2027, 1, 30)),
+        )
+
     def test_short_date_range(self):
         self.assertEqual(
             fe.parse_date_range("27.02. – 07.04.2027"),
@@ -133,7 +139,8 @@ class ParserTests(unittest.TestCase):
         <div class="leo_eventlist_event">
           <div class="leo_eventlist_image"><img src="https://leoevent.ulm.de/leoevent//FileBufferServlet?fileno=1&amp;width=135&amp;height=-1"></div>
           <div class="leo_eventlist_description">
-            <h2><a href="https://veranstaltungen.ulm.de/event/Kultur/">VAN HOLZEN Konzert</a></h2>
+            <h2><a href="https://veranstaltungen.ulm.de/event/Kultur/">VAN HOLZEN</a></h2>
+            <p>Jahresabschlusskonzert 2026</p>
           </div>
           <div class="leo_eventlist_time">29.12.2026, 20:00 Uhr</div>
           <div class="leo_eventlist_venue">ROXY Ulm</div>
@@ -450,6 +457,12 @@ class MergeTests(unittest.TestCase):
 
 
 class ValidationTests(unittest.TestCase):
+    def test_ulm_source_configuration(self):
+        ulm = next(source for source in fe.SOURCES if source.name == "ulm")
+        roxy = next(source for source in fe.SOURCES if source.name == "roxy")
+        self.assertEqual(roxy.region, ulm.region)
+        self.assertIn("/suche/rubrik/Kultur", ulm.fetch_url)
+
     def test_missing_title_is_rejected(self):
         self.assertIsNone(fe.make_event(SOURCE, "", date(2027, 1, 1), "/event"))
 
