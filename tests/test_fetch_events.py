@@ -60,6 +60,31 @@ class DateTests(unittest.TestCase):
     def test_parse_time(self):
         self.assertEqual(fe.parse_time("29.12.2026, 11:00 - 17:00 Uhr"), "11:00")
 
+    def test_flexible_date_formats(self):
+        start, end, time_value = fe.parse_flexible_date("Mai 27 2027")
+        self.assertEqual((start, end, time_value), (date(2027, 5, 27), None, None))
+        start, end, time_value = fe.parse_flexible_date(
+            "Donnerstag, 31.12",
+            "https://clubgoin.de/programm/2026/12/event/",
+            "year_month",
+        )
+        self.assertEqual((start, end), (date(2026, 12, 31), None))
+        start, end, time_value = fe.parse_flexible_date(
+            "Do. | 31.12.",
+            "https://www.feierwerk.de/detail/31-12-2026_event",
+            "dmy",
+        )
+        self.assertEqual((start, end), (date(2026, 12, 31), None))
+
+    def test_rescheduled_date_precedes_url(self):
+        start, end, time_value = fe.parse_flexible_date(
+            "Verlegt auf 14.03.27",
+            "https://www.muffatwerk.de/de/events/kahraman-deniz-2027-02-14",
+            "iso",
+        )
+        self.assertEqual(start, date(2027, 3, 14))
+        self.assertIsNone(end)
+
     def test_invalid_date(self):
         self.assertEqual(fe.parse_date_range("bald"), (None, None))
 
@@ -79,6 +104,10 @@ class CategoryTests(unittest.TestCase):
 
     def test_rockys_is_not_concert(self):
         self.assertEqual(fe.normalize_category("", "I Play Rocky"), "Sonstiges")
+
+    def test_opera_artist_name_is_not_theater(self):
+        self.assertEqual(fe.normalize_category("", "Silvester-Bash by Katzenclub & Black Opera"), "Sonstiges")
+        self.assertEqual(fe.normalize_category("Oper", "La traviata"), "Theater")
 
     def test_music_description_fallback(self):
         self.assertEqual(
@@ -343,6 +372,54 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(events[0]["category"], "Konzert")
         self.assertEqual(events[0]["image"], "https://example.com/roxy.jpg")
 
+    def test_configured_event_parser(self):
+        html = """
+        <article class="event-teaser">
+          <time datetime="2027-01-12T19:00:00Z"></time>
+          <a class="event__link" href="/event/5699/"></a>
+          <span class="badge__category">Konzert</span>
+          <h2 class="event__title">Example Band</h2>
+          <p class="event__teaser">Live im Werk</p>
+          <img src="/poster.jpg">
+          <span class="event__location">Werkhalle</span>
+          <div class="event-times">Einlass: 18:30 Uhr<br>Beginn: 19:00 Uhr</div>
+        </article>
+        """
+        source = fe.Source("kaminwerk", "Memmingen", "https://www.kaminwerk.de/programm/", "kaminwerk")
+        events = fe.parse_configured_events(html, source)
+        self.assertEqual(len(events), 1)
+        event = events[0]
+        self.assertEqual(event["title"], "Example Band")
+        self.assertEqual(event["start"], "2027-01-12")
+        self.assertEqual(event["time"], "19:00")
+        self.assertEqual(event["category"], "Konzert")
+        self.assertEqual(event["location"], "Werkhalle")
+        self.assertEqual(event["url"], "https://www.kaminwerk.de/event/5699/")
+        self.assertEqual(event["image"], "https://www.kaminwerk.de/poster.jpg")
+
+    def test_jsonld_event_parser(self):
+        payload = [{
+            "@type": "Event",
+            "name": "A &amp; B",
+            "startDate": "2027-01-20T20:00:00+01:00",
+            "endDate": "2027-01-20T22:00:00+01:00",
+            "url": "https://example.com/event",
+            "description": "&lt;p&gt;Live Musik&lt;/p&gt;",
+            "image": "https://example.com/poster.jpg",
+            "location": {"name": "Club GoIn"},
+        }]
+        html = f'<script type="application/ld+json">{json.dumps(payload)}</script>'
+        source = fe.Source("goin", "Obergünzburg", "https://clubgoin.de/", "jsonld")
+        events = fe.parse_jsonld_events(html, source)
+        self.assertEqual(len(events), 1)
+        event = events[0]
+        self.assertEqual(event["title"], "A & B")
+        self.assertEqual(event["start"], "2027-01-20")
+        self.assertEqual(event["end"], "2027-01-20")
+        self.assertEqual(event["time"], "20:00")
+        self.assertEqual(event["description"], "Live Musik")
+        self.assertEqual(event["location"], "Club GoIn")
+
     def test_kino_de_api_parser(self):
         payload = json.dumps({
             "address": {"street_address": "Königstraße 3", "postal_code": "87435", "city": {"name": "Kempten"}},
@@ -493,6 +570,9 @@ class ValidationTests(unittest.TestCase):
         roxy = next(source for source in fe.SOURCES if source.name == "roxy")
         self.assertEqual(roxy.region, ulm.region)
         self.assertIn("/suche/rubrik/Kultur", ulm.fetch_url)
+
+    def test_cancelled_event_is_rejected(self):
+        self.assertIsNone(fe.make_event(SOURCE, "!! ABGESAGT !! Konzert", date(2027, 1, 1), "/event"))
 
     def test_missing_title_is_rejected(self):
         self.assertIsNone(fe.make_event(SOURCE, "", date(2027, 1, 1), "/event"))

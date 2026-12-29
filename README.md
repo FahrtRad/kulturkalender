@@ -37,6 +37,18 @@ Die App ist anschließend unter `http://127.0.0.1:8000` erreichbar. `scripts/fet
 - [München – Termine der Woche](https://www.muenchen.de/veranstaltungen/event/termine-der-woche)
 - [Lindau – Veranstaltungen](https://www.lindau.de/veranstaltungen/)
 - [Lindau – Kultur](https://kultur.lindau.de/)
+- [GOIN Obergünzburg – Programm](https://clubgoin.de/programm-events/)
+- [Kaminwerk Memmingen – Programm](https://www.kaminwerk.de/programm/)
+- [Cocomo Ulm – Events](https://cocomo.one/ulm/events/)
+- [Podium Kaufbeuren – Programm](https://podium-kaufbeuren.de/)
+- [Edwin-Scharff-Haus Neu-Ulm – Events](https://edwin-scharff-haus.de/events/)
+- [PUTTE Neu-Ulm – Programm](https://die-putte.de/programm/)
+- [Ulmer Zelt – Programm](https://ulmerzelt.de/?page_id=4565)
+- [Club Douala Ravensburg – Programm](https://clubdouala.de/)
+- [Muffatwerk München – Gesamtprogramm](https://www.muffatwerk.de/de/events)
+- [Feierwerk München – Kalender](https://www.feierwerk.de/konzert-kulturprogramm/kalender/)
+- [Festspielhaus Bregenz – Eventkalender](https://www.festspielhausbregenz.com/eventkalender/)
+- [Kammgarn Hard – Programm](https://www.kammgarn.at/)
 
 Der Abfrager prüft vor jedem Abruf die `robots.txt`, respektiert die Crawl-Verzögerung für Ulm und behält bei teilweise ausgefallenen Quellen die zuletzt bekannten aktuellen Termine bei.
 
