@@ -1,3 +1,38 @@
 # Kulturkalender
 
-Mobile Web-App für Konzerte, Ausstellungen und Veranstaltungen im Allgäu, in Ulm/Neu-Ulm, Augsburg, München und Lindau.
+Mobile Web-App für Konzerte, Ausstellungen und Veranstaltungen im Allgäu, in Ulm/Neu-Ulm, Augsburg, München und Lindau. Die App ist statisch und ohne KI-Funktionalität ausgelegt.
+
+## Lokal entwickeln
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+python scripts/fetch_events.py
+python -m unittest discover -s tests -v
+python -m http.server 8000 --directory docs
+```
+
+Die App ist anschließend unter `http://127.0.0.1:8000` erreichbar. `scripts/fetch_events.py` schreibt die Termindaten nach `docs/data/events.json`.
+
+## Quellen
+
+- [Allgäu – Veranstaltungen](https://www.allgaeu.de/kultur/veranstaltungen)
+- [Kempten – Veranstaltungen](https://www.kempten-erleben.de/events)
+- [Ulm/Neu-Ulm – Veranstaltungskalender](https://veranstaltungen.ulm.de/)
+- [Augsburg – Veranstaltungskalender](https://www.augsburg-city.de/events-kultur/veranstaltungskalender/)
+- [München – Termine der Woche](https://www.muenchen.de/veranstaltungen/event/termine-der-woche)
+- [Lindau – Veranstaltungen](https://www.lindau.de/veranstaltungen/)
+- [Lindau – Kultur](https://kultur.lindau.de/)
+
+Der Abfrager prüft vor jedem Abruf die `robots.txt`, respektiert die Crawl-Verzögerung für Ulm und behält bei teilweise ausgefallenen Quellen die zuletzt bekannten aktuellen Termine bei.
+
+## GitHub Pages
+
+Nach dem Merge in `main` unter **Settings → Pages → Build and deployment → Deploy from a branch** den Branch `main` und den Ordner `/docs` auswählen.
+
+## Tägliche Aktualisierung
+
+`.github/workflows/update-events.yml` startet täglich um 06:17 UTC sowie manuell. Der Workflow installiert die Abhängigkeiten, ruft die Quellen ab und committet geänderte Termindaten nach `docs/data/events.json`. Dafür muss GitHub Actions das Pushen auf `main` erlauben.
+
+Die Termindaten sind öffentlich, da das Repository öffentlich ist. Es werden keine persönlichen Daten oder Zugangsdaten gespeichert.

@@ -1,0 +1,231 @@
+import json
+import sys
+import unittest
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+import fetch_events as fe
+
+
+SOURCE = fe.Source("test", "Testregion", "https://example.com/events", "test")
+
+
+def test_event(source_name="test", title="Event", start="2027-01-01", end=None):
+    source = fe.Source(source_name, "Testregion", "https://example.com/events", "test")
+    return fe.make_event(
+        source,
+        title,
+        date.fromisoformat(start),
+        "https://example.com/event",
+        end=date.fromisoformat(end) if end else None,
+    )
+
+
+class DateTests(unittest.TestCase):
+    def test_german_date(self):
+        self.assertEqual(fe.parse_date_range("29.12.2026"), (date(2026, 12, 29), None))
+
+    def test_full_date_range(self):
+        self.assertEqual(
+            fe.parse_date_range("29.12.2026 – 03.01.2027"),
+            (date(2026, 12, 29), date(2027, 1, 3)),
+        )
+
+    def test_short_date_range(self):
+        self.assertEqual(
+            fe.parse_date_range("27.02. – 07.04.2027"),
+            (date(2027, 2, 27), date(2027, 4, 7)),
+        )
+
+    def test_short_range_year_rollover(self):
+        self.assertEqual(
+            fe.parse_date_range("31.12. – 02.01.2027"),
+            (date(2026, 12, 31), date(2027, 1, 2)),
+        )
+
+    def test_iso_datetime(self):
+        self.assertEqual(
+            fe.parse_iso_date("2026-12-29T16:00:00+01:00"),
+            (date(2026, 12, 29), "16:00"),
+        )
+
+    def test_parse_time(self):
+        self.assertEqual(fe.parse_time("29.12.2026, 11:00 - 17:00 Uhr"), "11:00")
+
+    def test_invalid_date(self):
+        self.assertEqual(fe.parse_date_range("bald"), (None, None))
+
+
+class CategoryTests(unittest.TestCase):
+    def test_concert_category(self):
+        self.assertEqual(fe.normalize_category("Konzert"), "Konzert")
+
+    def test_exhibition_category(self):
+        self.assertEqual(fe.normalize_category("Kunst"), "Ausstellung")
+
+    def test_fallback_category(self):
+        self.assertEqual(fe.normalize_category("Sport"), "Sonstiges")
+
+
+class ParserTests(unittest.TestCase):
+    def test_allgaeu_parser(self):
+        html = """
+        <li class="listItem">
+          <span class="listItem__category--event">Konzert</span>
+          <h3 class="listItem__title__text">Piano Night</h3>
+          <span class="listItem__subline">Theater — Kempten</span>
+          <span class="listItem__date__date">29.12.2026</span>
+          <a class="listItem__cta" href="/piano">Details</a>
+        </li>
+        """
+        events = fe.parse_allgaeu(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], "Piano Night")
+        self.assertEqual(events[0]["start"], "2026-12-29")
+        self.assertEqual(events[0]["url"], "https://example.com/piano")
+        self.assertEqual(events[0]["category"], "Konzert")
+
+    def test_kempten_parser(self):
+        html = """
+        <article class="card">
+          <a class="card-link" href="/genesis">
+            <div class="card-date">27.02. – 07.04.2027</div>
+            <h4>GENESIS</h4>
+          </a>
+        </article>
+        """
+        events = fe.parse_kempten(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["start"], "2027-02-27")
+        self.assertEqual(events[0]["end"], "2027-04-07")
+
+    def test_ulm_parser(self):
+        html = """
+        <div class="leo_eventlist_event">
+          <div class="leo_eventlist_description">
+            <h2><a href="https://veranstaltungen.ulm.de/event/Kultur/">VAN HOLZEN Konzert</a></h2>
+          </div>
+          <div class="leo_eventlist_time">29.12.2026, 20:00 Uhr</div>
+          <div class="leo_eventlist_venue">ROXY Ulm</div>
+        </div>
+        """
+        events = fe.parse_ulm(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["time"], "20:00")
+        self.assertEqual(events[0]["location"], "ROXY Ulm")
+        self.assertEqual(events[0]["category"], "Konzert")
+
+    def test_augsburg_parser(self):
+        data = json.dumps([{
+            "name": "Vocaldente",
+            "permalink": "https://www.augsburg-city.de/events/vocaldente/",
+            "startDateTime": "2026-12-29 19:30",
+            "categoryName": "Konzert",
+            "location": "Kurhaus Göggingen",
+        }])
+        html = f'<div class="events-calendar" data-events=\'{data}\'></div>'
+        events = fe.parse_augsburg(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], "Vocaldente")
+        self.assertEqual(events[0]["time"], "19:30")
+
+    def test_muenchen_parser(self):
+        html = """
+        <div class="m-event-list-item">
+          <h3 class="m-event-list-item__headline" itemprop="name"><span>29.12.2026, Piano Night</span></h3>
+          <time itemprop="startDate" datetime="2026-12-29T12:00:00Z"></time>
+          <time itemprop="endDate" datetime="2027-01-08T12:00:00Z"></time>
+          <p class="m-event-list-item__detail"><time datetime="29.12.2026 - 20:00:00"></time></p>
+          <p itemprop="location">ROXY Ulm</p>
+        </div>
+        """
+        events = fe.parse_muenchen(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], "Piano Night")
+        self.assertEqual(events[0]["start"], "2026-12-29")
+        self.assertEqual(events[0]["end"], "2027-01-08")
+        self.assertEqual(events[0]["time"], "20:00")
+
+    def test_lindau_parser(self):
+        html = """
+        <article class="event event-teaser">
+          <time class="teaser-date" datetime="2026-12-29T16:00:00+01:00"></time>
+          <div class="teaser-inner">
+            <a href="https://www.lindau.de/veranstaltungen/alwinds/1798560000">
+              <h2 class="teaser-title"><span>Alwind’s Lichterglanz</span></h2>
+            </a>
+            <span>Advent</span>
+            <div><i class="fal fa-map-marker-alt"></i>Villa Alwind</div>
+          </div>
+        </article>
+        """
+        events = fe.parse_lindau(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], "Alwind’s Lichterglanz")
+        self.assertEqual(events[0]["time"], "16:00")
+        self.assertIn("Villa Alwind", events[0]["location"])
+
+    def test_lindau_kultur_parser(self):
+        html = """
+        <div class="teaser-entry">
+          <a class="teaser-link" href="https://kultur.lindau.de/events/wasihrwollt/1800991800"></a>
+          <div class="teaser-content">
+            <div class="row"><span class="mr-2">26.01.2027</span></div>
+            <h3>WASIHRWOLLT</h3>
+            <p>Theater</p>
+          </div>
+        </div>
+        """
+        events = fe.parse_lindau_kultur(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], "WASIHRWOLLT")
+        self.assertEqual(events[0]["start"], "2027-01-26")
+
+
+class MergeTests(unittest.TestCase):
+    def test_merge_deduplicates(self):
+        event = test_event()
+        events = fe.merge_events([], [event, event], [], date(2026, 12, 29))
+        self.assertEqual(len(events), 1)
+
+    def test_merge_drops_past_events(self):
+        event = test_event(start="2026-01-01")
+        events = fe.merge_events([], [event], [], date(2026, 12, 29))
+        self.assertEqual(events, [])
+
+    def test_merge_keeps_failed_source(self):
+        event = test_event(source_name="ulm")
+        events = fe.merge_events([event], [], ["ulm"], date(2026, 12, 29))
+        self.assertEqual(len(events), 1)
+
+    def test_merge_replaces_successful_source(self):
+        old = test_event(source_name="ulm", title="Alt")
+        new = test_event(source_name="ulm", title="Neu", start="2027-02-01")
+        events = fe.merge_events([old], [new], [], date(2026, 12, 29))
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], "Neu")
+
+    def test_merge_keeps_multiday_event(self):
+        event = test_event(source_name="ulm", start="2026-12-01", end="2027-01-31")
+        events = fe.merge_events([event], [], ["ulm"], date(2026, 12, 29))
+        self.assertEqual(len(events), 1)
+
+    def test_merge_drops_far_future_events(self):
+        event = test_event(start="2202-02-07")
+        events = fe.merge_events([], [event], [], date(2026, 12, 29))
+        self.assertEqual(events, [])
+
+
+class ValidationTests(unittest.TestCase):
+    def test_missing_title_is_rejected(self):
+        self.assertIsNone(fe.make_event(SOURCE, "", date(2027, 1, 1), "/event"))
+
+    def test_relative_url_becomes_absolute(self):
+        event = fe.make_event(SOURCE, "Event", date(2027, 1, 1), "/event")
+        self.assertEqual(event["url"], "https://example.com/event")
+
+
+if __name__ == "__main__":
+    unittest.main()
