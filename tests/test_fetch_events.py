@@ -184,6 +184,46 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(events[0]["start"], "2027-01-26")
 
 
+    def test_memmingen_parser(self):
+        html = """
+        <article class="event-card">
+          <h3 class="event-card-title"><a href="/veranstaltungen/detail/1.html">Silvesterkonzert</a></h3>
+          <a href="data:text/calendar,DTSTART;TZID=Europe/Berlin:20261231T220000Z%0D%0ADTEND;TZID=Europe/Berlin:20270101T020000Z">Kalender</a>
+          <div class="event-category"><span class="event-card-fact-label-categorie">Konzerte</span></div>
+          <address class="event-card-address">Kirche St. Josef, Memmingen</address>
+        </article>
+        <article class="event-card">
+          <h3 class="event-card-title"><a href="/veranstaltungen/detail/2.html">Regelmäßiger Treff</a></h3>
+          <a href="data:text/calendar,DTSTART;TZID=Europe/Berlin:20260101T000000Z%0D%0ADTEND;TZID=Europe/Berlin:20261231T000000Z">Kalender</a>
+        </article>
+        """
+        events = fe.parse_memmingen(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], "Silvesterkonzert")
+        self.assertEqual(events[0]["start"], "2026-12-31")
+        self.assertEqual(events[0]["end"], "2027-01-01")
+        self.assertEqual(events[0]["time"], "22:00")
+
+    def test_kaufbeuren_parser(self):
+        html = """
+        <article class="kft-event">
+          <a class="kft-event-link" href="/veranstaltungskalender?details=true&amp;id=48144">
+            <span class="kft-cat-badge">Kunst &amp; Kultur</span>
+            <span class="kft-event-date">29.12.2026</span>
+            <span class="kft-event-time">20:00 Uhr</span>
+            <h3 class="kft-event-title">Autorenlesung</h3>
+            <p class="kft-event-ort"><span>Kloster Irsee</span></p>
+          </a>
+        </article>
+        """
+        events = fe.parse_kaufbeuren(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], "Autorenlesung")
+        self.assertEqual(events[0]["start"], "2026-12-29")
+        self.assertEqual(events[0]["time"], "20:00")
+        self.assertEqual(events[0]["location"], "Kloster Irsee")
+
+
 class MergeTests(unittest.TestCase):
     def test_merge_deduplicates(self):
         event = test_event()

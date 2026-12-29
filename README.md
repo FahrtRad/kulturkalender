@@ -19,6 +19,8 @@ Die App ist anschließend unter `http://127.0.0.1:8000` erreichbar. `scripts/fet
 
 - [Allgäu – Veranstaltungen](https://www.allgaeu.de/kultur/veranstaltungen)
 - [Kempten – Veranstaltungen](https://www.kempten-erleben.de/events)
+- [Memmingen – Veranstaltungen](https://www.memmingen.de/veranstaltungen.html)
+- [Kaufbeuren – Veranstaltungskalender](https://www.kaufbeuren-tourismus.de/veranstaltungskalender)
 - [Ulm/Neu-Ulm – Veranstaltungskalender](https://veranstaltungen.ulm.de/)
 - [Augsburg – Veranstaltungskalender](https://www.augsburg-city.de/events-kultur/veranstaltungskalender/)
 - [München – Termine der Woche](https://www.muenchen.de/veranstaltungen/event/termine-der-woche)

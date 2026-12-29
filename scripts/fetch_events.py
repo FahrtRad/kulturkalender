@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib import robotparser
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin
 from zoneinfo import ZoneInfo
 
 import requests
@@ -31,6 +31,8 @@ class Source:
 SOURCES = (
     Source("allgaeu", "Allgäu", "https://www.allgaeu.de/kultur/veranstaltungen", "allgaeu"),
     Source("kempten", "Kempten", "https://www.kempten-erleben.de/events", "kempten"),
+    Source("memmingen", "Memmingen", "https://www.memmingen.de/veranstaltungen.html", "memmingen"),
+    Source("kaufbeuren", "Kaufbeuren", "https://www.kaufbeuren-tourismus.de/veranstaltungskalender", "kaufbeuren"),
     Source("ulm", "Ulm/Neu-Ulm", "https://veranstaltungen.ulm.de/", "ulm", 5.0),
     Source("augsburg", "Augsburg", "https://www.augsburg-city.de/events-kultur/veranstaltungskalender/", "augsburg"),
     Source("muenchen", "München", "https://www.muenchen.de/veranstaltungen/event/termine-der-woche", "muenchen"),
@@ -313,9 +315,78 @@ def parse_lindau_kultur(html, source):
     return events
 
 
+def parse_memmingen(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    for card in soup.select("article.event-card"):
+        title = card.select_one(".event-card-title a[href]")
+        calendar_link = card.select_one('a[href^="data:text/calendar"]')
+        if not title or not calendar_link:
+            continue
+        calendar = unquote(calendar_link["href"])
+        start_match = re.search(r"DTSTART[^:]*:(\d{8})T(\d{6})", calendar)
+        end_match = re.search(r"DTEND[^:]*:(\d{8})T(\d{6})", calendar)
+        if not start_match:
+            continue
+        start = datetime.strptime(start_match.group(1), "%Y%m%d").date()
+        start_time = f"{start_match.group(2)[:2]}:{start_match.group(2)[2:4]}"
+        end = datetime.strptime(end_match.group(1), "%Y%m%d").date() if end_match else None
+        if start == date(start.year, 1, 1) and end == date(start.year, 12, 31) and start_time == "00:00":
+            continue
+        category = card.select_one(".event-category .event-card-fact-label-categorie")
+        address = card.select_one(".event-card-address")
+        summary = card.select_one(".event-card-summary")
+        event = make_event(
+            source,
+            title.get_text(" ", strip=True),
+            start,
+            title["href"],
+            end=end,
+            time_value=start_time if start_time != "00:00" else None,
+            location=address.get_text(" ", strip=True) if address else "",
+            category=category.get_text(" ", strip=True) if category else "",
+            description=summary.get_text(" ", strip=True) if summary else "",
+        )
+        if event:
+            events.append(event)
+    return events
+
+
+def parse_kaufbeuren(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    for item in soup.select(".kft-event"):
+        title = item.select_one(".kft-event-title")
+        date_element = item.select_one(".kft-event-date")
+        link = item.select_one("a.kft-event-link[href]")
+        if not title or not date_element or not link:
+            continue
+        start, end = parse_date_range(date_element.get_text(" ", strip=True))
+        time_element = item.select_one(".kft-event-time")
+        category = item.select_one(".kft-cat-badge")
+        location = item.select_one(".kft-event-ort span")
+        description = item.select_one(".kft-event-teaser")
+        event = make_event(
+            source,
+            title.get_text(" ", strip=True),
+            start,
+            link["href"],
+            end=end,
+            time_value=parse_time(time_element.get_text(" ", strip=True)) if time_element else None,
+            location=location.get_text(" ", strip=True) if location else "",
+            category=category.get_text(" ", strip=True) if category else "",
+            description=description.get_text(" ", strip=True) if description else "",
+        )
+        if event:
+            events.append(event)
+    return events
+
+
 PARSERS = {
     "allgaeu": parse_allgaeu,
     "kempten": parse_kempten,
+    "memmingen": parse_memmingen,
+    "kaufbeuren": parse_kaufbeuren,
     "ulm": parse_ulm,
     "augsburg": parse_augsburg,
     "muenchen": parse_muenchen,

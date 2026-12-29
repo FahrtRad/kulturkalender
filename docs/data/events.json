@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T10:07:31.258189Z",
+  "generated_at": "2026-12-29T10:18:46.383857Z",
   "events": [
     {
       "id": "209a76cb47ce49490ebf",
@@ -249,6 +249,19 @@
       "description": null
     },
     {
+      "id": "3dcf08ccceb6b7c3cd0e",
+      "title": "GRÜN kann ab und zu auch sehr skurril sein",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "10:00",
+      "location": "MSZU - Müller Schießzentrum Ulm Albstrasse 78, 89081 Ulm-Jungingen",
+      "category": "Sonstiges",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/54072/GRÜN kann ab und zu auch sehr skurril sein/MSZU - Müller Schießzentrum Ulm/Kultur/",
+      "description": null
+    },
+    {
       "id": "45061b7aa8a3dcfa6b17",
       "title": "Georg Bernhard | Zeichnen ist für mich wie Atmen",
       "start": "2026-12-29",
@@ -286,6 +299,19 @@
       "source": "muenchen",
       "url": "https://www.muenchen.de/veranstaltungen/freizeit/ausstellung-museen/johnny-miller-unequal-scenes-salt-works",
       "description": null
+    },
+    {
+      "id": "84bb08ea2e2a73b16710",
+      "title": "Kinderwagen- und Tragetuch-Lauftreff",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "10:00",
+      "location": "Familienstützpunkt \"Hand in Hand\"",
+      "category": "Sonstiges",
+      "region": "Kaufbeuren",
+      "source": "kaufbeuren",
+      "url": "https://www.kaufbeuren-tourismus.de/veranstaltungskalender?details=true&id=51082",
+      "description": "vom Familienstützpunkt \"Hand in Hand\""
     },
     {
       "id": "cd30ec2092893a58ed51",
@@ -418,6 +444,19 @@
       "description": null
     },
     {
+      "id": "e7a5608f25a70d95cdec",
+      "title": "Zwischen Berlin und Tbilissi. Junge Fotograf*innen schauen auf ihre Welt",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "10:00",
+      "location": "Stadthaus Ulm Münsterplatz 50, 89073 Ulm-Mitte",
+      "category": "Ausstellung",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/52996/Zwischen Berlin und Tbilissi. Junge Fotograf*innen schauen auf ihre Welt/Stadthaus Ulm/Kultur/",
+      "description": null
+    },
+    {
       "id": "fbe5cfa2cd09d3c57977",
       "title": "Ägypten: Geschichte und Modernität. Fotografien von Alfred Seiland",
       "start": "2026-12-29",
@@ -441,19 +480,6 @@
       "region": "München",
       "source": "muenchen",
       "url": "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/muenchner-eiszauber",
-      "description": null
-    },
-    {
-      "id": "0902427cc82610585cbe",
-      "title": "Ausstellung \"Hochschule für Gestaltung Ulm. Von der Stunde Null bis 1968\"",
-      "start": "2026-12-29",
-      "end": null,
-      "time": "11:00",
-      "location": "HfG-Archiv Ulm Am Hochsträß 8, 89081 Ulm",
-      "category": "Ausstellung",
-      "region": "Ulm/Neu-Ulm",
-      "source": "ulm",
-      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/48141/Ausstellung \"Hochschule für Gestaltung Ulm. Von der Stunde Null bis 1968\"/HfG-Archiv Ulm/Kultur/",
       "description": null
     },
     {
@@ -600,19 +626,6 @@
       "description": null
     },
     {
-      "id": "4a294f5c943fcf0dcbdc",
-      "title": "Stadtführung mit Besichtigung des Münsters",
-      "start": "2026-12-29",
-      "end": null,
-      "time": "14:30",
-      "location": "Tourist-Information, Stadthaus Münsterplatz 50, 89073 Ulm",
-      "category": "Sonstiges",
-      "region": "Ulm/Neu-Ulm",
-      "source": "ulm",
-      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/38736/Stadtführung mit Besichtigung des Münsters/Tourist-Information, Stadthaus/Freizeit/",
-      "description": null
-    },
-    {
       "id": "2339d55dfb5aaf7ef418",
       "title": "Frau Holle",
       "start": "2026-12-29",
@@ -623,6 +636,19 @@
       "region": "München",
       "source": "muenchen",
       "url": "https://www.muenchen.de/veranstaltungen/event/termine-der-woche",
+      "description": null
+    },
+    {
+      "id": "49174d932288e044a736",
+      "title": "ULMFASSBAR",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "15:00",
+      "location": "Florian Zimmer Theater Grethe-Weiser-Straße 2/1, 89231 Neu-Ulm",
+      "category": "Sonstiges",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/52889/ULMFASSBAR/Florian Zimmer Theater/Freizeit/",
       "description": null
     },
     {
@@ -650,6 +676,19 @@
       "source": "lindau",
       "url": "https://www.lindau.de/veranstaltungen/alwinds-lichterglanz/1798560000",
       "description": "Zum vierten Mal findet in diesem Jahr der kleine Weihnachtsmarkt „Alwind‘s Lichterglanz“ im Außenbereich..."
+    },
+    {
+      "id": "3eb3bc0cd68dc00dc2e4",
+      "title": "La Fleur Winterzauber Blaustein",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "16:00",
+      "location": "Marktplatz Blaustein Marktplatz 8, 89134 Blaustein",
+      "category": "Sonstiges",
+      "region": "Ulm/Neu-Ulm",
+      "source": "ulm",
+      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/54489/La Fleur Winterzauber Blaustein/Marktplatz Blaustein/Freizeit/",
+      "description": null
     },
     {
       "id": "eca56c1551568f5b158f",
@@ -688,19 +727,6 @@
       "region": "München",
       "source": "muenchen",
       "url": "https://www.muenchen.de/veranstaltungen/event/termine-der-woche",
-      "description": null
-    },
-    {
-      "id": "a2493a974176a17b178f",
-      "title": "Bauch Intensiv",
-      "start": "2026-12-29",
-      "end": null,
-      "time": "17:30",
-      "location": "Stuntwerk Berliner Straße 25, 89250 Senden",
-      "category": "Sonstiges",
-      "region": "Ulm/Neu-Ulm",
-      "source": "ulm",
-      "url": "https://veranstaltungen.ulm.de/leoonline/portals/ulm/veranstaltungen/id/47875/Bauch Intensiv/Stuntwerk/Freizeit/",
       "description": null
     },
     {
@@ -884,6 +910,19 @@
       "source": "muenchen",
       "url": "https://www.muenchen.de/veranstaltungen/event/termine-der-woche",
       "description": null
+    },
+    {
+      "id": "d26b0e55c70b6012a6dd",
+      "title": "Autorenlesung im Rahmen der Akademie zur Jahreswende: \"Die Liebenden des Jahrhunderts\"",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "20:00",
+      "location": "Kloster Irsee - Bildungszentrum und Schwabenakademie",
+      "category": "Ausstellung",
+      "region": "Kaufbeuren",
+      "source": "kaufbeuren",
+      "url": "https://www.kaufbeuren-tourismus.de/veranstaltungskalender?details=true&id=48144",
+      "description": "Autor: Dr. Armin Strohmeyr, Schriftsteller und Germanist, Berlin"
     },
     {
       "id": "d2743f705465f7956d43",
@@ -1432,6 +1471,19 @@
       "description": null
     },
     {
+      "id": "60db3b9a73ba39e4a6d7",
+      "title": "Die Magie der Rauhnächte",
+      "start": "2026-12-30",
+      "end": "2026-12-30",
+      "time": "17:00",
+      "location": "Marktplatz am Brunnen 87700 Memmingen",
+      "category": "Sonstiges",
+      "region": "Memmingen",
+      "source": "memmingen",
+      "url": "https://www.memmingen.de/veranstaltungen/detailseite-veranstaltung/54581.html",
+      "description": "Buchung unter tourismus-memmingen.de"
+    },
+    {
       "id": "8a0dfe21e227be2cac93",
       "title": "Tapas Abend",
       "start": "2026-12-30",
@@ -1471,6 +1523,19 @@
       "description": null
     },
     {
+      "id": "9d0ea27a332c34ce8c6a",
+      "title": "Taizégebet",
+      "start": "2026-12-30",
+      "end": null,
+      "time": "19:00",
+      "location": "St. Peter und Paul",
+      "category": "Sonstiges",
+      "region": "Kaufbeuren",
+      "source": "kaufbeuren",
+      "url": "https://www.kaufbeuren-tourismus.de/veranstaltungskalender?details=true&id=50862",
+      "description": "Das Taizé‐Gebet ist eine predigtlose, besinnliche und kurze Gottesdienstform. Biblische und poetische Lesungen, Stille, Gebete und kurze sich wiederholende Gesä…"
+    },
+    {
       "id": "e5f2452694de4eb35f71",
       "title": "Bob´s Kneipenquiz",
       "start": "2026-12-30",
@@ -1508,6 +1573,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59220-die-verlorene-ehre-der-katharina-blum/",
       "description": null
+    },
+    {
+      "id": "a3335c445493b02046c7",
+      "title": "Eishockey - Heimspiel: ESV Kaufbeuren gegen EV Lindau Islanders",
+      "start": "2026-12-30",
+      "end": null,
+      "time": "19:30",
+      "location": "energie schwaben arena",
+      "category": "Sonstiges",
+      "region": "Kaufbeuren",
+      "source": "kaufbeuren",
+      "url": "https://www.kaufbeuren-tourismus.de/veranstaltungskalender?details=true&id=49961",
+      "description": "Kartenvorverkaufszeiten ESVK Geschäftsstelle: Montag bis Freitag jeweils 09:00-12:00 Uhr Alle Tickets können auch online erworben werden."
     },
     {
       "id": "01864e1a583a6d5d50f0",
@@ -1562,6 +1640,19 @@
       "description": null
     },
     {
+      "id": "3caaa6e72d33e5817033",
+      "title": "Historische Modenschau von den Etruskern bis zur Spätantike",
+      "start": "2026-12-30",
+      "end": null,
+      "time": "20:00",
+      "location": "Kloster Irsee - Bildungszentrum und Schwabenakademie",
+      "category": "Ausstellung",
+      "region": "Kaufbeuren",
+      "source": "kaufbeuren",
+      "url": "https://www.kaufbeuren-tourismus.de/veranstaltungskalender?details=true&id=50507",
+      "description": "Reise in die Vergangenheit"
+    },
+    {
       "id": "1249472d7fc44eed4e83",
       "title": "Revelling Crooks + Guest: Breath Attack",
       "start": "2026-12-30",
@@ -1599,6 +1690,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59428-dreizweieins-deins/",
       "description": null
+    },
+    {
+      "id": "bc45c0827561a1fdf532",
+      "title": "Wochenmarkt Kaufbeuren",
+      "start": "2026-12-31",
+      "end": null,
+      "time": "07:30",
+      "location": "Kaiser-Max-Straße",
+      "category": "Festival",
+      "region": "Kaufbeuren",
+      "source": "kaufbeuren",
+      "url": "https://www.kaufbeuren-tourismus.de/veranstaltungskalender?details=true&id=51116",
+      "description": "Einkaufen in der Altstadt"
     },
     {
       "id": "4788ea2eed8795536c6a",
@@ -1744,6 +1848,19 @@
       "description": null
     },
     {
+      "id": "85a74c6022a01a60521d",
+      "title": "Die Magie der Rauhnächte",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "time": "17:00",
+      "location": "Marktplatz am Brunnen 87700 Memmingen",
+      "category": "Sonstiges",
+      "region": "Memmingen",
+      "source": "memmingen",
+      "url": "https://www.memmingen.de/veranstaltungen/detailseite-veranstaltung/54582.html",
+      "description": "Buchung unter tourismus-memmingen.de"
+    },
+    {
       "id": "3ce4646a22c496b0b84d",
       "title": "Matthias Fischer erzählt Silvestermärchen",
       "start": "2026-12-31",
@@ -1809,6 +1926,32 @@
       "description": null
     },
     {
+      "id": "9f99dc2ebbb6fab9b394",
+      "title": "Birgit Süss & Georg Königer",
+      "start": "2026-12-31",
+      "end": null,
+      "time": "19:00",
+      "location": "Stadtsaal",
+      "category": "Ausstellung",
+      "region": "Kaufbeuren",
+      "source": "kaufbeuren",
+      "url": "https://www.kaufbeuren-tourismus.de/veranstaltungskalender?details=true&id=45608",
+      "description": "Bilanz 2026 - Der Jahresrückblick"
+    },
+    {
+      "id": "0a5991ac7392650be203",
+      "title": "Der Nestbeschmutzer",
+      "start": "2026-12-31",
+      "end": null,
+      "time": "19:30",
+      "location": "Stadttheater",
+      "category": "Ausstellung",
+      "region": "Kaufbeuren",
+      "source": "kaufbeuren",
+      "url": "https://www.kaufbeuren-tourismus.de/veranstaltungskalender?details=true&id=50839",
+      "description": "frei nach Henrik Ibsen: Ein Volksfeind"
+    },
+    {
       "id": "68135d4161e15e2b090e",
       "title": "Die besten Märchen der letzten 2026 Jahre",
       "start": "2026-12-31",
@@ -1820,6 +1963,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59544-die-besten-maerchen-der-letzten-2026-jahre/",
       "description": null
+    },
+    {
+      "id": "1f23794f795a96f58672",
+      "title": "Ich seh' den Sternenhimmel",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "time": "19:30",
+      "location": "Landestheater Schwaben Theaterplatz 2 87700 Memmingen",
+      "category": "Theater",
+      "region": "Memmingen",
+      "source": "memmingen",
+      "url": "https://www.memmingen.de/veranstaltungen/detailseite-veranstaltung/55639.html",
+      "description": "Eine interplanetare Pop-Revue. Stückentwicklung von Michael Stacheder Foyerbühne"
     },
     {
       "id": "39a15a2d177197e7a8b5",
@@ -1846,6 +2002,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59337-silvesterparty-2026/",
       "description": null
+    },
+    {
+      "id": "a2e3600b57cf2d04eead",
+      "title": "Silvesterkonzert – festliche Musik zur Jahreswende",
+      "start": "2026-12-31",
+      "end": "2027-01-01",
+      "time": "22:00",
+      "location": "Kirche St. Josef St.-Josefs-Kirchplatz 87700 Memmingen",
+      "category": "Konzert",
+      "region": "Memmingen",
+      "source": "memmingen",
+      "url": "https://www.memmingen.de/veranstaltungen/detailseite-veranstaltung/55671.html",
+      "description": "Trompete und Orgel die klassische Kombination, wenn es festlich werden soll. Der Trompeter Timo Bossler gestaltet zusammen mit Chordirektor Maximilian Pöllner ein festliches Konzert mit einem bunten..."
     },
     {
       "id": "477f7c8e07f03d1fb96d",
@@ -1885,6 +2054,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59509-silvester-2026-27/",
       "description": null
+    },
+    {
+      "id": "11039ded91505ff93971",
+      "title": "Mit offenen Händen und weitem Herzen",
+      "start": "2026-12-31",
+      "end": null,
+      "time": "23:45",
+      "location": "Crescentiakloster",
+      "category": "Sonstiges",
+      "region": "Kaufbeuren",
+      "source": "kaufbeuren",
+      "url": "https://www.kaufbeuren-tourismus.de/veranstaltungskalender?details=true&id=51247",
+      "description": "Besinnlicher Jahreswechsel mit Franz von Assisi"
     },
     {
       "id": "ce0ab4f3a50e10391dce",
