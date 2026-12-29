@@ -4,6 +4,8 @@ const state = {
 
 const elements = {
   search: document.querySelector('#search'),
+  organizer: document.querySelector('#organizer'),
+  organizerOptions: document.querySelector('#organizer-options'),
   region: document.querySelector('#region'),
   category: document.querySelector('#category'),
   dateMode: document.querySelector('#date-mode'),
@@ -50,11 +52,22 @@ function addOption(select, value) {
   select.append(option);
 }
 
+function normalizeSearchText(value) {
+  return String(value || '')
+    .toLocaleLowerCase('de')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ß/g, 'ss')
+    .replace(/[^a-z0-9]/g, '');
+}
+
 function populateFilters() {
   const regions = [...new Set(state.events.map((event) => event.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
   const categories = [...new Set(state.events.map((event) => event.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
+  const organizers = [...new Set(state.events.map((event) => event.organizer || event.location).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
   regions.forEach((region) => addOption(elements.region, region));
   categories.forEach((category) => addOption(elements.category, category));
+  organizers.forEach((organizer) => addOption(elements.organizerOptions, organizer));
 }
 
 function toISODate(value) {
@@ -126,15 +139,18 @@ function setDefaultPeriodValue() {
 
 function filteredEvents(period = getSelectedPeriod()) {
   const query = elements.search.value.trim().toLocaleLowerCase('de');
+  const organizerQuery = normalizeSearchText(elements.organizer.value);
   const region = elements.region.value;
   const category = elements.category.value;
   return state.events.filter((event) => {
     const matchesQuery = !query || `${event.title} ${event.location || ''}`.toLocaleLowerCase('de').includes(query);
+    const organizerText = [event.organizer, event.location, event.source, event.url].filter(Boolean).join(' ');
+    const matchesOrganizer = !organizerQuery || normalizeSearchText(organizerText).includes(organizerQuery);
     const matchesRegion = !region || event.region === region;
     const matchesCategory = !category || event.category === category;
     const eventEnd = event.end || event.start;
     const matchesDate = !period || (event.start <= period.end && eventEnd >= period.start);
-    return matchesQuery && matchesRegion && matchesCategory && matchesDate;
+    return matchesQuery && matchesOrganizer && matchesRegion && matchesCategory && matchesDate;
   });
 }
 
@@ -247,8 +263,8 @@ async function loadEvents() {
   }
 }
 
-[elements.search, elements.region, elements.category, elements.date, elements.month, elements.quarterYear, elements.quarter].forEach((element) => {
-  element.addEventListener(element === elements.search ? 'input' : 'change', render);
+[elements.search, elements.organizer, elements.region, elements.category, elements.date, elements.month, elements.quarterYear, elements.quarter].forEach((element) => {
+  element.addEventListener(element === elements.search || element === elements.organizer ? 'input' : 'change', render);
 });
 
 elements.dateMode.addEventListener('change', () => {
