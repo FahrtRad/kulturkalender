@@ -343,6 +343,50 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(events[0]["category"], "Konzert")
         self.assertEqual(events[0]["image"], "https://example.com/roxy.jpg")
 
+    def test_roxy_program_parser(self):
+        html = """
+        <div class="kalausgabe">
+          <div class="datum" data-event-date="20.01.2027"></div>
+          <div class="veranstaltung">
+            <div class="zusatz">20:00 H | Cafébar<br>VVK 31,80</div>
+            <div class="text">
+              <a href="programm.php?m=1&amp;j=2027&amp;vid=5764">
+                <div class="reihe">Konzert</div>
+                <div class="titel">Bananafishbones <span class="supportband">— AUSVERKAUFT</span></div>
+                <div class="beschreibung"><em>BFB Jubelee 2027</em></div>
+              </a>
+            </div>
+          </div>
+          <div class="veranstaltung">
+            <div class="zusatz">21:00 H | Werkhalle</div>
+            <div class="text">
+              <a href="programm.php?m=1&amp;j=2027&amp;vid=5765">
+                <div class="reihe">Konzert</div>
+                <div class="titel">Zweite Show</div>
+              </a>
+            </div>
+          </div>
+        </div>
+        """
+        roxy = fe.Source("roxy", "Ulm/Neu-Ulm", "https://www.roxy.ulm.de/programm/programm.php", "roxy")
+        events = fe.parse_roxy(html, roxy)
+        self.assertEqual(len(events), 2)
+        event = events[0]
+        self.assertEqual(event["title"], "Bananafishbones")
+        self.assertEqual(event["start"], "2027-01-20")
+        self.assertEqual(event["time"], "20:00")
+        self.assertEqual(event["category"], "Konzert")
+        self.assertEqual(event["description"], "BFB Jubelee 2027")
+        self.assertEqual(event["url"], "https://www.roxy.ulm.de/programm/programm.php?vid=5764")
+        self.assertEqual(events[1]["title"], "Zweite Show")
+        self.assertEqual(events[1]["time"], "21:00")
+
+    def test_roxy_months_cover_rolling_year(self):
+        months = fe.roxy_months(date(2026, 12, 29))
+        self.assertEqual(len(months), 14)
+        self.assertEqual(months[0], date(2026, 11, 1))
+        self.assertEqual(months[-1], date(2027, 12, 1))
+
     def test_kino_de_api_parser(self):
         payload = json.dumps({
             "address": {"street_address": "Königstraße 3", "postal_code": "87435", "city": {"name": "Kempten"}},
@@ -472,6 +516,19 @@ class MergeTests(unittest.TestCase):
         event = test_event(source_name="ulm", start="2026-12-01", end="2027-01-31")
         events = fe.merge_events([event], [], ["ulm"], date(2026, 12, 29))
         self.assertEqual(len(events), 1)
+
+    def test_merge_preserves_roxy_poster(self):
+        old = test_event(source_name="roxy", title="Bananafishbones", start="2027-01-20")
+        old["url"] = "https://www.roxy.ulm.de/programm/programm.php?vid=5764"
+        old["image"] = "https://www.roxy.ulm.de/prog-img/2027/01/bananafishbones.png"
+        old["description"] = "BFB Jubelee 2027"
+        new = test_event(source_name="roxy", title="Bananafishbones", start="2027-01-20")
+        new["url"] = old["url"]
+        new["time"] = "20:00"
+        events = fe.merge_events([old], [new], [], date(2026, 12, 29))
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["image"], old["image"])
+        self.assertEqual(events[0]["description"], old["description"])
 
     def test_merge_drops_far_future_events(self):
         event = test_event(start="2202-02-07")

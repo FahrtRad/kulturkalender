@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T13:48:30.426957Z",
+  "generated_at": "2026-12-29T14:03:33.740700Z",
   "events": [
     {
       "id": "983faf178beadb34c5a1",
@@ -1896,6 +1896,20 @@
       "image": "https://leoevent.ulm.de/leoevent/FileBufferServlet?fileno=-1827339242&width=120&height=-1"
     },
     {
+      "id": "afff7ddfea28dbe29278",
+      "title": "VAN HOLZEN",
+      "start": "2026-12-29",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5519",
+      "description": "Jahresabschlusskonzert 2026",
+      "image": "https://www.roxy.ulm.de/prog-img/2026/12/vanholzenjak.png"
+    },
+    {
       "id": "4ba4c04682077a371e7b",
       "title": "Avengers 5: Doomsday",
       "start": "2026-12-29",
@@ -2130,20 +2144,6 @@
       "url": "https://www.allgaeu.de/veranstaltungen/pianotainment",
       "description": "Das Jubiläumskonzert",
       "image": "https://www.allgaeu.de/images/7TytG4PejYk/rs:fill:304:/g:ce/dpr:1.5/aHR0cHM6Ly9pbXhwbGF0Zm9ybS1jdXN0LWFsZy5zMy5kZS13ZXN0LTEucHNtYW5hZ2VkLmNvbS9tZWRpYS9qdWJpbGFldW1za29uemVydC0yLmpwZw"
-    },
-    {
-      "id": "76a50a18e11607e95d4c",
-      "title": "VAN HOLZEN",
-      "start": "2026-12-29",
-      "end": null,
-      "time": null,
-      "location": "ROXY Ulm",
-      "category": "Konzert",
-      "region": "Ulm/Neu-Ulm",
-      "source": "roxy",
-      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5519",
-      "description": "Jahresabschlusskonzert 2026",
-      "image": "https://www.roxy.ulm.de/prog-img/2026/12/vanholzenjak.png"
     },
     {
       "id": "24cc420251d96804f92c",
@@ -4092,6 +4092,20 @@
       "description": null
     },
     {
+      "id": "eafe15a047925d433ac0",
+      "title": "ROXY Silvester Show",
+      "start": "2026-12-31",
+      "end": null,
+      "time": "17:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5721",
+      "description": "Erste Show mit Ariane Müller und Gästen",
+      "image": "https://www.roxy.ulm.de/prog-img/2026/12/31_Silvester.png"
+    },
+    {
       "id": "e8d679abcb76fefebd9b",
       "title": "Silvesterkonzert der Berliner Philharmoniker live im Kino",
       "start": "2026-12-31",
@@ -4350,6 +4364,20 @@
       "description": null
     },
     {
+      "id": "407ea1913411555851fc",
+      "title": "ROXY Silvester Show",
+      "start": "2026-12-31",
+      "end": null,
+      "time": "21:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5722",
+      "description": "Zweite Show",
+      "image": "https://www.roxy.ulm.de/prog-img/2026/12/31_Silvester.png"
+    },
+    {
       "id": "8fb007c6e38590e6caa5",
       "title": "Silvesterparty 2026",
       "start": "2026-12-31",
@@ -4427,34 +4455,6 @@
       "source": "lindau_kultur",
       "url": "https://kultur.lindau.de/events/chiemgauer-volkstheater/1798745400",
       "description": "Zum Jahreswechsel wartet das erfolgreichste deutsche Fernseh- und Tourneetheater mit einer beschwingten Komödie auf...."
-    },
-    {
-      "id": "eab7a57f29d55b832c87",
-      "title": "ROXY Silvester Show",
-      "start": "2026-12-31",
-      "end": null,
-      "time": null,
-      "location": "ROXY Ulm",
-      "category": "Konzert",
-      "region": "Ulm/Neu-Ulm",
-      "source": "roxy",
-      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5721",
-      "description": "Erste Show mit Ariane Müller und Gästen",
-      "image": "https://www.roxy.ulm.de/prog-img/2026/12/31_Silvester.png"
-    },
-    {
-      "id": "7352853a4afd03185992",
-      "title": "ROXY Silvester Show",
-      "start": "2026-12-31",
-      "end": null,
-      "time": null,
-      "location": "ROXY Ulm",
-      "category": "Konzert",
-      "region": "Ulm/Neu-Ulm",
-      "source": "roxy",
-      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5722",
-      "description": "Zweite Show",
-      "image": "https://www.roxy.ulm.de/prog-img/2026/12/31_Silvester.png"
     },
     {
       "id": "a80a30a5f2e42405e173",
@@ -9594,11 +9594,11 @@
       "description": null
     },
     {
-      "id": "d2611c11415e66c0be05",
+      "id": "11de01728957028bce00",
       "title": "ROXY singt!",
       "start": "2027-01-11",
       "end": null,
-      "time": null,
+      "time": "20:00",
       "location": "ROXY Ulm",
       "category": "Theater",
       "region": "Ulm/Neu-Ulm",
@@ -10209,6 +10209,20 @@
       "description": null
     },
     {
+      "id": "c4a4427b8793f52acd87",
+      "title": "Helene Bockhorst",
+      "start": "2027-01-14",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5446",
+      "description": "LEBEFRAU",
+      "image": "https://www.roxy.ulm.de/prog-img/2027/01/14_HeleneBockhorst.png"
+    },
+    {
       "id": "42b34e125836b80b1365",
       "title": "Nicole Johänntgen & Peter Finc",
       "start": "2027-01-14",
@@ -10247,20 +10261,6 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60343-bar-tag-tanz-mo-club-augsburg/",
       "description": null
-    },
-    {
-      "id": "34471e4e8616ae40a7e4",
-      "title": "Helene Bockhorst",
-      "start": "2027-01-14",
-      "end": null,
-      "time": null,
-      "location": "ROXY Ulm",
-      "category": "Theater",
-      "region": "Ulm/Neu-Ulm",
-      "source": "roxy",
-      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5446",
-      "description": "LEBEFRAU",
-      "image": "https://www.roxy.ulm.de/prog-img/2027/01/14_HeleneBockhorst.png"
     },
     {
       "id": "024ff02163442e8deb51",
@@ -10562,6 +10562,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59794-pulse-the-best-of-pink-floyd/",
       "description": null
+    },
+    {
+      "id": "332cf283f554b63bf55a",
+      "title": "Science Slam",
+      "start": "2027-01-15",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5749",
+      "description": "Wissenschaft unterhaltsam!"
     },
     {
       "id": "ac376bdfbb0078859eca",
@@ -11060,6 +11073,19 @@
       "description": null
     },
     {
+      "id": "7ef3fdf8dd947b6293cf",
+      "title": "Poetry Slam",
+      "start": "2027-01-16",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5742",
+      "description": "Große Worte auf der großen Bühne"
+    },
+    {
       "id": "52c59794cb3c345be200",
       "title": "SLAMDAMN + VVENN",
       "start": "2027-01-16",
@@ -11480,6 +11506,19 @@
       "image": "https://cdn.adticket.de/core/img/event/detailEvent_2497550.jpg"
     },
     {
+      "id": "20b226cb2bfb37d1ea7b",
+      "title": "Timm Sigg",
+      "start": "2027-01-17",
+      "end": null,
+      "time": "19:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5668",
+      "description": "Die formelhafte Welt des Mathé-Profs"
+    },
+    {
       "id": "2679bf8ec09c5fcd6388",
       "title": "Best of Musicals",
       "start": "2027-01-17",
@@ -11871,6 +11910,19 @@
       "description": null
     },
     {
+      "id": "447ec5eee4ee34f17894",
+      "title": "Bananafishbones",
+      "start": "2027-01-20",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5764",
+      "description": "BFB Jubelee 2027"
+    },
+    {
       "id": "79922f300f3cb0e8063c",
       "title": "Toxic Frogs",
       "start": "2027-01-20",
@@ -12145,6 +12197,19 @@
       "source": "backstage",
       "url": "https://www.muenchen.de/veranstaltungen/veranstaltungsorte/backstage",
       "description": null
+    },
+    {
+      "id": "f04e677b3116ca03606d",
+      "title": "Comedy Flex",
+      "start": "2027-01-21",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5715",
+      "description": "Die Stand Up Comedy Show"
     },
     {
       "id": "762269a63fbd1e4ca7db",
@@ -12432,6 +12497,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60006-dracula-infected/",
       "description": null
+    },
+    {
+      "id": "42ff834ae2251fc282f6",
+      "title": "Helmfried von Lüttichau",
+      "start": "2027-01-22",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5585",
+      "description": "Weil’s raus muss - Das zweite Programm"
     },
     {
       "id": "ef91c041e4db5695c661",
@@ -12838,6 +12916,19 @@
       "description": null
     },
     {
+      "id": "24593254444948a052aa",
+      "title": "HEAVEN IN HELL",
+      "start": "2027-01-23",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5760",
+      "description": "80's Rock Live - 15th Anniversary Tour 2026"
+    },
+    {
       "id": "149592fb7cd9659014b9",
       "title": "Sonja Pikart",
       "start": "2027-01-23",
@@ -13097,6 +13188,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59676-heiner-meyer-transmission/",
       "description": null
+    },
+    {
+      "id": "821e51a921b6c5094e61",
+      "title": "Eule findet den Beat",
+      "start": "2027-01-24",
+      "end": null,
+      "time": "14:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5666",
+      "description": "mit Gefühl"
     },
     {
       "id": "ad1aafb4e295488c9524",
@@ -13396,6 +13500,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59801-mike-masse/",
       "description": null
+    },
+    {
+      "id": "f2f2aae46a983422bf0b",
+      "title": "Open Stage",
+      "start": "2027-01-25",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5747",
+      "description": "Die Überraschungsshow"
     },
     {
       "id": "6163a84eb49db8ab673e",
@@ -14427,6 +14544,19 @@
       "description": null
     },
     {
+      "id": "6d58162eec734df38241",
+      "title": "TBS",
+      "start": "2027-01-29",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5527",
+      "description": "DIE LUSTIGE SPASSTOUR 2027"
+    },
+    {
       "id": "f537dfbf1da46ce5a4f4",
       "title": "FC Augsburg - Eintracht Frankfurt",
       "start": "2027-01-29",
@@ -14817,6 +14947,19 @@
       "description": null
     },
     {
+      "id": "6cf9f04374453e1fbf84",
+      "title": "Physik-Event",
+      "start": "2027-01-30",
+      "end": null,
+      "time": "19:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5586",
+      "description": "Die einzige Physikshow in 4D"
+    },
+    {
       "id": "7f74d9c56db3fd67ac6c",
       "title": "Rhapsody Of Fire + Serious Black + Silver Dust + Aeon Gods + Melodius Deite",
       "start": "2027-01-30",
@@ -15117,6 +15260,19 @@
       "description": null
     },
     {
+      "id": "551801adc15fdf029641",
+      "title": "Physik-Event",
+      "start": "2027-01-31",
+      "end": null,
+      "time": "14:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5587",
+      "description": "Die einzige Physikshow in 4D"
+    },
+    {
       "id": "09a4112b2f2b3feebbd0",
       "title": "Der Glitzerschuppenfisch",
       "start": "2027-01-31",
@@ -15362,6 +15518,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59726-die-kleine-hexe/",
       "description": null
+    },
+    {
+      "id": "d32b32b9c98ca14c6499",
+      "title": "ROXY singt!",
+      "start": "2027-02-01",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5735",
+      "description": "Aus voller Kehle für die Seele"
     },
     {
       "id": "0c8f05f3481d3f3e518b",
@@ -15623,6 +15792,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59356-bob-s-kneipenquiz/",
       "description": null
+    },
+    {
+      "id": "47c8c7bdc302753b8b3b",
+      "title": "NORÐIR",
+      "start": "2027-02-03",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5790",
+      "description": "Infinity: Live Electro Rock mit Visuals"
     },
     {
       "id": "faf0b7ccd31d9a46622a",
@@ -15913,6 +16095,19 @@
       "image": "https://cdn.adticket.de/core/img/event/detailEvent_2487646.jpg"
     },
     {
+      "id": "5a1e8126d37a3cf374b2",
+      "title": "triosence",
+      "start": "2027-02-05",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5703",
+      "description": "Stories Of Life"
+    },
+    {
       "id": "b1d8c86346de54a819db",
       "title": "Upstairs Comedy Night",
       "start": "2027-02-05",
@@ -16135,6 +16330,32 @@
       "image": "https://cdn.adticket.de/core/img/event/detailEvent_2637993.jpg"
     },
     {
+      "id": "e6b613c73fb153459cb7",
+      "title": "Jonas Greiner",
+      "start": "2027-02-06",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5716",
+      "description": "Auf Augenhöhe"
+    },
+    {
+      "id": "372244ddd4621538dd05",
+      "title": "Poetry Slam",
+      "start": "2027-02-06",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5743",
+      "description": "Große Worte auf der großen Bühne"
+    },
+    {
       "id": "af62df39a1b8b2df64d2",
       "title": "METRO Flohmarkt",
       "start": "2027-02-07",
@@ -16265,6 +16486,19 @@
       "description": null
     },
     {
+      "id": "c8cb5c3ecbd12c99925f",
+      "title": "Rosenmontagsball der AIDS-Hilfe",
+      "start": "2027-02-08",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Sonstiges",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5751",
+      "description": "Krawall am Kiez!"
+    },
+    {
       "id": "bb8b5a5dc199f76a97cb",
       "title": "BERTA EPPLE",
       "start": "2027-02-08",
@@ -16341,6 +16575,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59355-bob-s-kneipen-quiz-in-haunstetten/",
       "description": null
+    },
+    {
+      "id": "7cf8cd1a55f68e09abb7",
+      "title": "Ringlstetter & Band",
+      "start": "2027-02-09",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5707",
+      "description": "Bellavista Tour 2027"
     },
     {
       "id": "0acc246ecd0ca00fae9b",
@@ -16421,6 +16668,19 @@
       "description": null
     },
     {
+      "id": "9c7f8bb8ee0e767350ec",
+      "title": "Tanzworkshop",
+      "start": "2027-02-10",
+      "end": null,
+      "time": "18:00",
+      "location": "ROXY Ulm",
+      "category": "Sonstiges",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5771",
+      "description": "mit Nina Plantefève-Castryck"
+    },
+    {
       "id": "a203361f66b3aa9d5fb2",
       "title": "Bob´s Kneipenquiz",
       "start": "2027-02-10",
@@ -16432,6 +16692,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59356-bob-s-kneipenquiz/",
       "description": null
+    },
+    {
+      "id": "c27d3df0c8f380e88d1c",
+      "title": "Ringlstetter & Band",
+      "start": "2027-02-10",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5436",
+      "description": "Bellavista Tour 2027"
     },
     {
       "id": "48d7197cd7f6388e4ca0",
@@ -16627,6 +16900,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60320-die-bremer-stadtmusikanten/",
       "description": null
+    },
+    {
+      "id": "861e27f79a61e71c2842",
+      "title": "Open Rehearsal",
+      "start": "2027-02-12",
+      "end": null,
+      "time": "18:00",
+      "location": "ROXY Ulm",
+      "category": "Sonstiges",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5772",
+      "description": "mit Nina Plantefève-Castryck"
     },
     {
       "id": "14425d1b95ed299e178e",
@@ -16838,6 +17124,19 @@
       "image": "https://cdn.adticket.de/core/img/event/detailEvent_2622932.jpg"
     },
     {
+      "id": "af46d9244d00fcbff201",
+      "title": "The Magic Mumble Jumble",
+      "start": "2027-02-13",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5557",
+      "description": "Come Together Tour 2027"
+    },
+    {
       "id": "52ab910a99012dfa0c8e",
       "title": "Skampida",
       "start": "2027-02-13",
@@ -16940,6 +17239,19 @@
       "region": "Augsburg",
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59732-kinderfuehrung-geh-doch-dahin-wo-der-pfeffer-waechst/",
+      "description": null
+    },
+    {
+      "id": "cdf4e198476d25caa1a0",
+      "title": "Chinesisches Neujahrsfest",
+      "start": "2027-02-14",
+      "end": null,
+      "time": "14:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5809",
       "description": null
     },
     {
@@ -17178,6 +17490,19 @@
       "description": null
     },
     {
+      "id": "f297e6391ef596b28628",
+      "title": "Rosalie Cunningham",
+      "start": "2027-02-17",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5741",
+      "description": "Breaking The Fourth Tour"
+    },
+    {
       "id": "ed6b28dfeb5bae9dd380",
       "title": "Latino Party - Mo Club Augsburg",
       "start": "2027-02-17",
@@ -17254,6 +17579,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60284-openlab/",
       "description": null
+    },
+    {
+      "id": "524a712314a0b17f9128",
+      "title": "KYTES",
+      "start": "2027-02-18",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5451",
+      "description": "Indie Rave Tour 2027"
     },
     {
       "id": "b9246f09b3fdcff35fb4",
@@ -17358,6 +17696,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60324-kabarett-2027/",
       "description": null
+    },
+    {
+      "id": "d06a336b6c91860ee200",
+      "title": "Nikita Miller",
+      "start": "2027-02-19",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5584",
+      "description": "Natural Born Miller"
     },
     {
       "id": "c36a32c831caff1cf011",
@@ -17556,6 +17907,19 @@
       "description": null
     },
     {
+      "id": "73029e8990dfed25fcc0",
+      "title": "The Rasmus",
+      "start": "2027-02-20",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5655",
+      "description": "Weirdo Tour"
+    },
+    {
       "id": "37f13c4917bafd3c322f",
       "title": "METRO Flohmarkt",
       "start": "2027-02-21",
@@ -17671,6 +18035,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60260-eiswelt-augsburg/",
       "description": null
+    },
+    {
+      "id": "2003c7e5a7d2bf4ed743",
+      "title": "DAS LUMPENPACK",
+      "start": "2027-02-22",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5723",
+      "description": "Bevor der Mut dich verlässt - Tour"
     },
     {
       "id": "4fd27e971850f5fc5dab",
@@ -17881,6 +18258,19 @@
       "description": null
     },
     {
+      "id": "66e5d3187dd5022f7882",
+      "title": "DRUNKEN MASTERS",
+      "start": "2027-02-25",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5680",
+      "description": "Die Demontage geht immer noch weiter"
+    },
+    {
       "id": "94462bb1b61cd295f288",
       "title": "Bar Tag & Tanz - Mo Club Augsburg",
       "start": "2027-02-25",
@@ -17997,6 +18387,32 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60326-kabarett-2027/",
       "description": null
+    },
+    {
+      "id": "30010a6f418f0c68c7a5",
+      "title": "Caveman",
+      "start": "2027-02-26",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5759",
+      "description": "Du sammeln - ich jagen!"
+    },
+    {
+      "id": "374820b99a87532f263a",
+      "title": "Das neue Normal ist queerfeindlich",
+      "start": "2027-02-26",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Sonstiges",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5793",
+      "description": "CSDs in Deutschland 2026 – Zwischen Angriff und Selbstbestimmung"
     },
     {
       "id": "cea29854374c4c40e034",
@@ -18142,6 +18558,19 @@
       "description": null
     },
     {
+      "id": "66aa414128c750d5f140",
+      "title": "Mirja Boes & die HonkeyDonkeys",
+      "start": "2027-02-27",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5659",
+      "description": "carpfe diem!"
+    },
+    {
       "id": "253ce39f047cb6617e05",
       "title": "Spilif",
       "start": "2027-02-27",
@@ -18261,6 +18690,32 @@
       "description": null
     },
     {
+      "id": "d943937f16569297d384",
+      "title": "Ecstatic Shiva Dance",
+      "start": "2027-02-28",
+      "end": null,
+      "time": "14:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5799",
+      "description": "Mit DJ Klaus Fumy"
+    },
+    {
+      "id": "48ae1135c1a9e6afb23a",
+      "title": "Raketen Erna",
+      "start": "2027-02-28",
+      "end": null,
+      "time": "14:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5779",
+      "description": null
+    },
+    {
       "id": "c2f4359aea6c84e5a194",
       "title": "Die Bremer Stadtmusikanten",
       "start": "2027-02-28",
@@ -18299,6 +18754,19 @@
       "url": "https://www.adticket.de/Evil-Invaders-Heathen-Exhorder-Warfield-Triple-Thrash-Alliance/Lindau-Club-Vaudeville/28-02-2027_18-30.html",
       "description": "Evil Invaders + Heathen + Exhorder + Warfield",
       "image": "https://cdn.adticket.de/core/img/event/detailEvent_2608884.jpg"
+    },
+    {
+      "id": "4ece89b546574fbb9c13",
+      "title": "Christian Schulte-Loh",
+      "start": "2027-02-28",
+      "end": null,
+      "time": "19:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5358",
+      "description": "Import Export"
     },
     {
       "id": "74ea0ad865ee7c8939b3",
@@ -18536,6 +19004,19 @@
       "description": null
     },
     {
+      "id": "ec44afce118f4dd917f5",
+      "title": "Friedemann Weise",
+      "start": "2027-03-05",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5807",
+      "description": "»Satire suchen ein Zuhause«"
+    },
+    {
       "id": "7fe5fd653ecbe327c620",
       "title": "Upstairs Comedy Night - Die Mixed Show",
       "start": "2027-03-05",
@@ -18640,6 +19121,45 @@
       "description": null
     },
     {
+      "id": "33d03d86577a8c3c689a",
+      "title": "Hendrik Brehmer",
+      "start": "2027-03-06",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5503",
+      "description": "bisschen reingesteigert"
+    },
+    {
+      "id": "dc199156f7ba746149b4",
+      "title": "Poetry Slam",
+      "start": "2027-03-06",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5744",
+      "description": "Große Worte auf der großen Bühne"
+    },
+    {
+      "id": "a14832f10cc0a0257f10",
+      "title": "Schüttel dein Speck",
+      "start": "2027-03-06",
+      "end": null,
+      "time": "22:30",
+      "location": "ROXY Ulm",
+      "category": "Sonstiges",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5776",
+      "description": "Mit Deejot Roterfreibeuter und Select.A.Tom"
+    },
+    {
       "id": "3633bb44e6df5c76aa7e",
       "title": "90´s - 2010er - Mo Club Augsburg",
       "start": "2027-03-06",
@@ -18729,6 +19249,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60260-eiswelt-augsburg/",
       "description": null
+    },
+    {
+      "id": "7bbf017f200b07a1acc4",
+      "title": "ROXY singt!",
+      "start": "2027-03-08",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5736",
+      "description": "Aus voller Kehle für die Seele"
     },
     {
       "id": "c9beb353b5e5c9d90b59",
@@ -18822,6 +19355,19 @@
       "description": null
     },
     {
+      "id": "77439dfa140f74436f96",
+      "title": "Florian Paul & die Kapelle der letzten Hoffnung",
+      "start": "2027-03-10",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5781",
+      "description": "KEIN ZURÜCK Tour - Teil 2"
+    },
+    {
       "id": "fca83e1768cfb95e53c1",
       "title": "EISWELT Augsburg",
       "start": "2027-03-11",
@@ -18871,6 +19417,19 @@
       "region": "Augsburg",
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60284-openlab/",
+      "description": null
+    },
+    {
+      "id": "bbc5969e4d9a3fe4692b",
+      "title": "DOTA & das Klitzekleine Orchester",
+      "start": "2027-03-11",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5708",
       "description": null
     },
     {
@@ -18924,6 +19483,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60245-georg-bernhard-zeichnen-ist-fuer-mich-wie-atmen/",
       "description": null
+    },
+    {
+      "id": "652b3f9037bd087a9bda",
+      "title": "Endless Wellness",
+      "start": "2027-03-12",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5717",
+      "description": "Eine Tour kommt selten allein: nochmal Deutschland-Tour"
     },
     {
       "id": "6f576f845d74c081905c",
@@ -19017,6 +19589,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/57114-roemerlager-im-zeughaus/",
       "description": null
+    },
+    {
+      "id": "0fa3ff0339774722983b",
+      "title": "Comedy City Battle",
+      "start": "2027-03-13",
+      "end": null,
+      "time": "19:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5808",
+      "description": "Ulm vs. Hamburg"
     },
     {
       "id": "6f001f0fcf17c0687665",
@@ -19124,6 +19709,32 @@
       "description": null
     },
     {
+      "id": "72a9c995e77101dbbe5f",
+      "title": "FLOW LIKE WATER",
+      "start": "2027-03-14",
+      "end": null,
+      "time": "13:30",
+      "location": "ROXY Ulm",
+      "category": "Sonstiges",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5795",
+      "description": "Tanzworkshop mit Steph Katzenmaier"
+    },
+    {
+      "id": "35b5bcd7e26472a08473",
+      "title": "Dizzy Disco",
+      "start": "2027-03-14",
+      "end": null,
+      "time": "14:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5725",
+      "description": "AQUATASTISCH 2027"
+    },
+    {
       "id": "a75cf7a6c9bb080097fb",
       "title": "EISWELT Augsburg",
       "start": "2027-03-15",
@@ -19135,6 +19746,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60260-eiswelt-augsburg/",
       "description": null
+    },
+    {
+      "id": "ed6c5398f0b1bbe838fe",
+      "title": "VOODOO JÜRGENS",
+      "start": "2027-03-15",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5780",
+      "description": "& die Ansa Panier live 2027"
     },
     {
       "id": "841c4cb7516563ba1537",
@@ -19187,6 +19811,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59355-bob-s-kneipen-quiz-in-haunstetten/",
       "description": null
+    },
+    {
+      "id": "47c90ff85d6daa7afdae",
+      "title": "Waving The Guns",
+      "start": "2027-03-16",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5675",
+      "description": "Bockig durch die Polykrise - Tour 2027"
     },
     {
       "id": "65593b5a1ba5c1422e79",
@@ -19280,6 +19917,19 @@
       "description": null
     },
     {
+      "id": "467319f00fb1fdb367dd",
+      "title": "Die Schlagzeugmafia",
+      "start": "2027-03-18",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5565",
+      "description": "Backstreet Noise"
+    },
+    {
       "id": "bbd4e8f3e4a5a30acd4c",
       "title": "Bar Tag & Tanz - Mo Club Augsburg",
       "start": "2027-03-18",
@@ -19371,6 +20021,32 @@
       "url": "https://www.adticket.de/Fools-Garden-GO-AND-ASK-PEGGY-FOR-THE-PRINCIPAL-THING-LIVE-30th-ANNIVERSARY-TOUR-2027/Lindau-Club-Vaudeville/19-03-2027_20-00.html",
       "description": "Fools Garden",
       "image": "https://cdn.adticket.de/core/img/event/detailEvent_2566248.jpg"
+    },
+    {
+      "id": "f3a5bb310f7c0808d02b",
+      "title": "Luksan Wunder",
+      "start": "2027-03-19",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5676",
+      "description": "Dr. Edeljoghurts Multimediapanoptikum 2"
+    },
+    {
+      "id": "6ebd1c5504c0961cd804",
+      "title": "Simon Stäblein",
+      "start": "2027-03-19",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5463",
+      "description": "Absolute Frechheit"
     },
     {
       "id": "17e2066a6917e5acc60d",
@@ -19503,6 +20179,19 @@
       "description": null
     },
     {
+      "id": "16d8a949ee0a0f1b24bc",
+      "title": "Musikmarathon",
+      "start": "2027-03-20",
+      "end": null,
+      "time": "19:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5789",
+      "description": "21 Jahre hingehen. rocken. helfen."
+    },
+    {
       "id": "9006148fce8bcd9972b0",
       "title": "West Coast Swing Party",
       "start": "2027-03-20",
@@ -19592,6 +20281,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60260-eiswelt-augsburg/",
       "description": null
+    },
+    {
+      "id": "706d42ab9877207c6b90",
+      "title": "Open Stage",
+      "start": "2027-03-22",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5748",
+      "description": "Die Überraschungsshow"
     },
     {
       "id": "41a27e0a830d88391a9e",
@@ -19710,6 +20412,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59356-bob-s-kneipenquiz/",
       "description": null
+    },
+    {
+      "id": "946d616d349dea87a8a2",
+      "title": "Gauthier Dance JUNIORS//Theaterhaus Stuttgart",
+      "start": "2027-03-24",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5796",
+      "description": "Radical Classical & Barker"
     },
     {
       "id": "884910f298c7fb7207b3",
@@ -20064,6 +20779,19 @@
       "description": null
     },
     {
+      "id": "30b05ac8c0369ae58808",
+      "title": "Jamaram",
+      "start": "2027-04-01",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5792",
+      "description": "Welcome To Arunga Tour"
+    },
+    {
       "id": "52e70247adc3e00c8a27",
       "title": "Flohmarkt bei der Rockfabrik",
       "start": "2027-04-02",
@@ -20088,6 +20816,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60260-eiswelt-augsburg/",
       "description": null
+    },
+    {
+      "id": "ad071af1e84de2cab976",
+      "title": "HYPE",
+      "start": "2027-04-02",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5733",
+      "description": "Bevor der Rest hinschaut"
     },
     {
       "id": "723ecaa912c858317113",
@@ -20143,6 +20884,19 @@
       "description": null
     },
     {
+      "id": "e2b5ff58d15064e86c75",
+      "title": "Edelfummelflohmarkt",
+      "start": "2027-04-03",
+      "end": null,
+      "time": "10:00",
+      "location": "ROXY Ulm",
+      "category": "Festival",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5753",
+      "description": "Dress for less! 10:00—14:00 H"
+    },
+    {
       "id": "7bdce74853b96ffec64d",
       "title": "Stadtführung mit Schauspielerin: Drei Frauen, zwei Familien, eine Aufstiegsgeschichte!",
       "start": "2027-04-03",
@@ -20180,6 +20934,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60395-zwielichtige-gestalten/",
       "description": null
+    },
+    {
+      "id": "719fbcc05ef8cfe68ef0",
+      "title": "Poetry Slam",
+      "start": "2027-04-03",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5745",
+      "description": "Große Worte auf der großen Bühne"
     },
     {
       "id": "1add2bf709f4c515d490",
@@ -20246,6 +21013,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60260-eiswelt-augsburg/",
       "description": null
+    },
+    {
+      "id": "b8ebd4518eb24a54e33b",
+      "title": "ROXY singt!",
+      "start": "2027-04-05",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5737",
+      "description": "Aus voller Kehle für die Seele"
     },
     {
       "id": "afd156e5a12ff31ecee4",
@@ -20353,6 +21133,19 @@
       "description": null
     },
     {
+      "id": "dcb72fcaa7ee0fa0f5e1",
+      "title": "Fabian Köster",
+      "start": "2027-04-08",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5704",
+      "description": "10 Jahre — Reporter (fast) ohne Grenzen"
+    },
+    {
       "id": "be007a2a7084f55352dc",
       "title": "Jochen Prang - Immer is was!",
       "start": "2027-04-08",
@@ -20458,6 +21251,19 @@
       "description": null
     },
     {
+      "id": "460e6d08b91ae13c2c68",
+      "title": "Comedy Flex",
+      "start": "2027-04-10",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5724",
+      "description": "Die Stand Up Comedy Show"
+    },
+    {
       "id": "a8ccd1f6fda6a9b61c58",
       "title": "Comedyflash",
       "start": "2027-04-10",
@@ -20538,6 +21344,19 @@
       "description": null
     },
     {
+      "id": "70e6feb6a4d29f2517ec",
+      "title": "Matthias Egersdörfer",
+      "start": "2027-04-11",
+      "end": null,
+      "time": "19:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5718",
+      "description": "langsam"
+    },
+    {
       "id": "0f2b09518dedea32ebdc",
       "title": "Bob's Kneipen-Quiz in Haunstetten",
       "start": "2027-04-13",
@@ -20549,6 +21368,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59355-bob-s-kneipen-quiz-in-haunstetten/",
       "description": null
+    },
+    {
+      "id": "715cb6566f8c2e3fb20b",
+      "title": "LIEDFETT",
+      "start": "2027-04-13",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5785",
+      "description": "20 JAHRE LIEDFETT TOUR 2027"
     },
     {
       "id": "78fa2c0c69f695b6a1b6",
@@ -20575,6 +21407,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59356-bob-s-kneipenquiz/",
       "description": null
+    },
+    {
+      "id": "d0fe490d46e87a348777",
+      "title": "Dominik Eulberg",
+      "start": "2027-04-15",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5577",
+      "description": "Prachtliebe & Wunderfakten - Ulm"
     },
     {
       "id": "5f45c486f3f508873cf2",
@@ -20615,6 +21460,19 @@
       "url": "https://www.adticket.de/Abdelkarim-Plan-Z-jetzt-will-er-s-wissen/Lindau-Bodensee-Club-Vaudeville/16-04-2027_20-00.html",
       "description": "Comedy",
       "image": "https://cdn.adticket.de/core/img/event/detailEvent_2652332.jpg"
+    },
+    {
+      "id": "5c9a6551ff7b1835ca82",
+      "title": "Florian Künstler",
+      "start": "2027-04-16",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5431",
+      "description": "Alles nur geliehen - Tour"
     },
     {
       "id": "9afd583b722e9f4a2933",
@@ -20667,6 +21525,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59743-ueberblicksfuehrung-von-handel-geld-und-macht/",
       "description": null
+    },
+    {
+      "id": "da76067503b8ee20e2d5",
+      "title": "ASP",
+      "start": "2027-04-17",
+      "end": null,
+      "time": "19:30",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5730",
+      "description": "WUNSCHGEGNER TOUR 2027"
     },
     {
       "id": "7986860384864ccd1db8",
@@ -20746,6 +21617,45 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/59356-bob-s-kneipenquiz/",
       "description": null
+    },
+    {
+      "id": "bc65caaf20c61e4dc3de",
+      "title": "JOSH.",
+      "start": "2027-04-21",
+      "end": null,
+      "time": "19:30",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5611",
+      "description": "Vertikal-Tour 2027"
+    },
+    {
+      "id": "6a66e8a5285e515090ea",
+      "title": "Magdalena Ganter",
+      "start": "2027-04-22",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5800",
+      "description": "MARLENE"
+    },
+    {
+      "id": "cf9d8ef33637e58ffebd",
+      "title": "Robert Alan",
+      "start": "2027-04-22",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5449",
+      "description": "Neues Programm"
     },
     {
       "id": "fac5036f281e76da364d",
@@ -20853,6 +21763,19 @@
       "image": "https://cdn.adticket.de/core/img/event/detailEvent_2638161.jpg"
     },
     {
+      "id": "5115576ce2915634f8a5",
+      "title": "Thorsteinn Einarsson",
+      "start": "2027-04-24",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5521",
+      "description": "Live in Germany 2027"
+    },
+    {
       "id": "38c9b6c05caee291e819",
       "title": "Kemptener Jazzfrühling",
       "start": "2027-04-24",
@@ -20893,6 +21816,32 @@
       "description": null
     },
     {
+      "id": "97967af9c3a753f636c8",
+      "title": "ROXY singt!",
+      "start": "2027-04-26",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5738",
+      "description": "Aus voller Kehle für die Seele"
+    },
+    {
+      "id": "02a2b938a55901bfe122",
+      "title": "Wanda",
+      "start": "2027-04-27",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5714",
+      "description": "“Was mich umbringt macht mich schwächer” Tour 2027"
+    },
+    {
       "id": "79845be76f3f59cb6430",
       "title": "Flohmarkt bei der Rockfabrik",
       "start": "2027-04-28",
@@ -20903,6 +21852,19 @@
       "region": "Augsburg",
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60033-flohmarkt-bei-der-rockfabrik/",
+      "description": null
+    },
+    {
+      "id": "ecf078c46611d1a802a6",
+      "title": "Bürgerimpulse: Podiumsgespräch mit Winfried Kretschmann",
+      "start": "2027-04-28",
+      "end": null,
+      "time": "19:00",
+      "location": "ROXY Ulm",
+      "category": "Sonstiges",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5720",
       "description": null
     },
     {
@@ -21062,6 +22024,19 @@
       "description": null
     },
     {
+      "id": "7d993b01da3666bd6f8f",
+      "title": "Akkordeonale",
+      "start": "2027-05-03",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5706",
+      "description": "Internationales Akkordeon Festival"
+    },
+    {
       "id": "c3a71a81e42419de909f",
       "title": "Flohmarkt bei der Rockfabrik",
       "start": "2027-05-05",
@@ -21124,6 +22099,19 @@
       "region": "Augsburg",
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60149-luan-comedy-glaub-halt-net/",
+      "description": null
+    },
+    {
+      "id": "11872dea75cc5d25353e",
+      "title": "Stefanie Heinzmann & MIKIS Takeover! Ensemble",
+      "start": "2027-05-07",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5731",
       "description": null
     },
     {
@@ -21257,6 +22245,19 @@
       "description": null
     },
     {
+      "id": "30acaf9d469f71f83ddc",
+      "title": "WILHELMINE",
+      "start": "2027-05-12",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5750",
+      "description": "MAGISCH AKUSTIK - TOUR 2027"
+    },
+    {
       "id": "226425dc01de1aca7c0c",
       "title": "Donner-Stage Live in der Kellerbar",
       "start": "2027-05-13",
@@ -21346,6 +22347,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60277-ueberblicksfuehrung-von-handel-geld-und-macht/",
       "description": null
+    },
+    {
+      "id": "12599a43bab8ff791777",
+      "title": "Poetry Slam",
+      "start": "2027-05-15",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5746",
+      "description": "Große Worte auf der großen Bühne"
     },
     {
       "id": "42c71875a88f670ddc53",
@@ -21439,6 +22453,19 @@
       "description": null
     },
     {
+      "id": "19aa4746493967f9dccc",
+      "title": "björn von morgenstern",
+      "start": "2027-05-21",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5770",
+      "description": "KREISVERKEHRFEST"
+    },
+    {
       "id": "7d231dd628291d04e014",
       "title": "Flohmarkt bei der Rockfabrik",
       "start": "2027-05-22",
@@ -21476,6 +22503,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60425-comedyflash/",
       "description": null
+    },
+    {
+      "id": "26835f672d47cbc2b382",
+      "title": "björn von morgenstern",
+      "start": "2027-05-22",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5691",
+      "description": "KREISVERKEHRFEST"
     },
     {
       "id": "6f90f431c621ee23c3b2",
@@ -21697,6 +22737,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60033-flohmarkt-bei-der-rockfabrik/",
       "description": null
+    },
+    {
+      "id": "89cfc666b7ee69fbac6f",
+      "title": "Science Slam",
+      "start": "2027-06-05",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5755",
+      "description": "Wissenschaft unterhaltsam!"
     },
     {
       "id": "ccbe9f93e2e35642b899",
@@ -22525,6 +23578,19 @@
       "description": null
     },
     {
+      "id": "05bc9cab6a35e7a895fb",
+      "title": "Johann König",
+      "start": "2027-09-04",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5443",
+      "description": "Heute ein König"
+    },
+    {
       "id": "ce726acf074c98f38953",
       "title": "METRO Flohmarkt",
       "start": "2027-09-05",
@@ -22617,6 +23683,19 @@
       "description": null
     },
     {
+      "id": "44338fd9eaaebbc4e16f",
+      "title": "COSSU",
+      "start": "2027-09-16",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5729",
+      "description": "WE ARE THE GERMANS - Stand-Up Comedy"
+    },
+    {
       "id": "b266afb29aea8ce720c6",
       "title": "Flohmarkt bei der Rockfabrik",
       "start": "2027-09-17",
@@ -22668,6 +23747,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/58266-metro-flohmarkt/",
       "description": null
+    },
+    {
+      "id": "018f188b41a840eacbb0",
+      "title": "Moritz Neumeier",
+      "start": "2027-09-21",
+      "end": null,
+      "time": "19:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5701",
+      "description": "PUR"
     },
     {
       "id": "ee2fc01a4bebc18c6aa1",
@@ -22788,6 +23880,19 @@
       "description": null
     },
     {
+      "id": "9e961d3146668552c78f",
+      "title": "Tobias Born",
+      "start": "2027-10-02",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5794",
+      "description": "FREAKS! – Neue Männer braucht das Land"
+    },
+    {
       "id": "f619baf1d65240f135c2",
       "title": "Flohmarkt bei der Rockfabrik",
       "start": "2027-10-06",
@@ -22827,6 +23932,19 @@
       "description": null
     },
     {
+      "id": "9c86f08b15d9a505c499",
+      "title": "DER ALTE KÖNIG IN SEINEM EXIL (Arno Geiger)",
+      "start": "2027-10-09",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5761",
+      "description": "HEYOKA THEATER"
+    },
+    {
       "id": "220bf3b38a710cfc9b2b",
       "title": "METRO Flohmarkt",
       "start": "2027-10-10",
@@ -22838,6 +23956,32 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/58266-metro-flohmarkt/",
       "description": null
+    },
+    {
+      "id": "b2652855c27327483deb",
+      "title": "DER ALTE KÖNIG IN SEINEM EXIL (Arno Geiger)",
+      "start": "2027-10-10",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5762",
+      "description": "HEYOKA THEATER"
+    },
+    {
+      "id": "16c0422daa131c151053",
+      "title": "Fruchtiger Beigeschmack",
+      "start": "2027-10-12",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5775",
+      "description": "Löschzug Tour 2027"
     },
     {
       "id": "26448fe24b0b7cf08616",
@@ -22866,6 +24010,19 @@
       "description": null
     },
     {
+      "id": "cbbff0964e35a923c887",
+      "title": "QUERBEAT",
+      "start": "2027-10-15",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5709",
+      "description": "TUTTI VIBE CLUBTOUR"
+    },
+    {
       "id": "36dcca7917c37548fb28",
       "title": "Flohmarkt bei der Rockfabrik",
       "start": "2027-10-16",
@@ -22877,6 +24034,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60033-flohmarkt-bei-der-rockfabrik/",
       "description": null
+    },
+    {
+      "id": "5206033097636b62e493",
+      "title": "Maxi Gstettenbauer",
+      "start": "2027-10-16",
+      "end": null,
+      "time": "19:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5804",
+      "description": "KOMPLETT ABSURD"
     },
     {
       "id": "575bab4ffe4053b42980",
@@ -22892,6 +24062,19 @@
       "description": null
     },
     {
+      "id": "92513dc0fac4b5b28560",
+      "title": "Fred Costea",
+      "start": "2027-10-19",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5656",
+      "description": "ZWEI"
+    },
+    {
       "id": "e2da8a9cd30926f4e746",
       "title": "Flohmarkt bei der Rockfabrik",
       "start": "2027-10-20",
@@ -22903,6 +24086,45 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60033-flohmarkt-bei-der-rockfabrik/",
       "description": null
+    },
+    {
+      "id": "0caea32a99c5771dc259",
+      "title": "Maybebop",
+      "start": "2027-10-20",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5506",
+      "description": "25 Jahre MAYBEBOP - Vier Typen. Vier Mikrofone. Sonst nichts."
+    },
+    {
+      "id": "d2d21b46972f48246b77",
+      "title": "Maximilian Lorenz",
+      "start": "2027-10-21",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5702",
+      "description": "ES IST KOMPLIZIERT"
+    },
+    {
+      "id": "d2304ce546bc2495d2e7",
+      "title": "Starbugs Comedy",
+      "start": "2027-10-21",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5657",
+      "description": "CRASH BOOM BANG - returns"
     },
     {
       "id": "1f979c4ba619ec70ca76",
@@ -22944,6 +24166,19 @@
       "description": null
     },
     {
+      "id": "7325e1d084b5b615db35",
+      "title": "Heavysaurus",
+      "start": "2027-10-24",
+      "end": null,
+      "time": "14:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5769",
+      "description": "MISSION DINO POWER TOUR 2027"
+    },
+    {
       "id": "acf8667859c441ccf9b1",
       "title": "Flohmarkt bei der Rockfabrik",
       "start": "2027-10-27",
@@ -22968,6 +24203,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60033-flohmarkt-bei-der-rockfabrik/",
       "description": null
+    },
+    {
+      "id": "4a67b7f9c299825dc0ea",
+      "title": "Teresa Reichl",
+      "start": "2027-10-29",
+      "end": null,
+      "time": "19:30",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5765",
+      "description": "Grober Unfug"
     },
     {
       "id": "7a278bc6c25e52ff6f75",
@@ -23009,6 +24257,19 @@
       "description": null
     },
     {
+      "id": "6174c494ecb6f37d162e",
+      "title": "Gregor Meyle",
+      "start": "2027-11-04",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5783",
+      "description": "UNPLUGGED 2027 - Ein Winterabend"
+    },
+    {
       "id": "fc6ec60b21c089dd9164",
       "title": "Flohmarkt bei der Rockfabrik",
       "start": "2027-11-05",
@@ -23022,6 +24283,19 @@
       "description": null
     },
     {
+      "id": "9da0c41d68179b2431d9",
+      "title": "TANKARD",
+      "start": "2027-11-05",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5768",
+      "description": "Pawlow's Dawgs"
+    },
+    {
       "id": "5cf250d17b9fcc63b645",
       "title": "Flohmarkt bei der Rockfabrik",
       "start": "2027-11-06",
@@ -23033,6 +24307,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60033-flohmarkt-bei-der-rockfabrik/",
       "description": null
+    },
+    {
+      "id": "3bcb4d0a5709ded84368",
+      "title": "Subway To Sally",
+      "start": "2027-11-06",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5663",
+      "description": "Nackt III - Das Finale"
     },
     {
       "id": "ccc3852dc06b62a973e7",
@@ -23074,6 +24361,19 @@
       "description": null
     },
     {
+      "id": "9f4d93c0c46876bfd48c",
+      "title": "Jochen Prang",
+      "start": "2027-11-12",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5752",
+      "description": "Immer is was!"
+    },
+    {
       "id": "1d521e067f8097529fde",
       "title": "Flohmarkt bei der Rockfabrik",
       "start": "2027-11-13",
@@ -23085,6 +24385,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60033-flohmarkt-bei-der-rockfabrik/",
       "description": null
+    },
+    {
+      "id": "cad85153c25aa36185a4",
+      "title": "EMIL BULLS",
+      "start": "2027-11-13",
+      "end": null,
+      "time": "19:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5801",
+      "description": "Thirty Years Anniversary Tour 2027"
     },
     {
       "id": "9d559ab13ab9971f8b2a",
@@ -23113,6 +24426,19 @@
       "description": null
     },
     {
+      "id": "e8e759c8f7629daead6b",
+      "title": "Joe Di Nardo",
+      "start": "2027-11-18",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5678",
+      "description": "DON’T TATSCHI SONST KLATSCHI"
+    },
+    {
       "id": "e6b7f77f7e8e1dc69e93",
       "title": "Flohmarkt bei der Rockfabrik",
       "start": "2027-11-19",
@@ -23123,6 +24449,19 @@
       "region": "Augsburg",
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60033-flohmarkt-bei-der-rockfabrik/",
+      "description": null
+    },
+    {
+      "id": "16fd0da70d8d853ad520",
+      "title": "Duo Stiehler/Lucaciu",
+      "start": "2027-11-19",
+      "end": null,
+      "time": "19:30",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5782",
       "description": null
     },
     {
@@ -23232,6 +24571,19 @@
       "description": null
     },
     {
+      "id": "79867c671fff2a611943",
+      "title": "Faun",
+      "start": "2027-11-30",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Konzert",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5784",
+      "description": "Balladenreise 2027"
+    },
+    {
       "id": "573da0fa5612f69899d4",
       "title": "Flohmarkt bei der Rockfabrik",
       "start": "2027-12-01",
@@ -23245,6 +24597,19 @@
       "description": null
     },
     {
+      "id": "89b7f4715412c07bfb10",
+      "title": "Nightwash Live",
+      "start": "2027-12-01",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5763",
+      "description": "Tour 2027"
+    },
+    {
       "id": "9d5b95b79ad22566c7af",
       "title": "Flohmarkt bei der Rockfabrik",
       "start": "2027-12-03",
@@ -23256,6 +24621,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60033-flohmarkt-bei-der-rockfabrik/",
       "description": null
+    },
+    {
+      "id": "d17f9bd697814f449126",
+      "title": "Eure Mütter",
+      "start": "2027-12-03",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5803",
+      "description": "Oberhalb der Gürteltiere"
     },
     {
       "id": "f1d451fa9f8636f55553",
@@ -23308,6 +24686,19 @@
       "source": "augsburg",
       "url": "https://www.augsburg-city.de/events/60033-flohmarkt-bei-der-rockfabrik/",
       "description": null
+    },
+    {
+      "id": "5fa1c50605ac9d8faa38",
+      "title": "Maxi Schafroth",
+      "start": "2027-12-10",
+      "end": null,
+      "time": "20:00",
+      "location": "ROXY Ulm",
+      "category": "Theater",
+      "region": "Ulm/Neu-Ulm",
+      "source": "roxy",
+      "url": "https://www.roxy.ulm.de/programm/programm.php?vid=5810",
+      "description": "Faszination Bayern"
     },
     {
       "id": "94587708064f65b0f925",
