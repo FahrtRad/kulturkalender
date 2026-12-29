@@ -15,7 +15,9 @@ import requests
 from bs4 import BeautifulSoup
 
 USER_AGENT = "Kulturkalender/1.0 (+https://github.com/FahrtRad/kulturkalender)"
+BROWSER_USER_AGENT = "Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
 HEADERS = {"User-Agent": USER_AGENT}
+BROWSER_HEADERS = {"User-Agent": BROWSER_USER_AGENT}
 DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "docs" / "data" / "events.json"
 
 
@@ -26,6 +28,8 @@ class Source:
     url: str
     parser: str
     delay: float = 0.0
+    browser: bool = False
+    fetch_url: str | None = None
 
 
 SOURCES = (
@@ -33,6 +37,13 @@ SOURCES = (
     Source("kempten", "Kempten", "https://www.kempten-erleben.de/events", "kempten"),
     Source("memmingen", "Memmingen", "https://www.memmingen.de/veranstaltungen.html", "memmingen"),
     Source("kaufbeuren", "Kaufbeuren", "https://www.kaufbeuren-tourismus.de/veranstaltungskalender", "kaufbeuren"),
+    Source("vaudeville", "Lindau", "https://www.adticket.de/Club-Vaudeville.html", "reservix", browser=True),
+    Source("kqa", "Kempten", "https://kulturquartier-allgaeu.de/programm/aktuell", "kqa"),
+    Source("backstage", "München", "https://www.muenchen.de/veranstaltungen/veranstaltungsorte/backstage", "muenchen"),
+    Source("roxy", "Ulm", "https://www.roxy.ulm.de/", "roxy"),
+    Source("kinokempten", "Kempten", "https://www.kino.de/kinoprogramm/stadt/kempten/kino/colosseum-center-kempten/", "kino_de_api", fetch_url="https://kntkapi.apps.stroeermb.de/api/cinema/1904/"),
+    Source("cineplex", "Memmingen", "https://www.kino.de/kinoprogramm/stadt/memmingen/kino/cineplex-memmingen/", "kino_de_api", fetch_url="https://kntkapi.apps.stroeermb.de/api/cinema/1320/"),
+    Source("parktheater", "Lindau", "https://www.cinema.de/kino/kinoprogramm/lindau/parktheater-und-studio", "cinema_de"),
     Source("ulm", "Ulm/Neu-Ulm", "https://veranstaltungen.ulm.de/", "ulm", 5.0),
     Source("augsburg", "Augsburg", "https://www.augsburg-city.de/events-kultur/veranstaltungskalender/", "augsburg"),
     Source("muenchen", "München", "https://www.muenchen.de/veranstaltungen/event/termine-der-woche", "muenchen"),
@@ -112,7 +123,7 @@ def make_event(source, title, start, url, *, end=None, time_value=None, location
     if not title or start is None:
         return None
     url = urljoin(source.url, clean_text(url) or source.url)
-    event_id = hashlib.sha1(f"{source.name}|{url}|{start.isoformat()}|{title}".encode()).hexdigest()[:20]
+    event_id = hashlib.sha1(f"{source.name}|{url}|{start.isoformat()}|{time_value or ''}|{title}".encode()).hexdigest()[:20]
     return {
         "id": event_id,
         "title": title,
@@ -382,11 +393,153 @@ def parse_kaufbeuren(html, source):
     return events
 
 
+def parse_reservix(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    for item in soup.select("a.c-list-item-event"):
+        title = item.select_one(".c-list-item-event__headline")
+        time_element = item.select_one("time[datetime]")
+        if not title or not time_element:
+            continue
+        start, time_value = parse_iso_date(time_element["datetime"])
+        venue = item.select_one(".c-list-item-event__venue-name")
+        city = item.select_one(".c-list-item-event__city")
+        location = " ".join(clean_text(value) for value in (venue.get_text(" ", strip=True) if venue else "", city.get_text(" ", strip=True) if city else "") if value)
+        subtitle = item.select_one(".c-list-item-event__subtitle")
+        event = make_event(
+            source,
+            title.get_text(" ", strip=True),
+            start,
+            item["href"],
+            time_value=time_value,
+            location=location,
+            description=subtitle.get_text(" ", strip=True) if subtitle else "",
+        )
+        if event:
+            events.append(event)
+    return events
+
+
+def parse_kqa(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    for item in soup.select(".events-info"):
+        title = item.select_one("h3 a[href]")
+        date_element = item.select_one(".events-info-date")
+        if not title or not date_element:
+            continue
+        start, end = parse_date_range(date_element.get_text(" ", strip=True))
+        location = item.select_one(".events-info-location")
+        description = item.select_one(".events-info-text")
+        event = make_event(
+            source,
+            title.get_text(" ", strip=True),
+            start,
+            title["href"],
+            end=end,
+            time_value=parse_time(location.get_text(" ", strip=True)) if location else None,
+            location=location.get_text(" ", strip=True) if location else "",
+            description=description.get_text(" ", strip=True) if description else "",
+        )
+        if event:
+            events.append(event)
+    return events
+
+
+def parse_roxy(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    for item in soup.select(".slidertext"):
+        container = item.find_parent("li")
+        link = container.find("a", href=True) if container else None
+        date_element = item.select_one(".slidertext_datum")
+        title_element = item.select_one(".slidertext_titel")
+        if not link or not date_element or not title_element:
+            continue
+        date_text = clean_text(date_element.get_text(" ", strip=True))
+        start, end = parse_date_range(date_text)
+        category = date_text.split("|")[-1].strip() if "|" in date_text else ""
+        subtitle = item.select_one(".slidertext_subtitel")
+        event = make_event(
+            source,
+            title_element.get_text(" ", strip=True),
+            start,
+            link["href"],
+            end=end,
+            location="ROXY Ulm",
+            category=category,
+            description=subtitle.get_text(" ", strip=True) if subtitle else "",
+        )
+        if event:
+            events.append(event)
+    return events
+
+
+def parse_kino_de_api(html, source):
+    data = json.loads(html)
+    movies = {str(movie["id"]): movie for movie in data.get("movies", [])}
+    events = []
+    for show in data.get("showtimes", []):
+        movie = movies.get(str(show.get("movie", {}).get("id")))
+        if not movie or not show.get("showtime"):
+            continue
+        local = datetime.fromisoformat(show["showtime"].replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Berlin"))
+        address = data.get("address", {})
+        city = address.get("city", {})
+        location = " ".join(clean_text(value) for value in (address.get("street_address"), address.get("postal_code"), city.get("name")) if value)
+        event = make_event(
+            source,
+            movie.get("title", ""),
+            local.date(),
+            source.url,
+            time_value=local.strftime("%H:%M"),
+            location=location,
+            category="Film",
+            description=movie.get("summary", ""),
+        )
+        if event:
+            events.append(event)
+    return events
+
+
+def parse_cinema_de(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    for wrapper in soup.select(".theater-wrapper"):
+        theater_link = wrapper.select_one(".theater-header a")
+        theater = theater_link.get_text(" ", strip=True) if theater_link else ""
+        for item in wrapper.select(".screenings-by-theater"):
+            movie = item.select_one(".movie")
+            if not movie:
+                continue
+            for time_element in item.select(".screening-time span[title]"):
+                date_text = clean_text(time_element["title"]).replace("Vorstellung am", "").strip()
+                start, end = parse_date_range(date_text)
+                event = make_event(
+                    source,
+                    movie.get_text(" ", strip=True),
+                    start,
+                    source.url,
+                    end=end,
+                    time_value=parse_time(time_element.get_text(" ", strip=True)),
+                    location=theater,
+                    category="Film",
+                )
+                if event:
+                    events.append(event)
+    return events
+
+
 PARSERS = {
     "allgaeu": parse_allgaeu,
     "kempten": parse_kempten,
     "memmingen": parse_memmingen,
     "kaufbeuren": parse_kaufbeuren,
+    "reservix": parse_reservix,
+    "kqa": parse_kqa,
+    "roxy": parse_roxy,
+    "kino_de_api": parse_kino_de_api,
+    "cinema_de": parse_cinema_de,
     "ulm": parse_ulm,
     "augsburg": parse_augsburg,
     "muenchen": parse_muenchen,
@@ -396,17 +549,24 @@ PARSERS = {
 
 
 def fetch_html(session, source):
+    request_url = source.fetch_url or source.url
+    headers = BROWSER_HEADERS if source.browser else HEADERS
+    user_agent = BROWSER_USER_AGENT if source.browser else USER_AGENT
     if source.delay:
         time.sleep(source.delay)
-    robots_response = session.get(urljoin(source.url, "/robots.txt"), headers=HEADERS, timeout=30)
-    robots_response.raise_for_status()
-    robots = robotparser.RobotFileParser()
-    robots.parse(robots_response.text.splitlines())
-    if not robots.can_fetch(USER_AGENT, source.url):
-        raise RuntimeError(f"robots.txt disallows {source.url}")
+    robots_response = session.get(urljoin(request_url, "/robots.txt"), headers=headers, timeout=30)
+    if robots_response.status_code == 404:
+        allowed = True
+    else:
+        robots_response.raise_for_status()
+        robots = robotparser.RobotFileParser()
+        robots.parse(robots_response.text.splitlines())
+        allowed = robots.can_fetch(user_agent, request_url)
+    if not allowed:
+        raise RuntimeError(f"robots.txt disallows {request_url}")
     if source.delay:
         time.sleep(source.delay)
-    response = session.get(source.url, headers=HEADERS, timeout=60)
+    response = session.get(request_url, headers=headers, timeout=60)
     response.raise_for_status()
     return response.text
 

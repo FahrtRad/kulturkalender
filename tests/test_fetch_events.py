@@ -224,6 +224,82 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(events[0]["location"], "Kloster Irsee")
 
 
+    def test_reservix_parser(self):
+        html = """
+        <a class="c-list-item-event" href="https://vaudeville.reservix.de/events/1">
+          <h2 class="c-list-item-event__headline">John Leon &amp; Escalation</h2>
+          <time datetime="2027-01-16T20:00:00"></time>
+          <p class="c-list-item-event__venue-name">Club Vaudeville</p>
+          <p class="c-list-item-event__city">Lindau</p>
+        </a>
+        """
+        events = fe.parse_reservix(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["start"], "2027-01-16")
+        self.assertEqual(events[0]["time"], "20:00")
+        self.assertEqual(events[0]["location"], "Club Vaudeville Lindau")
+
+    def test_kqa_parser(self):
+        html = """
+        <div class="events-info">
+          <div class="events-info-date">Di, 12.01.2027</div>
+          <h3><a href="/spieleabend-2027-01-12">Spieleabend</a></h3>
+          <div class="events-info-location">um 18:30 Uhr in Kempten</div>
+        </div>
+        """
+        events = fe.parse_kqa(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], "Spieleabend")
+        self.assertEqual(events[0]["start"], "2027-01-12")
+        self.assertEqual(events[0]["time"], "18:30")
+
+    def test_roxy_parser(self):
+        html = """
+        <li>
+          <a href="/programm/programm.php?vid=5721">
+            <div class="slidertext">
+              <div class="slidertext_datum">Do, 31.12.2026 | Konzert</div>
+              <div class="slidertext_titel">ROXY Silvester Show</div>
+            </div>
+          </a>
+        </li>
+        """
+        events = fe.parse_roxy(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], "ROXY Silvester Show")
+        self.assertEqual(events[0]["start"], "2026-12-31")
+        self.assertEqual(events[0]["category"], "Konzert")
+
+    def test_kino_de_api_parser(self):
+        payload = json.dumps({
+            "address": {"street_address": "Königstraße 3", "postal_code": "87435", "city": {"name": "Kempten"}},
+            "movies": [{"id": "1", "title": "Film", "summary": "Summary"}],
+            "showtimes": [{"movie": {"id": "1"}, "showtime": "2026-12-29T12:15:00Z"}],
+        })
+        events = fe.parse_kino_de_api(payload, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["start"], "2026-12-29")
+        self.assertEqual(events[0]["time"], "13:15")
+        self.assertEqual(events[0]["category"], "Film")
+
+    def test_cinema_de_parser(self):
+        html = """
+        <div class="theater-wrapper">
+          <div class="theater-header"><a>Parktheater und Studio</a></div>
+          <div class="screenings-by-theater">
+            <div class="movie">Lieblingsmenschen</div>
+            <ul><li class="screening-time"><span class="cinde-tag" title="Vorstellung am 29.12.2026">17:00</span></li></ul>
+          </div>
+        </div>
+        """
+        events = fe.parse_cinema_de(html, SOURCE)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], "Lieblingsmenschen")
+        self.assertEqual(events[0]["start"], "2026-12-29")
+        self.assertEqual(events[0]["time"], "17:00")
+        self.assertEqual(events[0]["location"], "Parktheater und Studio")
+
+
 class MergeTests(unittest.TestCase):
     def test_merge_deduplicates(self):
         event = test_event()
@@ -265,6 +341,11 @@ class ValidationTests(unittest.TestCase):
     def test_relative_url_becomes_absolute(self):
         event = fe.make_event(SOURCE, "Event", date(2027, 1, 1), "/event")
         self.assertEqual(event["url"], "https://example.com/event")
+
+    def test_same_day_showtimes_have_distinct_ids(self):
+        first = fe.make_event(SOURCE, "Film", date(2027, 1, 1), "/event", time_value="18:00")
+        second = fe.make_event(SOURCE, "Film", date(2027, 1, 1), "/event", time_value="20:00")
+        self.assertNotEqual(first["id"], second["id"])
 
 
 if __name__ == "__main__":
