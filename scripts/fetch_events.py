@@ -126,6 +126,17 @@ def normalize_category(*values):
     return "Sonstiges"
 
 
+def venue_event_category(source, title, category="", description=""):
+    if source.name == "backstage" and re.search(r"\bwrestling\b", title, re.IGNORECASE):
+        return "Sonstiges"
+    normalized = normalize_category(title, category, description)
+    if normalized != "Sonstiges":
+        return normalized
+    if source.name in {"vaudeville", "backstage"}:
+        return "Konzert"
+    return normalized
+
+
 CHURCH_PATTERN = re.compile(r"kirche|kirchlich|gottesdienst|predigt|taizé|taize|andacht|gebet|religion|glauben", re.IGNORECASE)
 
 
@@ -134,12 +145,13 @@ def is_church_event(event):
     return bool(CHURCH_PATTERN.search(text))
 
 
-def make_event(source, title, start, url, *, end=None, time_value=None, location="", category="", description="", image=""):
+def make_event(source, title, start, url, *, end=None, time_value=None, location="", category="", description="", image="", preserve_category=False):
     title = clean_text(title)
     if not title or start is None:
         return None
     url = urljoin(source.url, clean_text(url) or source.url)
     image = clean_text(image)
+    event_category = category if preserve_category and category else normalize_category(category, title)
     event_id = hashlib.sha1(f"{source.name}|{url}|{start.isoformat()}|{time_value or ''}|{title}".encode()).hexdigest()[:20]
     event = {
         "id": event_id,
@@ -148,7 +160,7 @@ def make_event(source, title, start, url, *, end=None, time_value=None, location
         "end": end.isoformat() if end else None,
         "time": time_value or None,
         "location": clean_text(location) or None,
-        "category": normalize_category(category, title),
+        "category": event_category,
         "region": source.region,
         "source": source.name,
         "url": url,
@@ -286,6 +298,7 @@ def parse_muenchen(html, source):
         time_element = item.select_one(".m-event-list-item__detail time[datetime]")
         location = item.select_one("[itemprop=location]")
         category = item.select_one(".m-event-list-item__category")
+        category_text = category.get_text(" ", strip=True) if category else ""
         link = item.select_one(".m-event-list-item__headline a[href]")
         event = make_event(
             source,
@@ -295,7 +308,8 @@ def parse_muenchen(html, source):
             end=end,
             time_value=parse_time(time_element["datetime"]) if time_element else None,
             location=location.get_text(" ", strip=True) if location else "",
-            category=category.get_text(" ", strip=True) if category else "",
+            category=venue_event_category(source, title, category_text),
+            preserve_category=source.name == "backstage",
         )
         if event:
             events.append(event)
@@ -438,14 +452,18 @@ def parse_reservix(html, source):
         city = item.select_one(".c-list-item-event__city")
         location = " ".join(clean_text(value) for value in (venue.get_text(" ", strip=True) if venue else "", city.get_text(" ", strip=True) if city else "") if value)
         subtitle = item.select_one(".c-list-item-event__subtitle")
+        title_text = title.get_text(" ", strip=True)
+        description_text = subtitle.get_text(" ", strip=True) if subtitle else ""
         event = make_event(
             source,
-            title.get_text(" ", strip=True),
+            title_text,
             start,
             item["href"],
             time_value=time_value,
             location=location,
-            description=subtitle.get_text(" ", strip=True) if subtitle else "",
+            category=venue_event_category(source, title_text, description=description_text),
+            preserve_category=True,
+            description=description_text,
             image=extract_image(item),
         )
         if event:
