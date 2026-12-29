@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173f35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kulturkalender">
+  <title>Kulturkalender</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <p class="eyebrow">Allgäu · Ulm/Neu-Ulm · Augsburg · München · Lindau</p>
+    <h1>Kulturkalender</h1>
+    <p>Konzerte, Ausstellungen und Veranstaltungen an einem Ort.</p>
+  </header>
+  <main>
+    <section class="filters" aria-label="Termine filtern">
+      <label>
+        <span>Suche</span>
+        <input id="search" type="search" placeholder="Titel oder Ort" autocomplete="off">
+      </label>
+      <label>
+        <span>Region</span>
+        <select id="region">
+          <option value="">Alle Regionen</option>
+        </select>
+      </label>
+      <label>
+        <span>Kategorie</span>
+        <select id="category">
+          <option value="">Alle Kategorien</option>
+        </select>
+      </label>
+    </section>
+    <p id="status" class="status" role="status">Termine werden geladen …</p>
+    <div id="events" class="event-list"></div>
+    <noscript>Bitte aktiviere JavaScript, um den Kulturkalender anzuzeigen.</noscript>
+  </main>
+  <footer>
+    <p>Daten von öffentlichen Veranstaltungsseiten. Bitte prüfe kurzfristige Änderungen beim Veranstalter.</p>
+    <a href="https://github.com/FahrtRad/kulturkalender">Projekt auf GitHub</a>
+  </footer>
+</body>
+</html>

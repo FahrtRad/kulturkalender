@@ -1,0 +1,404 @@
+#!/usr/bin/env python3
+import hashlib
+import json
+import re
+import sys
+import time
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from urllib import robotparser
+from urllib.parse import urljoin
+from zoneinfo import ZoneInfo
+
+import requests
+from bs4 import BeautifulSoup
+
+USER_AGENT = "Kulturkalender/1.0 (+https://github.com/FahrtRad/kulturkalender)"
+HEADERS = {"User-Agent": USER_AGENT}
+DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "docs" / "data" / "events.json"
+
+
+@dataclass(frozen=True)
+class Source:
+    name: str
+    region: str
+    url: str
+    parser: str
+    delay: float = 0.0
+
+
+SOURCES = (
+    Source("allgaeu", "Allgäu", "https://www.allgaeu.de/kultur/veranstaltungen", "allgaeu"),
+    Source("kempten", "Kempten", "https://www.kempten-erleben.de/events", "kempten"),
+    Source("ulm", "Ulm/Neu-Ulm", "https://veranstaltungen.ulm.de/", "ulm", 5.0),
+    Source("augsburg", "Augsburg", "https://www.augsburg-city.de/events-kultur/veranstaltungskalender/", "augsburg"),
+    Source("muenchen", "München", "https://www.muenchen.de/veranstaltungen/event/termine-der-woche", "muenchen"),
+    Source("lindau", "Lindau", "https://www.lindau.de/veranstaltungen/", "lindau"),
+    Source("lindau_kultur", "Lindau", "https://kultur.lindau.de/", "lindau_kultur"),
+)
+
+
+def clean_text(value):
+    return " ".join((value or "").split())
+
+
+def parse_date_range(text):
+    text = clean_text(text)
+    full_range = re.search(
+        r"(\d{1,2})\.(\d{1,2})\.(\d{4})\s*[–-]\s*(\d{1,2})\.(\d{1,2})\.(\d{4})",
+        text,
+    )
+    if full_range:
+        day1, month1, year1, day2, month2, year2 = map(int, full_range.groups())
+        return date(year1, month1, day1), date(year2, month2, day2)
+    short_range = re.search(
+        r"(\d{1,2})\.(\d{1,2})\.\s*[–-]\s*(\d{1,2})\.(\d{1,2})\.(\d{4})",
+        text,
+    )
+    if short_range:
+        day1, month1, day2, month2, year2 = map(int, short_range.groups())
+        end = date(year2, month2, day2)
+        start = date(year2, month1, day1)
+        if start > end:
+            start = date(year2 - 1, month1, day1)
+        return start, end
+    iso = re.search(r"(\d{4}-\d{2}-\d{2})", text)
+    if iso:
+        return date.fromisoformat(iso.group(1)), None
+    single = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", text)
+    if single:
+        day, month, year = map(int, single.groups())
+        return date(year, month, day), None
+    return None, None
+
+
+def parse_time(text):
+    match = re.search(r"(?<!\d)([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?", clean_text(text))
+    if not match:
+        return None
+    return f"{int(match.group(1)):02d}:{match.group(2)}"
+
+
+def parse_iso_date(value):
+    value = clean_text(value)
+    if not value:
+        return None, None
+    if re.match(r"^\d{4}-\d{2}-\d{2}", value):
+        return date.fromisoformat(value[:10]), parse_time(value)
+    start, end = parse_date_range(value)
+    return start, end
+
+
+def normalize_category(*values):
+    text = " ".join(clean_text(value) for value in values if value).lower()
+    if any(word in text for word in ("ausstellung", "museum", "galerie", "kunst", "foto")):
+        return "Ausstellung"
+    if any(word in text for word in ("theater", "bühne", "musical", "opera", "komödie", "kabarett", "comedy", "lesung", "literatur")):
+        return "Theater"
+    if any(word in text for word in ("konzert", "klassik", "jazz", "rock", "pop", "blasmusik", "musik", "piano", "song")):
+        return "Konzert"
+    if any(word in text for word in ("film", "kino")):
+        return "Film"
+    if any(word in text for word in ("festival", "fest", "markt", "jahrmarkt")):
+        return "Festival"
+    return "Sonstiges"
+
+
+def make_event(source, title, start, url, *, end=None, time_value=None, location="", category="", description=""):
+    title = clean_text(title)
+    if not title or start is None:
+        return None
+    url = urljoin(source.url, clean_text(url) or source.url)
+    event_id = hashlib.sha1(f"{source.name}|{url}|{start.isoformat()}|{title}".encode()).hexdigest()[:20]
+    return {
+        "id": event_id,
+        "title": title,
+        "start": start.isoformat(),
+        "end": end.isoformat() if end else None,
+        "time": time_value or None,
+        "location": clean_text(location) or None,
+        "category": normalize_category(category, title),
+        "region": source.region,
+        "source": source.name,
+        "url": url,
+        "description": clean_text(description)[:500] or None,
+    }
+
+
+def parse_allgaeu(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    for item in soup.select("li.listItem"):
+        title = item.select_one(".listItem__title__text")
+        date_element = item.select_one(".listItem__date__date")
+        link = item.select_one("a.listItem__cta[href]")
+        if not title or not date_element or not link:
+            continue
+        start, end = parse_date_range(date_element.get_text(" ", strip=True))
+        category = item.select_one(".listItem__category--event")
+        location = item.select_one(".listItem__subline")
+        description = item.select_one(".listItem__description")
+        event = make_event(
+            source,
+            title.get_text(" ", strip=True),
+            start,
+            link["href"],
+            end=end,
+            location=location.get_text(" ", strip=True) if location else "",
+            category=category.get_text(" ", strip=True) if category else "",
+            description=description.get_text(" ", strip=True) if description else "",
+        )
+        if event:
+            events.append(event)
+    return events
+
+
+def parse_kempten(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    for card in soup.select("article.card"):
+        title = card.select_one("h4")
+        date_element = card.select_one(".card-date")
+        link = card.select_one("a.card-link[href]")
+        if not title or not date_element or not link:
+            continue
+        start, end = parse_date_range(date_element.get_text(" ", strip=True))
+        location = card.select_one(".card-body .typo-text p")
+        event = make_event(
+            source,
+            title.get_text(" ", strip=True),
+            start,
+            link["href"],
+            end=end,
+            location=location.get_text(" ", strip=True) if location else "",
+        )
+        if event:
+            events.append(event)
+    return events
+
+
+def parse_ulm(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    for item in soup.select(".leo_eventlist_event"):
+        title = item.select_one(".leo_eventlist_description h2 a[href]")
+        time_element = item.select_one(".leo_eventlist_time")
+        if not title or not time_element:
+            continue
+        start, end = parse_date_range(time_element.get_text(" ", strip=True))
+        venue = item.select_one(".leo_eventlist_venue")
+        category = "Kultur" if "/Kultur/" in title["href"] else ""
+        event = make_event(
+            source,
+            title.get_text(" ", strip=True),
+            start,
+            title["href"],
+            end=end,
+            time_value=parse_time(time_element.get_text(" ", strip=True)),
+            location=venue.get_text(" ", strip=True) if venue else "",
+            category=category,
+        )
+        if event:
+            events.append(event)
+    return events
+
+
+def parse_augsburg(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    calendar = soup.select_one(".events-calendar[data-events]")
+    if not calendar:
+        return []
+    items = json.loads(calendar["data-events"])
+    events = []
+    for item in items:
+        start, end = parse_date_range(item.get("startDateTime") or item.get("startDate") or "")
+        event = make_event(
+            source,
+            item.get("name", ""),
+            start,
+            item.get("permalink", ""),
+            end=end,
+            time_value=parse_time(item.get("startDateTime") or item.get("timeFormatted") or ""),
+            location=item.get("location", ""),
+            category=item.get("categoryName", ""),
+            description=item.get("description", ""),
+        )
+        if event:
+            events.append(event)
+    return events
+
+
+def parse_muenchen(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    for item in soup.select(".m-event-list-item"):
+        title_element = item.select_one("[itemprop=name]")
+        start_element = item.select_one("time[itemprop=startDate][datetime]")
+        if not title_element or not start_element:
+            continue
+        start = date.fromisoformat(start_element["datetime"][:10])
+        end_element = item.select_one("time[itemprop=endDate][datetime]")
+        end = date.fromisoformat(end_element["datetime"][:10]) if end_element else None
+        title = re.sub(r"^\d{1,2}\.\d{1,2}\.\d{4},\s*", "", clean_text(title_element.get_text(" ", strip=True)))
+        time_element = item.select_one(".m-event-list-item__detail time[datetime]")
+        location = item.select_one("[itemprop=location]")
+        category = item.select_one(".m-event-list-item__category")
+        link = item.select_one(".m-event-list-item__headline a[href]")
+        event = make_event(
+            source,
+            title,
+            start,
+            link["href"] if link else source.url,
+            end=end,
+            time_value=parse_time(time_element["datetime"]) if time_element else None,
+            location=location.get_text(" ", strip=True) if location else "",
+            category=category.get_text(" ", strip=True) if category else "",
+        )
+        if event:
+            events.append(event)
+    return events
+
+
+def parse_lindau(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    for item in soup.select(".event-teaser"):
+        title = item.select_one(".teaser-title")
+        date_element = item.select_one("time.teaser-date[datetime]")
+        link = item.select_one("a[href*='/veranstaltungen/'][href]")
+        if not title or not date_element or not link:
+            continue
+        start, time_value = parse_iso_date(date_element["datetime"])
+        category = item.select_one(".teaser-inner > span")
+        location_icon = item.select_one("i.fa-map-marker-alt")
+        time_icon = item.select_one("i.fa-clock")
+        description = item.select_one(".teaser-body")
+        event = make_event(
+            source,
+            title.get_text(" ", strip=True),
+            start,
+            link["href"],
+            time_value=time_value or parse_time(item.get_text(" ", strip=True)),
+            location=location_icon.parent.get_text(" ", strip=True) if location_icon else "",
+            category=category.get_text(" ", strip=True) if category else "",
+            description=description.get_text(" ", strip=True) if description else "",
+        )
+        if event:
+            events.append(event)
+    return events
+
+
+def parse_lindau_kultur(html, source):
+    soup = BeautifulSoup(html, "html.parser")
+    events = []
+    for item in soup.select(".teaser-entry"):
+        title = item.select_one("h3")
+        link = item.select_one("a.teaser-link[href]")
+        date_element = item.select_one(".teaser-content .row span.mr-2")
+        if not title or not link or not date_element:
+            continue
+        start, end = parse_date_range(date_element.get_text(" ", strip=True))
+        description = item.select_one(".teaser-content p")
+        event = make_event(
+            source,
+            title.get_text(" ", strip=True),
+            start,
+            link["href"],
+            end=end,
+            description=description.get_text(" ", strip=True) if description else "",
+        )
+        if event:
+            events.append(event)
+    return events
+
+
+PARSERS = {
+    "allgaeu": parse_allgaeu,
+    "kempten": parse_kempten,
+    "ulm": parse_ulm,
+    "augsburg": parse_augsburg,
+    "muenchen": parse_muenchen,
+    "lindau": parse_lindau,
+    "lindau_kultur": parse_lindau_kultur,
+}
+
+
+def fetch_html(session, source):
+    if source.delay:
+        time.sleep(source.delay)
+    robots_response = session.get(urljoin(source.url, "/robots.txt"), headers=HEADERS, timeout=30)
+    robots_response.raise_for_status()
+    robots = robotparser.RobotFileParser()
+    robots.parse(robots_response.text.splitlines())
+    if not robots.can_fetch(USER_AGENT, source.url):
+        raise RuntimeError(f"robots.txt disallows {source.url}")
+    if source.delay:
+        time.sleep(source.delay)
+    response = session.get(source.url, headers=HEADERS, timeout=60)
+    response.raise_for_status()
+    return response.text
+
+
+def collect_events(session, sources=SOURCES):
+    fresh = []
+    failed = []
+    succeeded = []
+    for source in sources:
+        try:
+            html = fetch_html(session, source)
+            events = PARSERS[source.parser](html, source)
+            fresh.extend(events)
+            succeeded.append(source.name)
+            print(f"{source.name}: {len(events)} events")
+        except Exception as error:
+            failed.append(source.name)
+            print(f"{source.name}: ERROR {error}", file=sys.stderr)
+    return fresh, failed, succeeded
+
+
+def event_is_current(event, today):
+    try:
+        start = date.fromisoformat(event["start"])
+        end = date.fromisoformat(event.get("end") or event["start"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    return end >= today and start <= today + timedelta(days=365)
+
+
+def merge_events(existing, fresh, failed_sources, today):
+    by_id = {event["id"]: event for event in fresh}
+    for event in existing:
+        if event.get("source") in failed_sources and event_is_current(event, today):
+            by_id.setdefault(event["id"], event)
+    events = [event for event in by_id.values() if event_is_current(event, today)]
+    events.sort(key=lambda event: (event["start"], event.get("time") or "23:59", event["title"]))
+    return events
+
+
+def main():
+    output = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_OUTPUT
+    today = datetime.now(ZoneInfo("Europe/Berlin")).date()
+    existing = {"events": []}
+    if output.exists():
+        existing = json.loads(output.read_text(encoding="utf-8"))
+    with requests.Session() as session:
+        fresh, failed, succeeded = collect_events(session)
+    if not succeeded:
+        print("No source could be fetched; existing data was not changed.", file=sys.stderr)
+        return 1
+    events = merge_events(existing.get("events", []), fresh, failed, today)
+    payload = {
+        "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "events": events,
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {len(events)} events to {output}")
+    if failed:
+        print(f"Failed sources: {', '.join(failed)}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
