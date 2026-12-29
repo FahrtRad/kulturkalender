@@ -81,6 +81,18 @@ class CategoryTests(unittest.TestCase):
         self.assertIsNone(fe.kqa_concert_category("KQA Quizabend", "Konzert und Musik"))
         self.assertIsNone(fe.kqa_concert_category("Spieleabend", "Holzspiele und Gesellschaftsspiele"))
 
+    def test_venue_concert_fallback(self):
+        vaudeville = fe.Source("vaudeville", "Lindau", "https://example.com", "reservix")
+        backstage = fe.Source("backstage", "München", "https://example.com", "muenchen")
+        self.assertEqual(fe.venue_event_category(vaudeville, "Music Band"), "Konzert")
+        self.assertEqual(fe.venue_event_category(vaudeville, "Comedy Night", description="Comedy"), "Theater")
+        self.assertEqual(fe.venue_event_category(vaudeville, "Shred Fest"), "Festival")
+        self.assertEqual(fe.venue_event_category(backstage, "Music Band"), "Konzert")
+        self.assertEqual(fe.venue_event_category(backstage, "Rock'n'Roll Wrestling Bash"), "Sonstiges")
+        self.assertEqual(fe.venue_event_category(backstage, "Backstage Comedy Night"), "Theater")
+        event = fe.make_event(backstage, "Rock'n'Roll Wrestling Bash", date(2027, 1, 1), "/event", category="Sonstiges", preserve_category=True)
+        self.assertEqual(event["category"], "Sonstiges")
+
 
 class ParserTests(unittest.TestCase):
     def test_allgaeu_parser(self):
